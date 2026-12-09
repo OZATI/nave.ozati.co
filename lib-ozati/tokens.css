@@ -1,0 +1,155 @@
+
+
+
+:root {
+  color-scheme: light dark;
+
+  
+  --cor-fundo: #ffffff;
+  --cor-fundo: light-dark(#ffffff, #000000);
+  
+  --cor-superficie: #f5f5f7;
+  --cor-superficie: light-dark(#f5f5f7, #1d1d1f);
+  --cor-texto: #1d1d1f;
+  --cor-texto: light-dark(#1d1d1f, #f5f5f7);
+  
+  --cor-texto-suave: #6e6e73;
+  --cor-texto-suave: light-dark(#6e6e73, #86868b);
+  
+  --cor-texto-apagado: #6e6e73;
+  --cor-texto-apagado: light-dark(#6e6e73, #86868b);
+  --cor-linha: #e8e8ed;
+  --cor-linha: light-dark(#e8e8ed, #333336);
+  --cor-linha-forte: #d2d2d7;
+  --cor-linha-forte: light-dark(#d2d2d7, #6e6e73);
+  --cor-hover: #f5f5f7;
+  --cor-hover: light-dark(#f5f5f7, #1d1d1f);
+  
+  --cor-foco: #0071e3;
+  --cor-foco: light-dark(#0071e3, #2997ff);
+  
+  --cor-acao: #1d1d1f;
+  --cor-acao: light-dark(#1d1d1f, #f5f5f7);
+  --cor-acao-hover: #333336;
+  --cor-acao-hover: light-dark(#333336, #ffffff);
+  --cor-acao-texto: #ffffff;
+  --cor-acao-texto: light-dark(#ffffff, #000000);
+  
+  --cor-sucesso: #15803d;
+  --cor-sucesso: light-dark(#15803d, #4ade80);
+  --cor-erro: #b91c1c;
+  --cor-erro: light-dark(#b91c1c, #f87171);
+  
+  
+  --vidro: rgb(255 255 255 / 0.22);
+  --vidro: light-dark(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.08));
+  --vidro-hover: rgb(255 255 255 / 0.4);
+  --vidro-hover: light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.14));
+  
+  --vidro-forte: rgb(255 255 255 / 0.72);
+  --vidro-forte: light-dark(rgb(255 255 255 / 0.72), rgb(20 20 22 / 0.68));
+  
+  --vidro-acao: rgb(10 10 12 / 0.86);
+  --vidro-acao: light-dark(rgb(10 10 12 / 0.86), rgb(255 255 255 / 0.86));
+  --vidro-acao-hover: rgb(10 10 12 / 0.94);
+  --vidro-acao-hover: light-dark(rgb(10 10 12 / 0.94), rgb(255 255 255 / 0.95));
+  
+  --vidro-luz: rgb(255 255 255 / 0.95);
+  --vidro-luz: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.7));
+  --vidro-luz-suave: rgb(255 255 255 / 0.5);
+  --vidro-luz-suave: light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.22));
+  --vidro-contorno: rgb(0 0 0 / 0.06);
+  --vidro-contorno: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.1));
+  --vidro-sombra-interna: rgb(0 0 0 / 0.16);
+  --vidro-sombra-interna: light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.45));
+  --vidro-sombra: rgb(0 0 0 / 0.1);
+  --vidro-sombra: light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.5));
+  
+  --vidro-toque: rgb(255 255 255 / 0.55);
+  --vidro-toque: light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.3));
+  --vidro-desfoque: 10px;
+  --vidro-saturacao: 180%;
+
+  
+  
+  --fonte-texto: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --fonte-codigo: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  
+  --texto-display: clamp(3rem, 1.4rem + 6vw, 6rem);
+  --texto-titulo-1: clamp(2rem, 1.4rem + 2.6vw, 3rem);
+  --texto-titulo-2: clamp(1.5rem, 1.2rem + 1.4vw, 2.5rem);
+  --texto-titulo-3: 1.3125rem;
+  --texto-destaque: clamp(1.1875rem, 1rem + 0.6vw, 1.3125rem);
+  --texto-corpo: 1.0625rem;
+  --texto-apoio: 0.875rem;
+  --texto-legenda: 0.75rem;
+  --peso-regular: 400;
+  --peso-medio: 500;
+  --peso-semi: 600;
+  --peso-forte: 700;
+  --entrelinha-titulo: 1.08;
+  --entrelinha-texto: 1.47;
+  --tracking-display: -0.02em;
+  --tracking-titulo: -0.018em;
+  --tracking-texto: -0.022em;
+
+  
+  --espaco-1: 0.25rem;
+  --espaco-2: 0.5rem;
+  --espaco-3: 0.75rem;
+  --espaco-4: 1rem;
+  --espaco-5: 1.5rem;
+  --espaco-6: 2rem;
+  --espaco-7: 3rem;
+  --espaco-8: 4rem;
+  --espaco-secao: clamp(4rem, 2rem + 7vw, 9rem);
+
+  
+  --largura-texto: 42rem;
+  --largura-conteudo: 64rem;
+  --largura-ampla: 80rem;
+  --margem-lateral: max(1rem, env(safe-area-inset-left));
+  --altura-barra: 3.25rem;
+  --alvo-toque: 44px;
+
+  
+  --raio-controle: 999px;
+  --raio-cartao: 28px;
+  
+  --raio-tecla: 10px;
+  --linha: 1px solid var(--cor-linha);
+
+  
+  --duracao-rapida: 150ms;
+  --duracao-media: 250ms;
+  --curva-padrao: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --curva-saida: cubic-bezier(0.2, 0.8, 0.2, 1);
+  
+  --curva-mola: cubic-bezier(0.3, 1.3, 0.5, 1);
+  
+  --curva-fluida: cubic-bezier(0.16, 1, 0.3, 1);
+  --duracao-entrada: 600ms;
+  --duracao-longa: 750ms;
+}
+
+:root[data-tema="claro"] { color-scheme: light; }
+:root[data-tema="escuro"] { color-scheme: dark; }
+
+@media (min-width: 40rem) {
+  :root { --margem-lateral: max(1.5rem, env(safe-area-inset-left)); }
+}
+
+
+:root { --barra-total: calc(var(--espaco-3) + 3.25rem); }
+@media (min-width: 48rem) {
+  :root { --barra-total: calc(var(--espaco-3) + 3.75rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duracao-rapida: 0ms;
+    --duracao-media: 0ms;
+    --duracao-entrada: 0ms;
+    --duracao-longa: 0ms;
+  }
+}

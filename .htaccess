@@ -1,108 +1,67 @@
-# Nave.ozati.co - Apache / LiteSpeed Configuration
-# Optimized for AI Agents (acceptmarkdown.com), SEO & Performance
+# NAVE (nave.ozati.co) · regras de servidor (Hostinger / LiteSpeed)
+# NAVE (nave.ozati.co) · regras de servidor para a Hostinger (LiteSpeed)
 
-# 0. DirectoryIndex: index.php handles Markdown Content Negotiation & HTML fallback
-DirectoryIndex index.php index.html
+# ---------- Compressão (texto vai comprimido no 4G; a Hostinger também faz brotli no CDN)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json image/svg+xml
+</IfModule>
 
-# 1. Custom 404 Handler for AI Agents and Browsers
-ErrorDocument 404 /404.php
+AddType font/woff2 .woff2
+AddType application/javascript .js
+AddType image/svg+xml .svg
+
+# ---------- Cache
+# HTML e traduções (.json): o navegador sempre confere se mudou (resposta 304 é rápida).
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html?|json|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|woff2?|svg|png|jpe?g|webp|avif|gif|mp4)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # ---------- Segurança (o site antigo já tem nosniff, SAMEORIGIN e referrer; faltavam HSTS e Permissions-Policy)
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  # HSTS começa com 1 dia. Depois de 2 semanas sem problema, subir para 31536000.
+  Header always set Strict-Transport-Security "max-age=86400"
+</IfModule>
+
+# ---------- Prévia nunca entra no Google (vale só no endereço previa.nave.ozati.co)
+<IfModule mod_setenvif.c>
+  SetEnvIfNoCase Host "^previa\." NAVE_PREVIA=1
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow" env=NAVE_PREVIA
+</IfModule>
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
 
-  # Redirecionar nav.ozati.co (ou variações sem o "e") para o domínio canônico nave.ozati.co
+  # ---------- Sempre HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # ---------- Mantidas do site antigo (repo OZATI/nave.ozati.co, .htaccess de 21/09)
   RewriteCond %{HTTP_HOST} ^nav\.ozati\.co$ [NC]
   RewriteRule ^(.*)$ https://nave.ozati.co/$1 [R=301,L]
+  RewriteRule ^chat(\.html)?/?$ https://chat.ozati.co/ [R=301,L,QSA]
 
-  # Allowlist and tag verified AI Agent crawlers
-  RewriteCond %{HTTP_USER_AGENT} (ChatGPT-User|ClaudeBot|Claude-Web|Google-Extended|DeepSeekBot|GPTBot|PerplexityBot|anthropic-ai|OAI-SearchBot|Applebot-Extended|Meta-ExternalAgent|cohere-ai|DuckAssistBot) [NC]
-  RewriteRule .* - [E=AI_AGENT:1]
-
-  # Redirecionar /chat ou /chat.html para o subdomínio oficial https://chat.ozati.co
-  RewriteRule ^chat(\.html)?$ https://chat.ozati.co/ [R=301,L,QSA]
-
-  # Markdown Content Negotiation (acceptmarkdown.com standard)
-  # When client sends Accept: text/markdown on root or index.html, route to index.php
-  RewriteCond %{HTTP:Accept} text/markdown [NC,OR]
-  RewriteCond %{HTTP:Accept} text/x-markdown [NC]
-  RewriteRule ^(index\.html)?$ index.php [L]
-
-  # Clean URLs: Map /about, /developers, /contact, /privacy to their .html files
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{REQUEST_FILENAME}.html -f
-  RewriteRule ^([a-zA-Z0-9_-]+)/?$ $1.html [L]
+  # ---------- Endereços antigos que somem com a página nova
+  # 302 (temporário) nas 2 primeiras semanas: se der errado, nenhum navegador fica preso ao desvio.
+  # Depois de 2 semanas sem problema, trocar para R=301.
+  RewriteRule ^contact(\.html)?/?$ /contato/ [R=302,L]
+  RewriteRule ^privacy(\.html)?/?$ /privacidade/ [R=302,L]
+  RewriteRule ^(about|developers|wave|index\.browser-backup)(\.html)?/?$ / [R=302,L]
 </IfModule>
 
-# 2. CORS & Vary: Accept Headers for Agents and Crawlers
-<IfModule mod_headers.c>
-  Header always set Vary "Accept, Accept-Encoding"
-  Header set Vary "Accept, Accept-Encoding"
-  Header always set Access-Control-Allow-Origin "*"
-  Header always set Access-Control-Allow-Methods "GET, HEAD, OPTIONS"
-  Header always set Access-Control-Allow-Headers "Accept, Authorization, Content-Type, User-Agent"
+# ---------- Não servir cópias de trabalho nem scripts se algum escapar
+# (.md fica liberado: as páginas de agente vão oferecer o AGENTE.md para baixar)
+<FilesMatch "\.(bak|orig|py|sh)$">
+  Require all denied
+</FilesMatch>
 
-  # Garantir que a raiz / e index.php nunca sejam cacheados pela CDN sem variar por Accept
-  <FilesMatch "^(index\.(php|html)|404\.(php|html))?$">
-    Header always set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
-    Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
-    Header always set Vary "Accept, Accept-Encoding"
-    Header set Vary "Accept, Accept-Encoding"
-    Header set Pragma "no-cache"
-    Header set Expires "0"
-  </FilesMatch>
-
-  <FilesMatch "\.(html|htm)$">
-    Header set Cache-Control "no-cache, no-store, must-revalidate"
-    Header set Pragma "no-cache"
-    Header set Expires 0
-  </FilesMatch>
-
-  <FilesMatch "(llms\.txt|llms-full\.txt|agent-instructions\.md)$">
-    Header always set Content-Type "text/markdown; charset=utf-8"
-    Header always set Vary "Accept"
-  </FilesMatch>
-
-  <FilesMatch "\.json$">
-    Header always set Content-Type "application/json; charset=utf-8"
-  </FilesMatch>
-
-  <FilesMatch "\.xml$">
-    Header always set Content-Type "application/xml; charset=utf-8"
-  </FilesMatch>
-
-  # Security Headers
-  Header set X-Content-Type-Options "nosniff"
-  Header set X-Frame-Options "SAMEORIGIN"
-  Header set X-XSS-Protection "1; mode=block"
-  Header set Referrer-Policy "strict-origin-when-cross-origin"
-</IfModule>
-
-# 3. Compressão Gzip & Brotli
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml text/markdown
-</IfModule>
-
-# 4. Cache headers para ativos estáticos imutáveis
-<IfModule mod_expires.c>
-  ExpiresActive On
-  ExpiresDefault "access plus 1 month"
-  ExpiresByType text/html "access plus 0 seconds"
-  ExpiresByType text/markdown "access plus 1 hour"
-  ExpiresByType text/plain "access plus 1 hour"
-  ExpiresByType application/json "access plus 1 hour"
-  ExpiresByType application/xml "access plus 1 hour"
-  ExpiresByType image/svg+xml "access plus 1 year"
-  ExpiresByType image/x-icon "access plus 1 year"
-  ExpiresByType font/woff2 "access plus 1 year"
-</IfModule>
-
-# 5. Forçar UTF-8
-AddDefaultCharset UTF-8
-
-# 6. Forçar inclusão de Accept no cabeçalho Vary após compressão
-<IfModule mod_headers.c>
-  Header always merge Vary "Accept"
-  Header merge Vary "Accept"
-</IfModule>
+ErrorDocument 404 /404.html
