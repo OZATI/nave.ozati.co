@@ -1,4 +1,5 @@
 # NAVE (nave.ozati.co) · regras de servidor (Hostinger / LiteSpeed)
+DirectoryIndex index.html
 # NAVE (nave.ozati.co) · regras de servidor para a Hostinger (LiteSpeed)
 
 # ---------- Compressão (texto vai comprimido no 4G; a Hostinger também faz brotli no CDN)
