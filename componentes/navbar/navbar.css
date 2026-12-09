@@ -1,0 +1,179 @@
+
+
+.site-header {
+  --barra-largura: 1180px;           
+  --barra-respiro: clamp(8px, 1.2vw, 14px);
+  --barra-curva: cubic-bezier(.22, 1, .36, 1);
+  --barra-tempo: .5s;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  padding-top: 0;
+  pointer-events: none;              
+  transition: padding-top var(--barra-tempo) var(--barra-curva);
+}
+
+.site-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: var(--barra-largura);
+  min-height: var(--header-height);
+  margin-inline: auto;
+  padding: 8px 28px;
+  border-radius: 0;
+  pointer-events: auto;
+  transition:
+    max-width var(--barra-tempo) var(--barra-curva),
+    min-height var(--barra-tempo) var(--barra-curva),
+    padding var(--barra-tempo) var(--barra-curva),
+    border-radius var(--barra-tempo) var(--barra-curva);
+}
+
+
+.site-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--vidro);
+  -webkit-backdrop-filter: blur(calc(var(--vidro-desfoque) * 2.4)) saturate(var(--vidro-saturacao));
+  backdrop-filter: blur(calc(var(--vidro-desfoque) * 2.4)) saturate(var(--vidro-saturacao));
+  box-shadow:
+    inset 0 0 0 1px var(--vidro-contorno),
+    inset 1.5px 2px 0 -1px var(--vidro-luz),
+    inset -1.5px -2px 0 -1px var(--vidro-luz-suave),
+    0 12px 32px -12px var(--vidro-sombra);
+  opacity: 0;
+  transform: scale(.98);
+  pointer-events: none;
+  transition: opacity var(--barra-tempo) var(--barra-curva), transform .6s var(--barra-curva);
+}
+
+.site-header.slim { padding-top: var(--barra-respiro); }
+.site-header.slim .site-bar {
+  max-width: min(var(--barra-largura), calc(100% - 24px));
+  min-height: 56px;
+  padding-block: 6px;
+  padding-inline: 20px 6px;           
+  border-radius: 999px;
+}
+.site-header.slim .site-bar::before { opacity: 1; transform: scale(1); }
+
+
+.site-header .brand-logo-svg { transition: width var(--barra-tempo) var(--barra-curva), height var(--barra-tempo) var(--barra-curva); }
+.site-header .nave-wordmark { transition: font-size var(--barra-tempo) var(--barra-curva); }
+.site-header.slim .brand-logo-svg { width: 19px; height: 19px; }
+.site-header.slim .nave-wordmark { font-size: 18px; }
+
+.site-menu { list-style: none; margin: 0; padding: 0; }
+.site-menu a { text-decoration: none; }
+
+
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.menu-toggle:hover { background-color: var(--vidro-hover); }
+.menu-toggle:focus-visible { outline: 2px solid var(--cor-acao); outline-offset: 3px; }
+.menu-toggle svg { width: 24px; height: 24px; }
+.menu-toggle-line { transform-box: fill-box; transform-origin: center; transition: transform .2s ease-out; }
+.site-header:has(.site-nav:popover-open) .menu-toggle-line:first-child { transform: translateY(3px) rotate(45deg); }
+.site-header:has(.site-nav:popover-open) .menu-toggle-line:last-child { transform: translateY(-3px) rotate(-45deg); }
+
+
+@media (width < 48rem) {
+  .site-bar { padding-inline: 20px; }
+  .site-header.slim .site-bar { padding-inline: 16px 6px; }
+
+  .site-nav {
+    flex-direction: column;
+    gap: 20px;
+    
+    inset: calc(var(--barra-fim, calc(var(--header-height) + 32px)) + 12px) 20px auto;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: calc(100svh - var(--barra-fim, calc(var(--header-height) + 32px)) - 32px);
+    margin: 0;
+    padding: 16px 20px 20px;
+    border: 0;
+    border-radius: var(--radius-card);
+    color: var(--text);
+    background-color: var(--vidro-lista);
+    -webkit-backdrop-filter: blur(calc(var(--vidro-desfoque) * 2.4)) saturate(var(--vidro-saturacao));
+    backdrop-filter: blur(calc(var(--vidro-desfoque) * 2.4)) saturate(var(--vidro-saturacao));
+    box-shadow: inset 0 0 0 1px var(--vidro-contorno), 0 24px 48px -16px var(--vidro-sombra);
+    overflow-y: auto;
+    opacity: 0;
+    scale: .94;
+    transform-origin: top right;
+    transition: opacity .2s ease-out, scale .25s var(--barra-curva), overlay .2s allow-discrete, display .2s allow-discrete;
+  }
+  :dir(rtl) .site-nav { transform-origin: top left; }
+  .site-nav:popover-open { display: flex; opacity: 1; scale: 1; }
+  @starting-style { .site-nav:popover-open { opacity: 0; scale: .94; } }
+  .site-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    color: var(--text);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+  .site-menu a:focus-visible { outline: 2px solid var(--cor-acao); outline-offset: 2px; border-radius: 12px; }
+  .site-nav .btn-header { justify-content: center; width: 100%; min-height: 48px; font-size: 15px; }
+  .site-nav .btn-header .seta { display: inline-flex; }
+}
+
+
+@media (width >= 48rem) {
+  .menu-toggle { display: none; }
+  .site-header .site-nav { display: contents; }
+  .site-menu { order: 1; display: flex; gap: 4px; margin-inline: auto; }
+  .site-menu a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-size: .86rem;
+    font-weight: 500;
+    transition: color .15s;
+  }
+  .site-menu a:hover { color: var(--text); }
+  .site-menu a:focus-visible { outline: 2px solid var(--cor-acao); outline-offset: 2px; }
+  .site-header .topo-acoes { order: 2; }
+  .site-header .site-nav > .btn-header { order: 3; }
+}
+
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .site-bar::before, .site-nav {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: var(--vidro-solido);
+  }
+}
+@media (forced-colors: active) {
+  .site-header.slim .site-bar::before, .site-nav:popover-open { border: 1px solid CanvasText; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header, .site-bar, .site-bar::before, .site-header .brand-logo-svg,
+  .site-header .nave-wordmark, .menu-toggle-line, .site-nav { transition: none; }
+}

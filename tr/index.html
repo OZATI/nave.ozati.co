@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAVE: işletmeniz bir yapay zekâ mürettebatına kavuşuyor</title>
+<script>try{var t=localStorage.getItem("nave_tema");if(t==="claro"||t==="escuro")document.documentElement.setAttribute("data-tema",t)}catch(e){}try{var q=new URLSearchParams(location.search).get("carga"),c=navigator.connection||{};if(q==="leve"||q!=="cheia"&&(c.saveData||/^(slow-2g|2g|3g)$/.test(c.effectiveType)))document.documentElement.setAttribute("data-carga","leve")}catch(e){}</script>
+<link rel="preload" href="../marca/NaveWdth.woff2?v=2fc8a35f98" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../marca/fontes/inter-latin.woff2?v=3100e775e8" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo/pacote/nave.01ef3de2ad.css">
+<link rel="alternate" hreflang="ar" href="../ar/">
+<link rel="alternate" hreflang="de" href="../de/">
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="es" href="../es/">
+<link rel="alternate" hreflang="fr" href="../fr/">
+<link rel="alternate" hreflang="he" href="../he/">
+<link rel="alternate" hreflang="it" href="../it/">
+<link rel="alternate" hreflang="ja" href="../ja/">
+<link rel="alternate" hreflang="ko" href="../ko/">
+<link rel="alternate" hreflang="nl" href="../nl/">
+<link rel="alternate" hreflang="pl" href="../pl/">
+<link rel="alternate" hreflang="pt-BR" href="../">
+<link rel="alternate" hreflang="ru" href="../ru/">
+<link rel="alternate" hreflang="th" href="../th/">
+<link rel="alternate" hreflang="tr" href="./">
+<link rel="alternate" hreflang="zh-CN" href="../zh-cn/">
+<link rel="alternate" hreflang="x-default" href="../">
+<script src="../componentes/seletor-idioma/seletor-idioma.js?v=b804526cde" defer></script>
+<script>/* idioma da primeira visita; a troca é do i18n/i18n.js */(function(){try{var d=document.documentElement,L=["pt-BR","en","es","fr","de","it","nl","pl","ru","tr","ar","he","ja","ko","th","zh-CN"];if(d.lang!=="pt-BR"||!/\/(index\.html)?$/.test(location.pathname))return;var a=new URLSearchParams(location.search).get("idioma");if(!a)try{a=localStorage.getItem("nave_idioma")}catch(e){}if(!a&&!/bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent)){var n=navigator.languages||[navigator.language];for(var i=0;i<n.length&&!a;i++){var b=String(n[i]).toLowerCase().split("-")[0];a=b==="zh"?"zh-CN":b==="iw"?"he":b==="pt"?"pt-BR":L.indexOf(b)>0?b:null}}if(a&&L.indexOf(a)>0){d.setAttribute("data-i18n-alvo",a);d.style.visibility="hidden";setTimeout(function(){d.style.visibility=""},2500);if(window.fetch){var p=fetch("i18n/"+a.toLowerCase()+".json",{cache:"no-cache"});p.catch(function(){});window.naveI18nAdiantado={cod:a,pedido:p}}}}catch(e){}})()</script>
+<script src="../lib-ozati/nav.js?v=f80c0306a6" defer></script>
+<script src="../lib-ozati/glass.js?v=0593959192" type="module"></script>
+<script src="../estilo/nave-nav.js?v=bf1a1759f5" defer></script>
+<script src="../componentes/tema/tema.js?v=a291a27777" defer></script>
+<script src="../componentes/acordeao/acordeao.js?v=4403ef3e98" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">İçeriğe geç</a>
+<canvas id="espaco" aria-hidden="true"></canvas>
+
+<header class="site-header">
+  <div class="container">
+    <div class="site-bar">
+      <a class="site-logo nave-logo" href="#" aria-label="NAVE, ana sayfa">
+        <svg class="site-logo-svg nave-icone" viewBox="0 0 23 23" fill="currentColor" aria-hidden="true" focusable="false">
+          <path d="M16.9081 2.97708L19.6886 3.98211C19.443 5.21047 19.0856 6.26016 18.6166 7.13118C18.1476 7.97987 17.5893 8.71689 16.9416 9.34224C16.3162 9.94525 15.6015 10.4813 14.7975 10.9503C14.0158 11.397 13.156 11.8325 12.218 12.2568C11.0789 12.7928 10.0627 13.3623 9.16938 13.9654C8.29835 14.5684 7.68816 14.9485 7.01814 15.8418C6.34813 16.7128 5.60712 18.2311 5.11578 19.6605L2.43571 18.5885C2.86005 17.2708 3.37373 16.1429 3.97675 15.2049C4.6021 14.2669 5.27211 13.474 5.9868 12.8263C6.72381 12.1786 7.48317 11.6203 8.26485 11.1513C9.04654 10.6823 9.81706 10.2468 10.5764 9.84475C11.4028 9.4204 12.1509 9.01839 12.821 8.63872C13.5133 8.23671 14.1196 7.90963 14.6556 7.44062C15.2139 6.9716 15.6797 6.2825 16.037 5.59015C16.4167 4.8978 16.7071 4.02677 16.9081 2.97708Z"/>
+          <path d="M21.2288 10.6883L22.1767 13.4889C21.0632 14.0627 20.0197 14.4378 19.0463 14.6142C18.0903 14.7766 17.166 14.7996 16.2732 14.6831C15.4119 14.5702 14.5472 14.3456 13.6792 14.0094C12.8426 13.6768 11.966 13.2761 11.0494 12.8073C9.92017 12.2509 8.84132 11.8115 7.81286 11.489C6.79833 11.184 6.12072 10.9439 5.00452 10.9771C3.90578 10.9963 2.25672 11.3636 0.832845 11.8707L0 9.10691C1.29479 8.61711 2.49686 8.31551 3.60621 8.20212C4.72948 8.10619 5.76711 8.1357 6.71908 8.29064C7.68498 8.46304 8.59497 8.7086 9.44903 9.02732C10.3031 9.34604 11.124 9.67692 11.9118 10.02C12.7587 10.4014 13.5395 10.7358 14.2541 11.0229C15.0001 11.3135 15.6338 11.5836 16.3347 11.7102C17.0495 11.8543 17.8787 11.7888 18.6428 11.6365C19.4208 11.5017 20.2828 11.1856 21.2288 10.6883Z"/>
+          <path d="M17.8939 18.8743L16.2953 21.3615C15.1524 20.8487 14.2086 20.2667 13.4638 19.6156C12.7407 18.9695 12.1464 18.2612 11.6809 17.4906C11.2321 16.7467 10.8686 15.9307 10.5902 15.0425C10.3287 14.181 10.0955 13.2458 9.89048 12.2369C9.62136 11.0071 9.29225 9.88967 8.90315 8.88453C8.50907 7.90116 8.2743 7.22169 7.55243 6.36968C6.85234 5.52264 5.53701 4.46236 4.25281 3.66527L5.89433 1.29095C7.08457 1.99787 8.06984 2.74964 8.85016 3.54627C9.62551 4.36467 10.2494 5.19431 10.7218 6.0352C11.1892 6.89786 11.5646 7.76242 11.8479 8.62887C12.1312 9.49533 12.3844 10.3434 12.6073 11.1732C12.8372 12.0733 13.0626 12.8921 13.2837 13.6299C13.5215 14.3943 13.7055 15.0581 14.0435 15.6851C14.3765 16.3338 14.9447 16.9412 15.5402 17.4437C16.1307 17.9679 16.9153 18.4448 17.8939 18.8743Z"/>
+          <path d="M9.41453 21.3708L6.47326 21.6718C6.16164 20.4585 6.02815 19.3577 6.07279 18.3694C6.12713 17.4013 6.3104 16.495 6.62261 15.6506C6.9244 14.8359 7.33574 14.0429 7.85664 13.2715C8.3671 12.5299 8.95284 11.7644 9.61386 10.9751C10.4075 9.99799 11.076 9.04397 11.6192 8.11306C12.1423 7.19184 12.5272 6.58464 12.7433 5.48904C12.969 4.41357 12.9779 2.72413 12.8004 1.22312L15.6802 1.02615C15.8696 2.39748 15.8961 3.63651 15.7598 4.74328C15.6034 5.85974 15.3437 6.86478 14.9808 7.75841C14.5978 8.66174 14.1559 9.49426 13.6551 10.256C13.1544 11.0177 12.6491 11.7444 12.1394 12.4361C11.579 13.1769 11.0793 13.8638 10.6404 14.4966C10.191 15.1592 9.78674 15.7169 9.5073 16.372C9.20775 17.0368 9.08709 17.8598 9.06553 18.6386C9.02386 19.4271 9.14019 20.3379 9.41453 21.3708Z"/>
+          <path d="M2.17587 16.298L0.106731 14.186C0.861043 13.1859 1.63844 12.3952 2.43893 11.8139C3.22972 11.2528 4.05256 10.831 4.90743 10.5486C5.73249 10.2767 6.60897 10.1038 7.53686 10.0301C8.43494 9.96681 9.3986 9.94751 10.4278 9.97218C11.6866 9.98345 12.8493 9.91125 13.9158 9.75556C14.9622 9.59019 15.6769 9.5125 16.6682 8.99832C17.6498 8.50427 18.9762 7.45784 20.039 6.38321L21.9885 8.51192C21.0345 9.51501 20.0823 10.3083 19.132 10.8918C18.1616 11.4656 17.214 11.8892 16.289 12.1627C15.344 12.4264 14.4176 12.6 13.5098 12.6834C12.602 12.7668 11.7188 12.8249 10.8603 12.8576C9.93164 12.8814 9.08312 12.919 8.31472 12.9703C7.51651 13.0321 6.82838 13.0638 6.14195 13.2538C5.4354 13.4341 4.71676 13.8529 4.09441 14.3216C3.45193 14.7806 2.81242 15.4394 2.17587 16.298Z"/>
+          <path d="M1.62878 7.47567L1.98987 4.54117C3.2421 4.50735 4.34499 4.62215 5.29854 4.88559C6.23031 5.15399 7.0731 5.53433 7.82689 6.02662C8.55394 6.50211 9.23555 7.0796 9.87172 7.7591C10.4811 8.42179 11.0971 9.16318 11.7195 9.98326C12.4955 10.9745 13.2769 11.8384 14.0636 12.5752C14.8453 13.2902 15.3516 13.8005 16.3717 14.255C17.37 14.7144 19.0151 15.0989 20.5179 15.2599L20.0692 18.1113C18.6901 17.9908 17.4762 17.741 16.4275 17.3618C15.3738 16.9609 14.4518 16.4841 13.6613 15.9315C12.8659 15.357 12.1525 14.741 11.5213 14.0832C10.8901 13.4255 10.2941 12.7712 9.73318 12.1204C9.1356 11.4092 8.57718 10.7692 8.05793 10.2005C7.51194 9.61493 7.05816 9.09666 6.48163 8.67845C5.90013 8.23847 5.12466 7.93771 4.37015 7.74339C3.61067 7.5273 2.69688 7.43805 1.62878 7.47567Z"/>
+          <path d="M8.18522 1.54731L10.7046 0C11.5118 0.957948 12.1097 1.8918 12.4983 2.80156C12.8694 3.6974 13.0975 4.59346 13.1826 5.48973C13.2641 6.35462 13.2376 7.24759 13.103 8.16862C12.9649 9.05827 12.7693 10.0021 12.5162 11C12.2251 12.2247 12.0367 13.3743 11.9512 14.4487C11.8796 15.5057 11.7963 16.2198 12.077 17.3006C12.3402 18.3675 13.0653 19.8935 13.8765 21.1688L11.3673 22.5958C10.6017 21.4425 10.0402 20.3376 9.68276 19.2813C9.33928 18.2076 9.13715 17.1894 9.07637 16.2268C9.02952 15.2468 9.06643 14.305 9.18712 13.4014C9.3078 12.4978 9.44771 11.6239 9.60685 10.7795C9.79031 9.86888 9.94249 9.03328 10.0634 8.27271C10.1808 7.48076 10.303 6.80285 10.2706 6.09135C10.252 5.36239 10.0036 4.56858 9.68513 3.85753C9.38055 3.12901 8.88058 2.35894 8.18522 1.54731Z"/>
+        </svg>
+        <span class="nave-wordmark" aria-hidden="true">n<span class="nave__a">a</span>v<span class="nave__e">e</span></span>
+      </a>
+      <nav class="site-nav glass glass-strong" id="site-nav" popover aria-label="Bölümler">
+        <ul class="site-menu">
+          <li><a href="#tripulacao">Mürettebat</a></li>
+          <li><a href="#como">Nasıl çalışır</a></li>
+          <li><a href="#plano">Başlarken</a></li>
+          <li><a href="../en/agents/" data-href-pt="agentes/" data-href-en="en/agents/">Ajanlar</a></li>
+          <li><a href="../en/blog/" data-href-pt="blog/" data-href-en="en/blog/">Blog</a></li>
+          <li><a href="#perguntas">SSS</a></li>
+        </ul>
+        <a class="button button-compact" href="contato/?origem=menu">Kalkışa geç</a>
+      </nav>
+      <div class="topo-acoes">
+        <button class="button-icon tema-botao" type="button" data-tema-botao aria-pressed="false" hidden>
+          <span class="visually-hidden">Koyu tema</span>
+          <svg class="tema-ic tema-ic-sol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="tema-ic tema-ic-lua" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      <details class="seletor-idioma" data-seletor-idioma data-abre="baixo">
+        <summary><svg class="si-globo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="si-oculto">Dil: </span><span>TR</span><span class="si-oculto">, Türkçe</span><svg class="si-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary>
+        <ul class="si-lista" aria-label="Dil">
+          <li><a href="./" hreflang="tr" lang="tr" aria-current="page"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/tr.svg?v=ef28f465a1" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Türkçe</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="../ar/" hreflang="ar" lang="ar"><svg class="si-globo-item" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span dir="rtl">العربية</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="../de/" hreflang="de" lang="de"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/de.svg?v=6ec343f4bf" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Deutsch</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="../en/" hreflang="en" lang="en"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/us.svg?v=de47125b6a" alt="" width="24" height="16" loading="lazy" decoding="async"><span>English</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="../es/" hreflang="es" lang="es"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/es.svg?v=d07ec3d0f1" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Español</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="../fr/" hreflang="fr" lang="fr"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/fr.svg?v=549e1b317a" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Français</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="../he/" hreflang="he" lang="he"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/il.svg?v=12144959b5" alt="" width="24" height="16" loading="lazy" decoding="async"><span dir="rtl">עברית</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="../it/" hreflang="it" lang="it"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/it.svg?v=2832fb6cfa" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Italiano</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="../ja/" hreflang="ja" lang="ja"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/jp.svg?v=f977bd6001" alt="" width="24" height="16" loading="lazy" decoding="async"><span>日本語</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="../ko/" hreflang="ko" lang="ko"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/kr.svg?v=6aed5358e6" alt="" width="24" height="16" loading="lazy" decoding="async"><span>한국어</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="../nl/" hreflang="nl" lang="nl"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/nl.svg?v=03651db437" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Nederlands</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="../pl/" hreflang="pl" lang="pl"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/pl.svg?v=2bba859bab" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Polski</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="../" hreflang="pt-BR" lang="pt-BR"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/br.svg?v=5918e60aac" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Português (Brasil)</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="../ru/" hreflang="ru" lang="ru"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/ru.svg?v=0f26eca646" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Русский</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="../th/" hreflang="th" lang="th"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/th.svg?v=4ad1bdc6f1" alt="" width="24" height="16" loading="lazy" decoding="async"><span>ไทย</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="../zh-cn/" hreflang="zh-CN" lang="zh-CN"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/cn.svg?v=dbd85f9714" alt="" width="24" height="16" loading="lazy" decoding="async"><span>简体中文</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+        </ul>
+      </details>
+        <button class="menu-toggle" type="button" popovertarget="site-nav" aria-label="Menü"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="menu-toggle-line" d="M4 9h16"/><path class="menu-toggle-line" d="M4 15h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-busca" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+    <symbol id="i-trip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.4-5 8-5s6.5 1.5 8 5"/></symbol>
+    <symbol id="i-ferr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4a5 5 0 0 0-4.6 7L4 17.4V20h2.6l6.4-6.4A5 5 0 0 0 20 9l-3 1-2-2 1-3z"/></symbol>
+    <symbol id="i-manual" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 2-2h12v16H7a2 2 0 0 0-2 2z"/><path d="M5 19V5M9 7h6"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-ajustes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+    <symbol id="i-enviar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+    <symbol id="i-onda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></symbol>
+    <symbol id="i-loja" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-agenda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-planilha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/></symbol>
+    <symbol id="i-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></symbol>
+    <symbol id="i-pag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></symbol>
+    <symbol id="i-clientes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3 3-4.5 6-4.5s5.2 1.5 6 4.5M16 4.5a3.5 3.5 0 0 1 0 7M18 15.5c1.5.6 2.5 2 3 4.5"/></symbol>
+    <symbol id="i-celular" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-pasta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-sinal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></symbol>
+    <symbol id="i-ia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M18.5 14.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+    <symbol id="i-servidor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
+    <symbol id="i-cadeado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-painel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M9.5 5v14"/></symbol>
+    <symbol id="i-voltar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></symbol>
+    <symbol id="i-avancar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></symbol>
+    <symbol id="i-imagem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.75"/><path d="m4 18 5-5 3.5 3.5L15 14l5 5"/></symbol>
+    <symbol id="i-pausa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-tocar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10-6.5z"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  </svg>
+  <section class="hero hero--centro">
+    <div class="container hero-grade">
+      <div class="hero-texto">
+        <p class="tagline badge"><span class="pulse-dot"></span>Yapay zekâ mürettebat. İnsan kaptan.</p>
+        <h1 class="hero-title-long">İşletmenize yapay zekâ ajanları kuruyoruz. Komuta sizde.</h1>
+        <p class="hero-lead">Kurar, yapılandırır ve teslim ederiz. Ekibiniz WhatsApp’tan ister; onayınız olmadan hiçbir şey dışarı çıkmaz.</p>
+        <div class="cluster hero-actions">
+          <a class="button" href="contato/?origem=topo">İşletmeme kurulsun</a>
+          <a class="button button-secondary" href="#plano">Nasıl kurduğumuzu görün</a>
+        </div>
+      </div>
+      <div class="card nave-card ponte" id="nave-card" role="img" aria-label="Ilustração com dados fictícios: a ponte de comando da nave. Cada setor tem um astronauta; a equipe pede, o astronauta prepara um rascunho com as ferramentas a bordo e o que vai para fora espera o ok do capitão">
+        <div class="ponte-barra" aria-hidden="true">
+          <span class="ponte-luzes"><i></i><i></i><i></i></span>
+          <span class="ponte-nav"><svg class="i"><use href="#i-painel"/></svg><svg class="i i-dir"><use href="#i-voltar"/></svg><svg class="i i-dir apagado"><use href="#i-avancar"/></svg></span>
+          <span class="ponte-aba"><span data-cena-de="atendimento" style="--cor:var(--setor-atendimento)"><span class="av av-mini"><nave-tripulante tipo="astronauta" estado="falando" size="18"></nave-tripulante></span><b>Atendimento</b><span class="ponte-estado"><i class="ponte-luz"><i></i><i></i><i></i></i><span class="est est-trab">trabalhando com Operações</span><span class="est est-dig">digitando</span><span class="est est-espera">espera o seu ok</span><span class="est est-pronto">a bordo</span></span></span><span data-cena-de="marketing" style="--cor:var(--setor-marketing)" hidden><span class="av av-mini"><nave-tripulante tipo="alien" capacete estado="falando" size="18"></nave-tripulante></span><b>Marketing</b><span class="ponte-estado"><i class="ponte-luz"><i></i><i></i><i></i></i><span class="est est-trab">trabalhando com Conteúdo</span><span class="est est-dig">digitando</span><span class="est est-espera">espera o seu ok</span><span class="est est-pronto">a bordo</span></span></span><span data-cena-de="operacoes" style="--cor:var(--setor-operacoes)" hidden><span class="av av-mini"><nave-tripulante tipo="robo" capacete estado="falando" size="18"></nave-tripulante></span><b>Operações</b><span class="ponte-estado"><i class="ponte-luz"><i></i><i></i><i></i></i><span class="est est-trab">trabalhando com Financeiro</span><span class="est est-dig">digitando</span><span class="est est-espera">espera o seu ok</span><span class="est est-pronto">a bordo</span></span></span></span>
+          <span class="ponte-status"><span class="ponte-equipe"><span data-cena-de="atendimento"><span class="av av-mini" style="--cor:var(--setor-atendimento)"><nave-tripulante tipo="astronauta" estado="parado" size="16"></nave-tripulante></span><span class="av av-mini" style="--cor:var(--setor-operacoes)"><nave-tripulante tipo="robo" capacete estado="parado" size="16"></nave-tripulante></span></span><span data-cena-de="marketing" hidden><span class="av av-mini" style="--cor:var(--setor-marketing)"><nave-tripulante tipo="alien" capacete estado="parado" size="16"></nave-tripulante></span><span class="av av-mini" style="--cor:var(--setor-conteudo)"><nave-tripulante tipo="estrela" estado="parado" size="16"></nave-tripulante></span></span><span data-cena-de="operacoes" hidden><span class="av av-mini" style="--cor:var(--setor-operacoes)"><nave-tripulante tipo="robo" capacete estado="parado" size="16"></nave-tripulante></span><span class="av av-mini" style="--cor:var(--setor-financeiro)"><nave-tripulante tipo="gota" estado="parado" size="16"></nave-tripulante></span></span></span><span class="pulse-dot"></span>Nave da sua empresa</span>
+        </div>
+        <div class="ponte-corpo" aria-hidden="true">
+          <div class="ponte-trilho">
+            <span class="ativo"><svg class="i"><use href="#i-radio"/></svg></span>
+            <span><svg class="i"><use href="#i-trip"/></svg></span>
+            <span><svg class="i"><use href="#i-ferr"/></svg></span>
+            <span><svg class="i"><use href="#i-manual"/></svg></span>
+            <span class="tem-conta"><svg class="i"><use href="#i-ok"/></svg><b class="ponte-conta">3</b></span>
+            <span class="fim"><svg class="i"><use href="#i-ajustes"/></svg></span>
+          </div>
+          <div class="ponte-lista">
+            <div class="ponte-busca"><svg class="i"><use href="#i-busca"/></svg>Buscar<span class="ponte-novo"><svg class="i"><use href="#i-mais"/></svg></span></div>
+            <div class="ponte-abas"><span class="ativo">Todos</span><span>Para aprovar</span></div>
+            <div class="ponte-grupo">Setores</div>
+            <div class="ponte-item ativo" data-cena-item="atendimento" style="--cor:var(--setor-atendimento)">
+              <span class="av on"><nave-tripulante tipo="astronauta" estado="falando" size="36"></nave-tripulante></span>
+              <span class="ponte-item-txt"><b>Atendimento</b><span>Rascunho pronto. Posso enviar?</span></span>
+              <span class="ponte-hora"><time>09:13</time></span>
+            </div>
+            <div class="ponte-item" data-cena-item="marketing" style="--cor:var(--setor-marketing)">
+              <span class="av on"><nave-tripulante tipo="alien" capacete estado="pensando" size="36"></nave-tripulante></span>
+              <span class="ponte-item-txt"><b>Marketing</b><span class="digitando">Preparando o post<i></i><i></i><i></i></span></span>
+              <span class="ponte-hora"><time>09:10</time><i class="ponte-nova"></i></span>
+            </div>
+            <div class="ponte-item" data-cena-item="operacoes" style="--cor:var(--setor-operacoes)">
+              <span class="av on"><nave-tripulante tipo="robo" capacete estado="feliz" size="36"></nave-tripulante></span>
+              <span class="ponte-item-txt"><b>Operações</b><span>Resumo dos pedidos de ontem no rascunho.</span></span>
+              <span class="ponte-hora"><time>08:30</time><i class="ponte-nova"></i></span>
+            </div>
+            <div class="ponte-item" style="--cor:var(--setor-vendas)">
+              <span class="av"><nave-tripulante tipo="gato" estado="ouvindo" size="36"></nave-tripulante></span>
+              <span class="ponte-item-txt"><b>Vendas</b><span>Proposta no rascunho para revisar.</span></span>
+              <span class="ponte-hora"><time>08:12</time></span>
+            </div>
+            <div class="ponte-item" style="--cor:var(--setor-financeiro)">
+              <span class="av"><nave-tripulante tipo="gota" estado="parado" size="36"></nave-tripulante></span>
+              <span class="ponte-item-txt"><b>Financeiro</b><span>Pagamentos de ontem conferidos.</span></span>
+              <span class="ponte-hora"><time>07:58</time></span>
+            </div>
+            <div class="ponte-item" style="--cor:var(--setor-agenda)">
+              <span class="av"><nave-tripulante tipo="nuvem" estado="ouvindo" size="36"></nave-tripulante></span>
+              <span class="ponte-item-txt"><b>Agenda</b><span>Confirmações de amanhã no rascunho.</span></span>
+              <span class="ponte-hora"><time>07:40</time></span>
+            </div>
+            <div class="ponte-item" style="--cor:var(--setor-pessoas)">
+              <span class="av"><nave-tripulante tipo="polvo" estado="ouvindo" size="36"></nave-tripulante></span>
+              <span class="ponte-item-txt"><b>Pessoas</b><span>Escala da semana no rascunho.</span></span>
+              <span class="ponte-hora"><time>07:22</time></span>
+            </div>
+            <div class="ponte-item" style="--cor:var(--setor-conteudo)">
+              <span class="av"><nave-tripulante tipo="estrela" estado="feliz" size="36"></nave-tripulante></span>
+              <span class="ponte-item-txt"><b>Conteúdo</b><span>Ideias de post da semana.</span></span>
+              <span class="ponte-hora"><time>Ontem</time></span>
+            </div>
+            <div class="ponte-grupo">Capitão</div>
+            <div class="ponte-item" style="--cor:var(--cor-sucesso)">
+              <span class="av av-ico"><svg class="i"><use href="#i-ok"/></svg></span>
+              <span class="ponte-item-txt"><b>Aprovações</b><span>O que vai para fora espera você.</span></span>
+              <span class="ponte-hora"><i class="ponte-nova"></i></span>
+            </div>
+          </div>
+          <div class="ponte-chat">
+            <div class="ponte-cenas">
+              <div class="ponte-cena" data-cena="atendimento">
+                <div class="ponte-dia">Hoje, 09:12</div>
+                <div class="pm eu"><span class="pm-quem">Ana · equipe</span><p>Uma cliente quer trocar o tamanho do pedido. Prepara a resposta?</p></div>
+                <div class="pm ia" style="--cor:var(--setor-atendimento)">
+                  <span class="av"><nave-tripulante tipo="astronauta" estado="falando" size="32"></nave-tripulante></span>
+                  <div class="pm-corpo">
+                    <span class="pm-quem">Atendimento <span class="selo">IA</span><time>09:13</time></span>
+                    <span class="pm-ferr"><span><svg class="i"><use href="#i-loja"/></svg>Loja</span><span><svg class="i"><use href="#i-manual"/></svg>Manual de bordo</span></span>
+                    <div class="pm-tabela">
+                      <div class="pm-tabela-topo"><b>Troca de tamanho</b><span>3 etapas</span></div>
+                      <div class="pm-linha"><span class="pm-marca"><svg class="i ok"><use href="#i-check"/></svg><svg class="i apagado"><use href="#i-relogio"/></svg></span><span>Conferir o pedido na loja</span><span class="pm-mini" style="--cor:var(--setor-atendimento)"><nave-tripulante tipo="astronauta" estado="parado" size="18"></nave-tripulante>Atendimento</span></div>
+                      <div class="pm-linha"><span class="pm-marca"><svg class="i ok"><use href="#i-check"/></svg><svg class="i apagado"><use href="#i-relogio"/></svg></span><span>Ver o novo tamanho no estoque</span><span class="pm-mini" style="--cor:var(--setor-operacoes)"><nave-tripulante tipo="robo" capacete estado="parado" size="18"></nave-tripulante>Operações</span></div>
+                      <div class="pm-linha pendente" data-espera><span class="pm-marca"><svg class="i ok"><use href="#i-check"/></svg><svg class="i apagado"><use href="#i-relogio"/></svg></span><span>Resposta para a cliente</span><span class="pm-mini pm-espera"><span class="ok-antes">No rascunho</span><span class="ok-depois">Aprovada</span></span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="ponte-passe" style="--de:var(--setor-atendimento);--para:var(--setor-operacoes)"><span class="passe-av" style="--cor:var(--setor-atendimento)"><nave-tripulante tipo="astronauta" estado="falando" size="22"></nave-tripulante></span><span class="passe-trilha"><i></i><i></i><i></i></span><span class="passe-av" style="--cor:var(--setor-operacoes)"><nave-tripulante tipo="robo" capacete estado="feliz" size="22"></nave-tripulante></span><span class="passe-txt"><b>Atendimento passou para Operações</b><span>Ver o novo tamanho no estoque</span></span></div>
+                <div class="pm ia" style="--cor:var(--setor-operacoes)">
+                  <span class="av"><nave-tripulante tipo="robo" capacete estado="falando" size="32"></nave-tripulante></span>
+                  <div class="pm-corpo">
+                    <span class="pm-quem"><span>Operações</span><span class="selo">IA</span><time>09:14</time></span>
+                    <div class="pm-pergunta">
+                      <b>Tem o M em duas cores. Qual eu separo?</b>
+                      <span class="pm-op escolhida" data-escolha><kbd>A</kbd><span><b>Preto</b><span>A mesma cor do pedido</span></span></span>
+                      <span class="pm-op"><kbd>B</kbd><span><b>Azul</b><span>Troca a cor também</span></span></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pm eu pm-resposta"><span class="pm-quem">Ana · equipe</span><p><kbd>A</kbd><span>Preto</span></p></div>
+                <div class="pm ia" style="--cor:var(--setor-atendimento)">
+                  <span class="av"><nave-tripulante tipo="astronauta" estado="falando" size="32"></nave-tripulante></span>
+                  <div class="pm-corpo">
+                    <span class="pm-quem">Atendimento <span class="selo">IA</span><time>09:15</time></span>
+                    <p>Conferi o pedido na loja e segui a regra de troca do manual. Rascunho para a cliente:</p>
+                    <div class="pm-cartao">
+                      <blockquote>Oi! Dá para trocar, sim. Já separei o M preto para você.</blockquote>
+                      <div class="ponte-ok">
+                        <span class="ponte-ok-txt"><svg class="i"><use href="#i-ok"/></svg><span class="ok-antes">Vai para a cliente: espera o seu ok</span><span class="ok-depois">Aprovado por você. Saiu para a cliente.</span></span>
+                        <span class="acao-par"><span>Aprovar</span><span>Editar</span></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="pm-digitando" style="--cor:var(--setor-atendimento)"><span class="av"><nave-tripulante tipo="astronauta" estado="pensando" size="22"></nave-tripulante></span><span class="digitando"><i></i><i></i><i></i></span></div>
+              </div>
+              <div class="ponte-cena" data-cena="marketing" hidden>
+                <div class="ponte-dia">Hoje, 09:12</div>
+                <div class="pm eu"><span class="pm-quem">Léo · equipe</span><p>Monta o post da coleção nova para sexta?</p></div>
+                <div class="pm ia" style="--cor:var(--setor-marketing)">
+                  <span class="av"><nave-tripulante tipo="alien" capacete estado="falando" size="32"></nave-tripulante></span>
+                  <div class="pm-corpo">
+                    <span class="pm-quem">Marketing <span class="selo">IA</span><time>09:13</time></span>
+                    <span class="pm-ferr"><span><svg class="i"><use href="#i-pasta"/></svg>Fotos da loja</span><span><svg class="i"><use href="#i-manual"/></svg>Manual de bordo</span></span>
+                    <div class="pm-tabela">
+                      <div class="pm-tabela-topo"><b>Post da coleção nova</b><span>3 etapas</span></div>
+                      <div class="pm-linha"><span class="pm-marca"><svg class="i ok"><use href="#i-check"/></svg><svg class="i apagado"><use href="#i-relogio"/></svg></span><span>Escolher as fotos da coleção</span><span class="pm-mini" style="--cor:var(--setor-marketing)"><nave-tripulante tipo="alien" capacete estado="parado" size="18"></nave-tripulante>Marketing</span></div>
+                      <div class="pm-linha"><span class="pm-marca"><svg class="i ok"><use href="#i-check"/></svg><svg class="i apagado"><use href="#i-relogio"/></svg></span><span>Escrever a legenda</span><span class="pm-mini" style="--cor:var(--setor-conteudo)"><nave-tripulante tipo="estrela" estado="parado" size="18"></nave-tripulante>Conteúdo</span></div>
+                      <div class="pm-linha pendente" data-espera><span class="pm-marca"><svg class="i ok"><use href="#i-check"/></svg><svg class="i apagado"><use href="#i-relogio"/></svg></span><span>Arte do post</span><span class="pm-mini pm-espera"><span class="ok-antes">No rascunho</span><span class="ok-depois">Aprovada</span></span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="ponte-passe" style="--de:var(--setor-marketing);--para:var(--setor-conteudo)"><span class="passe-av" style="--cor:var(--setor-marketing)"><nave-tripulante tipo="alien" capacete estado="falando" size="22"></nave-tripulante></span><span class="passe-trilha"><i></i><i></i><i></i></span><span class="passe-av" style="--cor:var(--setor-conteudo)"><nave-tripulante tipo="estrela" estado="feliz" size="22"></nave-tripulante></span><span class="passe-txt"><b>Marketing passou para Conteúdo</b><span>Escrever a legenda</span></span></div>
+                <div class="pm ia" style="--cor:var(--setor-conteudo)">
+                  <span class="av"><nave-tripulante tipo="estrela" estado="falando" size="32"></nave-tripulante></span>
+                  <div class="pm-corpo">
+                    <span class="pm-quem"><span>Conteúdo</span><span class="selo">IA</span><time>09:14</time></span>
+                    <div class="pm-pergunta">
+                      <b>Onde a gente publica?</b>
+                      <span class="pm-dica">Escolha todas que servem.</span>
+                      <span class="pm-op escolhida" data-escolha><kbd>A</kbd><span><b>Instagram</b><span>Post e stories</span></span></span>
+                      <span class="pm-op escolhida" data-escolha><kbd>B</kbd><span><b>Status do WhatsApp</b><span>Para quem já é cliente</span></span></span>
+                      <span class="pm-op"><kbd>C</kbd><span><b>Facebook</b><span>O mesmo post do Instagram</span></span></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pm eu pm-resposta"><span class="pm-quem">Léo · equipe</span><p><kbd>A</kbd><span>Instagram</span><kbd>B</kbd><span>Status do WhatsApp</span></p></div>
+                <div class="pm ia" style="--cor:var(--setor-marketing)">
+                  <span class="av"><nave-tripulante tipo="alien" capacete estado="falando" size="32"></nave-tripulante></span>
+                  <div class="pm-corpo">
+                    <span class="pm-quem">Marketing <span class="selo">IA</span><time>09:15</time></span>
+                    <p>Legenda e arte prontas no rascunho:</p>
+                    <div class="pm-cartao">
+                      <span class="pm-anexos"><span><svg class="i"><use href="#i-doc"/></svg>legenda-sexta.txt</span><span><svg class="i"><use href="#i-imagem"/></svg>arte-colecao.png</span></span>
+                      <div class="ponte-ok">
+                        <span class="ponte-ok-txt"><svg class="i"><use href="#i-ok"/></svg><span class="ok-antes">Vai para o Instagram e o WhatsApp: espera o seu ok</span><span class="ok-depois">Aprovado por você. Agendado para sexta.</span></span>
+                        <span class="acao-par"><span>Aprovar</span><span>Editar</span></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="pm-digitando" style="--cor:var(--setor-marketing)"><span class="av"><nave-tripulante tipo="alien" capacete estado="pensando" size="22"></nave-tripulante></span><span class="digitando"><i></i><i></i><i></i></span></div>
+              </div>
+              <div class="ponte-cena" data-cena="operacoes" hidden>
+                <div class="ponte-dia">Hoje, 09:12</div>
+                <div class="pm eu"><span class="pm-quem">Carlos · equipe</span><p>Me manda o resumo dos pedidos de ontem?</p></div>
+                <div class="pm ia" style="--cor:var(--setor-operacoes)">
+                  <span class="av"><nave-tripulante tipo="robo" capacete estado="falando" size="32"></nave-tripulante></span>
+                  <div class="pm-corpo">
+                    <span class="pm-quem">Operações <span class="selo">IA</span><time>09:13</time></span>
+                    <span class="pm-ferr"><span><svg class="i"><use href="#i-loja"/></svg>Loja</span><span><svg class="i"><use href="#i-manual"/></svg>Manual de bordo</span></span>
+                    <div class="pm-tabela">
+                      <div class="pm-tabela-topo"><b>Pedidos de ontem</b><span>3 etapas</span></div>
+                      <div class="pm-linha"><span class="pm-marca"><svg class="i ok"><use href="#i-check"/></svg><svg class="i apagado"><use href="#i-relogio"/></svg></span><span>Juntar os pedidos da loja</span><span class="pm-mini" style="--cor:var(--setor-operacoes)"><nave-tripulante tipo="robo" capacete estado="parado" size="18"></nave-tripulante>Operações</span></div>
+                      <div class="pm-linha"><span class="pm-marca"><svg class="i ok"><use href="#i-check"/></svg><svg class="i apagado"><use href="#i-relogio"/></svg></span><span>Conferir os pagamentos</span><span class="pm-mini" style="--cor:var(--setor-financeiro)"><nave-tripulante tipo="gota" estado="parado" size="18"></nave-tripulante>Financeiro</span></div>
+                      <div class="pm-linha pendente" data-espera><span class="pm-marca"><svg class="i ok"><use href="#i-check"/></svg><svg class="i apagado"><use href="#i-relogio"/></svg></span><span>Aviso para os clientes</span><span class="pm-mini pm-espera"><span class="ok-antes">No rascunho</span><span class="ok-depois">Aprovada</span></span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="ponte-passe" style="--de:var(--setor-operacoes);--para:var(--setor-financeiro)"><span class="passe-av" style="--cor:var(--setor-operacoes)"><nave-tripulante tipo="robo" capacete estado="falando" size="22"></nave-tripulante></span><span class="passe-trilha"><i></i><i></i><i></i></span><span class="passe-av" style="--cor:var(--setor-financeiro)"><nave-tripulante tipo="gota" estado="feliz" size="22"></nave-tripulante></span><span class="passe-txt"><b>Operações passou para Financeiro</b><span>Conferir os pagamentos</span></span></div>
+                <div class="pm ia" style="--cor:var(--setor-operacoes)">
+                  <span class="av"><nave-tripulante tipo="robo" capacete estado="falando" size="32"></nave-tripulante></span>
+                  <div class="pm-corpo">
+                    <span class="pm-quem">Operações <span class="selo">IA</span><time>09:15</time></span>
+                    <p>Resumo pronto: 3 pedidos esperam a conferência do pagamento. Rascunho do aviso:</p>
+                    <div class="pm-cartao">
+                      <blockquote>Oi! Seu pedido já está separado. Assim que o pagamento for confirmado, ele sai para entrega.</blockquote>
+                      <div class="ponte-ok">
+                        <span class="ponte-ok-txt"><svg class="i"><use href="#i-ok"/></svg><span class="ok-antes">Vai para 3 clientes: espera o seu ok</span><span class="ok-depois">Aprovado por você. Avisos enviados.</span></span>
+                        <span class="acao-par"><span>Aprovar</span><span>Editar</span></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="pm-digitando" style="--cor:var(--setor-operacoes)"><span class="av"><nave-tripulante tipo="robo" capacete estado="pensando" size="22"></nave-tripulante></span><span class="digitando"><i></i><i></i><i></i></span></div>
+              </div>
+            </div>
+            <div class="ponte-precisa"><span data-cena-de="atendimento" style="--cor:var(--setor-atendimento)"><span class="av av-mini"><nave-tripulante tipo="astronauta" estado="ouvindo" size="18"></nave-tripulante></span>Atendimento precisa de você</span><span data-cena-de="marketing" style="--cor:var(--setor-marketing)" hidden><span class="av av-mini"><nave-tripulante tipo="alien" capacete estado="ouvindo" size="18"></nave-tripulante></span>Marketing precisa de você</span><span data-cena-de="operacoes" style="--cor:var(--setor-operacoes)" hidden><span class="av av-mini"><nave-tripulante tipo="robo" capacete estado="ouvindo" size="18"></nave-tripulante></span>Operações precisa de você</span></div>
+            <div class="ponte-msg"><span class="ponte-msg-mais"><svg class="i"><use href="#i-mais"/></svg></span><span data-cena-de="atendimento">Mensagem para Atendimento</span><span data-cena-de="marketing" hidden>Mensagem para Marketing</span><span data-cena-de="operacoes" hidden>Mensagem para Operações</span><span class="ponte-msg-ferr"><svg class="i"><use href="#i-doc"/></svg><svg class="i"><use href="#i-onda"/></svg><svg class="i"><use href="#i-mic"/></svg></span><span class="ponte-enviar"><svg class="i"><use href="#i-enviar"/></svg></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="ponte-rodape"><span aria-hidden="true">Exemplo ilustrativo, com dados fictícios.</span><button type="button" class="ponte-pausa" hidden><svg class="i se-roda" aria-hidden="true"><use href="#i-pausa"/></svg><span class="se-roda">Pausar a animação</span><svg class="i se-parado" aria-hidden="true"><use href="#i-tocar"/></svg><span class="se-parado">Continuar a animação</span></button><button type="button" class="ponte-pausa ponte-proxima" hidden><span>Próxima tela</span><svg class="i i-dir" aria-hidden="true"><use href="#i-avancar"/></svg></button></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="eyebrow"><span class="num">01</span>O dia a dia sem tripulação</p>
+        <h2 class="section-title">Mais trabalho do que mãos</h2>
+      </div>
+      <ul class="grid grade-dupla reveal-group">
+        <li class="card dor">Mensagem esperando enquanto o cliente esfria.</li>
+        <li class="card dor">Dado copiado de um sistema para outro, campo por campo.</li>
+        <li class="card dor">Conferir o que foi pago, confirmar consulta, responder a mesma pergunta de novo.</li>
+        <li class="card dor">E a sensação de que a empresa só anda quando você está olhando.</li>
+      </ul>
+      <p class="fecho section-lead reveal">Gente boa devia cuidar de gente e de decisão. O repetitivo pode ter tripulação.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt vozes" id="vozes" aria-labelledby="vozes-titulo">
+    <svg class="sprite" aria-hidden="true" focusable="false"><symbol id="i-forum" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10a5.5 5.5 0 0 1-8 4.9L3.5 16l1-3.2A5.5 5.5 0 1 1 15 10z"/><path d="M17.6 8.2A5.5 5.5 0 0 1 19.5 17l1 3.2-3.5-1.1a5.5 5.5 0 0 1-6.4-1.6"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9.2 5 2.8-5 2.8z" fill="currentColor"/></symbol></svg>
+    <div class="container">
+      <div class="section-header vozes-cabeca reveal">
+        <p class="eyebrow">Na voz de quem toca empresa</p>
+        <h2 class="section-title vozes-titulo" id="vozes-titulo">Você não está sozinho nisso.</h2>
+        <p class="section-lead">Frases públicas de donos de loja e de consultório, copiadas como foram escritas, sem nome nem foto. Não são clientes da NAVE: é a rotina que a tripulação vem assumir.</p>
+      </div>
+      <div class="vozes-janela">
+        <div class="vozes-trilho">
+          <ul class="vozes-mural" role="list">
+            <li class="voz"><div class="voz-topo"><span class="voz-av" style="--c:var(--setor-atendimento)" aria-hidden="true"><svg class="i"><use href="#i-agenda"/></svg></span><span class="voz-quem"><span class="voz-nome">Dona de consultório odontológico</span><span class="voz-onde">r/empreendedorismo · <time datetime="2026-11-25">nov. 2026</time></span></span><a class="voz-fonte" href="https://www.reddit.com/r/empreendedorismo/comments/1y4w80t/" target="_blank" rel="noopener nofollow" aria-label="Ver a conversa original no Reddit (abre em nova aba)"><svg class="i" aria-hidden="true"><use href="#i-forum"/></svg></a></div><blockquote class="voz-texto"><p>Tenho um consultório odontológico pequeno e <mark>faço praticamente tudo sozinha</mark>: anúncios, criativos, atendimento e follow-up.</p></blockquote></li>
+            <li class="voz"><div class="voz-topo"><span class="voz-av" style="--c:var(--setor-vendas)" aria-hidden="true"><svg class="i"><use href="#i-loja"/></svg></span><span class="voz-quem"><span class="voz-nome">Lojista</span><span class="voz-onde">r/ecommercebr · <time datetime="2026-11-25">nov. 2026</time></span></span><a class="voz-fonte" href="https://www.reddit.com/r/ecommercebr/comments/1y58j99/" target="_blank" rel="noopener nofollow" aria-label="Ver a conversa original no Reddit (abre em nova aba)"><svg class="i" aria-hidden="true"><use href="#i-forum"/></svg></a></div><blockquote class="voz-texto"><p>eu demoro pra fechar o valor com frete e mandar o Pix, e quando volto ele já <mark>esfriou</mark> ou comprou em outro lugar.</p></blockquote></li>
+            <li class="voz"><div class="voz-topo"><span class="voz-av" style="--c:var(--setor-financeiro)" aria-hidden="true"><svg class="i"><use href="#i-pag"/></svg></span><span class="voz-quem"><span class="voz-nome">Lojista</span><span class="voz-onde">r/ecommercebr · <time datetime="2026-11-03">nov. 2026</time></span></span><a class="voz-fonte" href="https://www.reddit.com/r/ecommercebr/comments/1xn6j5s/" target="_blank" rel="noopener nofollow" aria-label="Ver a conversa original no Reddit (abre em nova aba)"><svg class="i" aria-hidden="true"><use href="#i-forum"/></svg></a></div><blockquote class="voz-texto"><p>o que <mark>come meu tempo</mark> é conferir o que já foi pago e o que ainda não.</p></blockquote></li>
+            <li class="voz"><div class="voz-topo"><span class="voz-av" style="--c:var(--setor-agenda)" aria-hidden="true"><svg class="i"><use href="#i-agenda"/></svg></span><span class="voz-quem"><span class="voz-nome">Clínica odontológica</span><span class="voz-onde">Comentário no YouTube</span></span><a class="voz-fonte" href="https://www.youtube.com/watch?v=FhQcE-qz-q4" target="_blank" rel="noopener nofollow" aria-label="Ver o comentário original no YouTube (abre em nova aba)"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></a></div><blockquote class="voz-texto"><p><mark>Confirmamos todas as consultas</mark> um dia antes e mesmo assim pacientes faltam...</p></blockquote></li>
+            <li class="voz"><div class="voz-topo"><span class="voz-av" style="--c:var(--setor-estoque)" aria-hidden="true"><svg class="i"><use href="#i-planilha"/></svg></span><span class="voz-quem"><span class="voz-nome">Lojista de marketplace</span><span class="voz-onde">r/ecommercebr · <time datetime="2026-11-04">nov. 2026</time></span></span><a class="voz-fonte" href="https://www.reddit.com/r/ecommercebr/comments/1xnffph/" target="_blank" rel="noopener nofollow" aria-label="Ver a conversa original no Reddit (abre em nova aba)"><svg class="i" aria-hidden="true"><use href="#i-forum"/></svg></a></div><blockquote class="voz-texto"><p>Talvez eu pudesse usar meu tempo (que pode valer mais financeiramente) nas outras partes difíceis do negócio, em vez de ficar <mark>preenchendo campos</mark> nos sistemas...</p></blockquote></li>
+            <li class="voz"><div class="voz-topo"><span class="voz-av" style="--c:var(--setor-suporte)" aria-hidden="true"><svg class="i"><use href="#i-celular"/></svg></span><span class="voz-quem"><span class="voz-nome">Atende clientes pelo WhatsApp</span><span class="voz-onde">r/empreendedorismo · <time datetime="2025-11-13">nov. 2025</time></span></span><a class="voz-fonte" href="https://www.reddit.com/r/empreendedorismo/comments/1ow7so0/" target="_blank" rel="noopener nofollow" aria-label="Ver a conversa original no Reddit (abre em nova aba)"><svg class="i" aria-hidden="true"><use href="#i-forum"/></svg></a></div><blockquote class="voz-texto"><p>WhatsApp eh um negócio <mark>desgastante</mark>. Supostamente eh uma ferramenta assíncrona mas há uma expectativa generalizada de comunicação síncrona.</p></blockquote></li>
+            <li class="voz"><div class="voz-topo"><span class="voz-av" style="--c:var(--setor-atendimento)" aria-hidden="true"><svg class="i"><use href="#i-agenda"/></svg></span><span class="voz-quem"><span class="voz-nome">Dona de consultório odontológico</span><span class="voz-onde">r/empreendedorismo · <time datetime="2026-11-25">nov. 2026</time></span></span><a class="voz-fonte" href="https://www.reddit.com/r/empreendedorismo/comments/1y4w80t/" target="_blank" rel="noopener nofollow" aria-label="Ver a conversa original no Reddit (abre em nova aba)"><svg class="i" aria-hidden="true"><use href="#i-forum"/></svg></a></div><blockquote class="voz-texto"><p>muitas pessoas chegam pelos anúncios, demonstram interesse, conversam, mas depois simplesmente <mark>somem</mark>.</p></blockquote></li>
+            <li class="voz"><div class="voz-topo"><span class="voz-av" style="--c:var(--setor-vendas)" aria-hidden="true"><svg class="i"><use href="#i-loja"/></svg></span><span class="voz-quem"><span class="voz-nome">Lojista</span><span class="voz-onde">r/ecommercebr · <time datetime="2026-11-25">nov. 2026</time></span></span><a class="voz-fonte" href="https://www.reddit.com/r/ecommercebr/comments/1y58j99/" target="_blank" rel="noopener nofollow" aria-label="Ver a conversa original no Reddit (abre em nova aba)"><svg class="i" aria-hidden="true"><use href="#i-forum"/></svg></a></div><blockquote class="voz-texto"><p>O que percebo é que não perco tanto na primeira resposta, <mark>perco no meio</mark>.</p></blockquote></li>
+            <li class="voz"><div class="voz-topo"><span class="voz-av" style="--c:var(--setor-dados)" aria-hidden="true"><svg class="i"><use href="#i-ia"/></svg></span><span class="voz-quem"><span class="voz-nome">Lojista</span><span class="voz-onde">r/ecommercebr · <time datetime="2026-03-11">mar. 2026</time></span></span><a class="voz-fonte" href="https://www.reddit.com/r/ecommercebr/comments/1rqjl0b/" target="_blank" rel="noopener nofollow" aria-label="Ver a conversa original no Reddit (abre em nova aba)"><svg class="i" aria-hidden="true"><use href="#i-forum"/></svg></a></div><blockquote class="voz-texto"><p>Me sinto extremamente pressionado a utilizar a IA em todos os processos. Sinto que estou <mark>ficando mais para trás</mark> a cada dia</p></blockquote></li>
+            <li class="voz"><div class="voz-topo"><span class="voz-av" style="--c:var(--setor-agenda)" aria-hidden="true"><svg class="i"><use href="#i-agenda"/></svg></span><span class="voz-quem"><span class="voz-nome">Dentista</span><span class="voz-onde">Comentário no YouTube</span></span><a class="voz-fonte" href="https://www.youtube.com/watch?v=tCP_C3XDBSo" target="_blank" rel="noopener nofollow" aria-label="Ver o comentário original no YouTube (abre em nova aba)"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></a></div><blockquote class="voz-texto"><p>os pacientes de ortodontia mudam muito o dia da consulta. [...] <mark>mexe com toda a agenda</mark></p></blockquote></li>
+            <li class="voz"><div class="voz-topo"><span class="voz-av" style="--c:var(--setor-estoque)" aria-hidden="true"><svg class="i"><use href="#i-planilha"/></svg></span><span class="voz-quem"><span class="voz-nome">Lojista de marketplace</span><span class="voz-onde">r/ecommercebr · <time datetime="2026-11-04">nov. 2026</time></span></span><a class="voz-fonte" href="https://www.reddit.com/r/ecommercebr/comments/1xnffph/" target="_blank" rel="noopener nofollow" aria-label="Ver a conversa original no Reddit (abre em nova aba)"><svg class="i" aria-hidden="true"><use href="#i-forum"/></svg></a></div><blockquote class="voz-texto"><p>ainda assim eh ultra zoado a integracao das plataformas com o erp. Nao funciona minimamente bem, eh <mark>caos</mark>.</p></blockquote></li>
+            <li class="voz"><div class="voz-topo"><span class="voz-av" style="--c:var(--setor-vendas)" aria-hidden="true"><svg class="i"><use href="#i-loja"/></svg></span><span class="voz-quem"><span class="voz-nome">Lojista</span><span class="voz-onde">r/ecommercebr · <time datetime="2026-11-25">nov. 2026</time></span></span><a class="voz-fonte" href="https://www.reddit.com/r/ecommercebr/comments/1y58j99/" target="_blank" rel="noopener nofollow" aria-label="Ver a conversa original no Reddit (abre em nova aba)"><svg class="i" aria-hidden="true"><use href="#i-forum"/></svg></a></div><blockquote class="voz-texto"><p>deixar mensagens salvas no próprio WhatsApp pras <mark>perguntas que se repetem</mark> (prazo, frete, forma de pagamento)</p></blockquote></li>
+          </ul>
+        </div>
+      </div>
+      <div class="vozes-acoes">
+        <button class="button button-secondary vozes-pausa" type="button" hidden><svg class="i" aria-hidden="true"><use href="#i-pausa"/></svg><span class="vozes-pausar">Pausar as frases</span><span class="vozes-seguir">Continuar as frases</span></button>
+        <a class="button" href="contato/?origem=vozes">A sua rotina também é assim? Conte</a>
+      </div>
+          </div>
+  </section>
+
+  <section class="section estudos-faixa" aria-labelledby="estudos-titulo">
+    <svg class="sprite" aria-hidden="true" focusable="false"><symbol id="i-mapa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></symbol><symbol id="i-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol></svg>
+    <div class="container">
+      <div class="rail-header">
+        <div class="section-header reveal">
+          <p class="eyebrow">Blog</p>
+          <h2 class="section-title" id="estudos-titulo">Crew notes</h2>
+          <p class="section-lead">How AI agents really work, explained for the people who run the business.</p>
+        </div>
+        <a class="button button-secondary" href="../en/blog/" data-href-pt="blog/" data-href-en="en/blog/">Read the notes</a>
+      </div>
+      <ul class="estudos reveal-group" role="list"><li><a class="estudo" href="../en/blog/skills-agents-crews/" data-href-pt="blog/skill-agente-tripulacao/" data-href-en="en/blog/skills-agents-crews/"><span class="estudo-topo" style="--c1:var(--setor-pessoas);--c2:var(--setor-conteudo)" aria-hidden="true"><span class="estudo-par"><span class="estudo-av"><nave-tripulante tipo="astronauta" estado="feliz" size="48"></nave-tripulante></span><span class="estudo-ic"><svg class="i"><use href="#i-manual"/></svg></span></span></span><span class="estudo-corpo"><h3 class="estudo-titulo">Skills, agents and crews: the difference, explained for business owners</h3><span class="estudo-meta"><span class="estudo-tempo"><svg class="i"><use href="#i-relogio"/></svg>4 min read</span><span class="estudo-ler">Read article<svg class="i i-dir"><use href="#i-seta"/></svg></span></span></span></a></li><li><a class="estudo" href="../en/blog/always-on-agents/" data-href-pt="blog/agente-sempre-ligado/" data-href-en="en/blog/always-on-agents/"><span class="estudo-topo" style="--c1:var(--setor-agenda);--c2:var(--setor-atendimento)" aria-hidden="true"><span class="estudo-par"><span class="estudo-av"><nave-tripulante tipo="astronauta" estado="ouvindo" size="48"></nave-tripulante></span><span class="estudo-ic"><svg class="i"><use href="#i-relogio"/></svg></span></span></span><span class="estudo-corpo"><h3 class="estudo-titulo">"Always-on" agents aren't always on: how your AI crew wakes up</h3><span class="estudo-meta"><span class="estudo-tempo"><svg class="i"><use href="#i-relogio"/></svg>4 min read</span><span class="estudo-ler">Read article<svg class="i i-dir"><use href="#i-seta"/></svg></span></span></span></a></li><li><a class="estudo" href="../en/blog/ai-agent-setup/" data-href-pt="blog/implantacao-agentes-de-ia/" data-href-en="en/blog/ai-agent-setup/"><span class="estudo-topo" style="--c1:var(--setor-operacoes);--c2:var(--setor-vendas)" aria-hidden="true"><span class="estudo-par"><span class="estudo-av"><nave-tripulante tipo="astronauta" estado="pensando" size="48"></nave-tripulante></span><span class="estudo-ic"><svg class="i"><use href="#i-ferr"/></svg></span></span></span><span class="estudo-corpo"><h3 class="estudo-titulo">Why the setup matters more than the AI tool</h3><span class="estudo-meta"><span class="estudo-tempo"><svg class="i"><use href="#i-relogio"/></svg>4 min read</span><span class="estudo-ler">Read article<svg class="i i-dir"><use href="#i-seta"/></svg></span></span></span></a></li><li><a class="estudo" href="../en/blog/agent-skill-map/" data-href-pt="blog/mapa-de-skills-agentes/" data-href-en="en/blog/agent-skill-map/"><span class="estudo-topo" style="--c1:var(--setor-marketing);--c2:var(--setor-financeiro)" aria-hidden="true"><span class="estudo-par"><span class="estudo-av"><nave-tripulante tipo="astronauta" estado="falando" size="48"></nave-tripulante></span><span class="estudo-ic"><svg class="i"><use href="#i-mapa"/></svg></span></span></span><span class="estudo-corpo"><h3 class="estudo-titulo">Mapping the skills of an agent team: organizing a crew around results</h3><span class="estudo-meta"><span class="estudo-tempo"><svg class="i"><use href="#i-relogio"/></svg>4 min read</span><span class="estudo-ler">Read article<svg class="i i-dir"><use href="#i-seta"/></svg></span></span></span></a></li></ul>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="ideia">
+    <div class="container reveal">
+      <p class="eyebrow"><span class="num">02</span>A ideia</p>
+      <h2 class="manifesto-quote">Sua empresa ganha uma nave: um servidor só dela, onde astronautas de IA trabalham com as ferramentas que a gente instala a bordo. A gente configura e entrega; sua equipe fala com eles pelo WhatsApp, e <span class="destaque">você comanda.</span></h2>
+      <p class="manifesto-assina">Yapay zekâ mürettebat. İnsan kaptan.</p>
+    </div>
+  </section>
+
+  <section class="section" id="tripulacao">
+    <div class="container">
+      <div class="rail-header">
+        <div class="section-header reveal">
+          <p class="eyebrow"><span class="num">03</span>A tripulação</p>
+          <h2 class="section-title">Conheça a tripulação</h2>
+          <p class="section-lead">Aqui todo mundo é astronauta. A tripulação funciona como uma biblioteca: cada astronauta chega com uma função e as habilidades (skills) que ela pede, nada além. Passe pelas setas para ver mais e escolha com quem começar: de 1 a 3 na primeira missão.</p>
+        </div>
+        <div class="rail-controls glass glass-bar" data-rail-controls="tripulacao" hidden>
+          <button class="button-icon" type="button" data-rail-prev aria-controls="tripulacao-trilho" aria-label="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="button-icon" type="button" data-rail-next aria-controls="tripulacao-trilho" aria-label="Próximo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <ul class="rail reveal" id="tripulacao-trilho" data-rail="tripulacao" aria-label="Tripulantes">
+        <li class="card trip" style="--cor:var(--setor-atendimento)">
+          <nave-tripulante tipo="astronauta" estado="ouvindo" size="128"></nave-tripulante>
+          <h3 class="card-title">Atendimento</h3>
+          <ul class="card-text">
+            <li>Responde as dúvidas da equipe sobre produtos e regras</li>
+            <li>Prepara respostas para clientes</li>
+            <li>Passa para uma pessoa quando precisa</li>
+          </ul>
+        </li>
+        <li class="card trip" style="--cor:var(--setor-marketing)">
+          <nave-tripulante tipo="alien" capacete estado="pensando" size="128"></nave-tripulante>
+          <h3 class="card-title">Marketing</h3>
+          <ul class="card-text">
+            <li>Rascunha posts e textos de anúncio</li>
+            <li>Segue o tom de voz da sua empresa</li>
+            <li>Nada é publicado sem o seu ok</li>
+          </ul>
+        </li>
+        <li class="card trip" style="--cor:var(--setor-operacoes)">
+          <nave-tripulante tipo="robo" capacete estado="falando" size="128"></nave-tripulante>
+          <h3 class="card-title">Operações</h3>
+          <ul class="card-text">
+            <li>Resume pedidos e confere pagamentos</li>
+            <li>Monta relatórios e listas de confirmação</li>
+            <li>Leva dado de um sistema para outro</li>
+          </ul>
+        </li>
+        <li class="card trip" style="--cor:var(--setor-vendas)">
+          <nave-tripulante tipo="gato" estado="feliz" size="128"></nave-tripulante>
+          <h3 class="card-title">Vendas</h3>
+          <ul class="card-text">
+            <li>Organiza contatos e o próximo passo de cada venda</li>
+            <li>Monta propostas a partir dos seus modelos</li>
+            <li>Lembra você de quem está esperando retorno</li>
+          </ul>
+        </li>
+        <li class="card trip" style="--cor:var(--setor-financeiro)">
+          <nave-tripulante tipo="gota" estado="parado" size="128"></nave-tripulante>
+          <h3 class="card-title">Financeiro</h3>
+          <ul class="card-text">
+            <li>Confere contas a pagar e a receber</li>
+            <li>Separa notas e comprovantes</li>
+            <li>Avisa quando um valor não bate</li>
+          </ul>
+        </li>
+        <li class="card trip" style="--cor:var(--setor-agenda)">
+          <nave-tripulante tipo="nuvem" estado="ouvindo" size="128"></nave-tripulante>
+          <h3 class="card-title">Agenda</h3>
+          <ul class="card-text">
+            <li>Marca e remarca horários</li>
+            <li>Prepara lembretes dos compromissos</li>
+            <li>Organiza a semana da equipe</li>
+          </ul>
+        </li>
+        <li class="card trip" style="--cor:var(--setor-pesquisa)">
+          <nave-tripulante tipo="planeta" estado="pensando" size="128"></nave-tripulante>
+          <h3 class="card-title">Pesquisa</h3>
+          <ul class="card-text">
+            <li>Busca informação em sites e documentos</li>
+            <li>Compara concorrentes e ofertas</li>
+            <li>Entrega um resumo com as fontes</li>
+          </ul>
+        </li>
+        <li class="card trip" style="--cor:var(--setor-pessoas)">
+          <nave-tripulante tipo="polvo" estado="falando" size="128"></nave-tripulante>
+          <h3 class="card-title">Pessoas</h3>
+          <ul class="card-text">
+            <li>Organiza currículos e entrevistas</li>
+            <li>Tira dúvidas internas sobre regras e benefícios</li>
+            <li>Prepara a chegada de quem entra no time</li>
+          </ul>
+        </li>
+        <li class="card trip" style="--cor:var(--setor-conteudo)">
+          <nave-tripulante tipo="estrela" estado="feliz" size="128"></nave-tripulante>
+          <h3 class="card-title">Conteúdo</h3>
+          <ul class="card-text">
+            <li>Escreve roteiros e legendas</li>
+            <li>Transforma um texto em vários formatos</li>
+            <li>Nada sai publicado sem o seu ok</li>
+          </ul>
+        </li>
+        <li class="card trip" style="--cor:var(--setor-estoque)">
+          <nave-tripulante tipo="urso" estado="ouvindo" size="128"></nave-tripulante>
+          <h3 class="card-title">Estoque e compras</h3>
+          <ul class="card-text">
+            <li>Avisa quando um item está acabando</li>
+            <li>Monta o pedido de compra para você aprovar</li>
+            <li>Confere o que chegou com o que foi pedido</li>
+          </ul>
+        </li>
+        <li class="card trip" style="--cor:var(--setor-suporte)">
+          <nave-tripulante tipo="coelho" estado="pensando" size="128"></nave-tripulante>
+          <h3 class="card-title">Suporte técnico</h3>
+          <ul class="card-text">
+            <li>Guia o cliente com um passo a passo</li>
+            <li>Abre um chamado quando precisa de uma pessoa</li>
+            <li>Registra o que foi resolvido</li>
+          </ul>
+        </li>
+        <li class="card trip" style="--cor:var(--setor-dados)">
+          <nave-tripulante tipo="gema" estado="falando" size="128"></nave-tripulante>
+          <h3 class="card-title">Dados</h3>
+          <ul class="card-text">
+            <li>Junta os números num relatório</li>
+            <li>Responde sobre vendas e metas</li>
+            <li>Mostra a fonte de cada número</li>
+          </ul>
+        </li>
+      </ul>
+      <p class="secao-cta"><a class="button button-secondary" href="contato/?origem=tripulacao">Bu mürettebatı istiyorum</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container zap">
+      <div class="section-header reveal">
+        <p class="eyebrow"><span class="num">04</span>O rádio da nave</p>
+        <h2 class="section-title">Sua equipe fala com eles pelo WhatsApp</h2>
+        <p class="section-lead">Um grupo por setor. A equipe pede, o astronauta entrega o rascunho, e o que vai para fora espera o seu "ok".</p>
+        <p class="section-lead">É IA, e diz que é. Quem decide é gente.</p>
+      </div>
+      <div class="celular reveal">
+        <header>
+          <nave-tripulante tipo="robo" capacete estado="feliz" size="40"></nave-tripulante>
+          <div>Operações · Loja<small>Astronauta (IA), Ana, Carlos</small></div>
+        </header>
+        <div class="msg eu">Astronauta, me manda o resumo dos pedidos de ontem?</div>
+        <div class="msg ia"><b>Astronauta (IA)</b>Pronto. 3 pedidos aguardam conferência de pagamento. Deixei a lista no rascunho. Quer que eu avise os clientes depois da sua aprovação?</div>
+        <div class="msg eu">Pode preparar, eu aprovo antes.</div>
+        <p class="exemplo">Exemplo ilustrativo, com dados fictícios.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="como">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="eyebrow"><span class="num">05</span>Como a nave funciona</p>
+        <h2 class="section-title">Tudo a bordo</h2>
+        <p class="section-lead">Dentro da nave vão a tripulação de astronautas e as ferramentas que eles usam: conectores (MCP) e modelos de IA. E a nave fica ligada ao nosso comando pela Hostinger.</p>
+      </div>
+      <ol class="grid esquema reveal-group" aria-label="O caminho de um pedido dentro da nave">
+        <li class="card"><span class="passo">PASSO 1</span>
+          <div class="mini" aria-hidden="true"><span class="mini-cab"><svg class="i"><use href="#i-radio"/></svg>Atendimento · grupo do setor</span><span class="mini-bolha eu">Prepara a resposta da cliente?</span></div>
+          <h3 class="card-title">Sua equipe pede</h3><p class="card-text">Pelo WhatsApp, num grupo do setor.</p></li>
+        <li class="card"><span class="passo">PASSO 2</span>
+          <div class="mini mini-linha" aria-hidden="true" style="--cor:var(--setor-atendimento)"><span class="av"><nave-tripulante tipo="astronauta" estado="pensando" size="36"></nave-tripulante></span><span class="mini-bolha digitando"><i></i><i></i><i></i></span><span class="chip chip-p"><svg class="i"><use href="#i-manual"/></svg>Manual de bordo</span></div>
+          <h3 class="card-title">O astronauta prepara</h3><p class="card-text">Com o manual de bordo da empresa.</p></li>
+        <li class="card"><span class="passo">PASSO 3</span>
+          <div class="mini mini-chips" aria-hidden="true"><span class="chip chip-p ligado"><svg class="i"><use href="#i-loja"/></svg>Loja<svg class="i"><use href="#i-check"/></svg></span><span class="chip chip-p ligado"><svg class="i"><use href="#i-agenda"/></svg>Agenda<svg class="i"><use href="#i-check"/></svg></span><span class="chip chip-p desligado"><svg class="i"><use href="#i-planilha"/></svg>Planilhas</span><span class="chip chip-p desligado"><svg class="i"><use href="#i-email"/></svg>E-mail</span></div>
+          <h3 class="card-title">Usa as ferramentas a bordo</h3><p class="card-text">Só as que a função dele pede.</p></li>
+        <li class="card"><span class="passo">PASSO 4</span>
+          <div class="mini" aria-hidden="true"><span class="mini-cab"><svg class="i"><use href="#i-ok"/></svg>Rascunho pronto</span><span class="acao-par"><span>Aprovar</span><span>Editar</span></span></div>
+          <h3 class="card-title">O capitão aprova</h3><p class="card-text">O que sai para fora espera o seu ok.</p></li>
+      </ol>
+      <ul class="bento reveal-group">
+        <li class="card">
+          <div class="vitrine" aria-hidden="true"><div class="jan">
+            <div class="jan-cab"><span><span class="pulse-dot"></span>Nave da sua empresa</span><span class="apagado">ligada</span></div>
+            <div class="linha-app"><span class="av av-ico"><svg class="i"><use href="#i-servidor"/></svg></span><span class="ponte-item-txt"><b>Servidor na Hostinger</b><span>Só da sua empresa, sempre ligado</span></span><span class="ok"><svg class="i"><use href="#i-check"/></svg></span></div>
+            <div class="linha-app"><span class="av av-ico"><svg class="i"><use href="#i-sinal"/></svg></span><span class="ponte-item-txt"><b>Ligada ao comando</b><span>Central da OZATI</span></span><span class="pulse-dot"></span></div>
+            <div class="linha-app"><span class="av av-ico"><svg class="i"><use href="#i-trip"/></svg></span><span class="ponte-item-txt"><b>Tripulação a bordo</b></span><span class="trio-mini"><nave-tripulante tipo="astronauta" estado="parado" size="26"></nave-tripulante><nave-tripulante tipo="alien" capacete estado="ouvindo" size="26"></nave-tripulante><nave-tripulante tipo="robo" capacete estado="feliz" size="26"></nave-tripulante><nave-tripulante tipo="gato" estado="ouvindo" size="26"></nave-tripulante><nave-tripulante tipo="gota" estado="parado" size="26"></nave-tripulante></span></div>
+          </div></div>
+          <h3 class="card-title">A nave</h3><p class="card-text">Um servidor na Hostinger, só da sua empresa e sempre ligado, conectado ao nosso comando.</p></li>
+        <li class="card bento-larga">
+          <div class="vitrine" aria-hidden="true"><div class="jan">
+            <div class="jan-cab"><span><svg class="i"><use href="#i-trip"/></svg>Tripulação</span><span class="apagado">a bordo agora</span></div>
+            <div class="linha-app" style="--cor:var(--setor-atendimento)"><span class="av"><nave-tripulante tipo="astronauta" estado="ouvindo" size="34"></nave-tripulante></span><span class="ponte-item-txt"><b>Atendimento</b><span>Responde dúvidas e prepara respostas</span></span><span class="estado"><i></i>Ouvindo</span></div>
+            <div class="linha-app" style="--cor:var(--setor-marketing)"><span class="av"><nave-tripulante tipo="alien" capacete estado="pensando" size="34"></nave-tripulante></span><span class="ponte-item-txt"><b>Marketing</b><span>Rascunha posts no tom da empresa</span></span><span class="estado"><i></i>Preparando</span></div>
+            <div class="linha-app" style="--cor:var(--setor-operacoes)"><span class="av"><nave-tripulante tipo="robo" capacete estado="feliz" size="34"></nave-tripulante></span><span class="ponte-item-txt"><b>Operações</b><span>Resume pedidos e confere pagamentos</span></span><span class="estado"><i></i>Pronto</span></div>
+            <div class="linha-app" style="--cor:var(--setor-vendas)"><span class="av"><nave-tripulante tipo="gato" estado="ouvindo" size="34"></nave-tripulante></span><span class="ponte-item-txt"><b>Vendas</b><span>Monta propostas a partir dos seus modelos</span></span><span class="estado"><i></i>Ouvindo</span></div>
+            <div class="linha-app" style="--cor:var(--setor-financeiro)"><span class="av"><nave-tripulante tipo="gota" estado="parado" size="34"></nave-tripulante></span><span class="ponte-item-txt"><b>Financeiro</b><span>Confere contas a pagar e a receber</span></span><span class="estado"><i></i>Pronto</span></div>
+          </div></div>
+          <h3 class="card-title">Os astronautas</h3><p class="card-text">Agentes de IA, cada um com uma função.</p></li>
+        <li class="card bento-larga">
+          <div class="vitrine vitrine-esteira" aria-hidden="true">
+            <p class="esteira-rot">Conectores (MCP)</p>
+            <div class="esteira"><div class="esteira-faixa" style="animation-duration: 104s"><span class="lote"><span class="chip chip-logo"><img src="../marca/logos/composio.png?v=267703a378" alt="" width="22" height="22" loading="lazy" decoding="async">Composio</span><span class="chip chip-logo"><img src="../marca/logos/firecrawl.svg?v=bed029ed83" alt="" width="22" height="22" loading="lazy" decoding="async">Firecrawl</span><span class="chip chip-logo"><img src="../marca/logos/whatsapp.svg?v=bdd253de25" alt="" width="22" height="22" loading="lazy" decoding="async">WhatsApp</span><span class="chip chip-logo"><img src="../marca/logos/gmail.svg?v=9e2c069720" alt="" width="22" height="22" loading="lazy" decoding="async">Gmail</span><span class="chip chip-logo"><img src="../marca/logos/slack.svg?v=d629401b52" alt="" width="22" height="22" loading="lazy" decoding="async">Slack</span><span class="chip chip-logo"><img src="../marca/logos/discord.svg?v=1dc57ff81a" alt="" width="22" height="22" loading="lazy" decoding="async">Discord</span><span class="chip chip-logo"><img src="../marca/logos/telegram.svg?v=438f173ba8" alt="" width="22" height="22" loading="lazy" decoding="async">Telegram</span><span class="chip chip-logo"><img src="../marca/logos/googlecalendar.svg?v=8577ca6334" alt="" width="22" height="22" loading="lazy" decoding="async">Google Agenda</span><span class="chip chip-logo"><img src="../marca/logos/googlesheets.svg?v=379cc279ba" alt="" width="22" height="22" loading="lazy" decoding="async">Planilhas Google</span><span class="chip chip-logo"><img src="../marca/logos/googledocs.svg?v=40ba807612" alt="" width="22" height="22" loading="lazy" decoding="async">Google Docs</span><span class="chip chip-logo"><img src="../marca/logos/googleslides.svg?v=d8ed29ab05" alt="" width="22" height="22" loading="lazy" decoding="async">Google Slides</span><span class="chip chip-logo"><img src="../marca/logos/googledrive.svg?v=c335280622" alt="" width="22" height="22" loading="lazy" decoding="async">Google Drive</span><span class="chip chip-logo"><img src="../marca/logos/dropbox.svg?v=99c4d2fca5" alt="" width="22" height="22" loading="lazy" decoding="async">Dropbox</span><span class="chip chip-logo"><img src="../marca/logos/notion.svg?v=46796de58d" alt="" width="22" height="22" loading="lazy" decoding="async">Notion</span><span class="chip chip-logo"><img src="../marca/logos/hubspot.svg?v=68b64ca492" alt="" width="22" height="22" loading="lazy" decoding="async">HubSpot</span><span class="chip chip-logo"><img src="../marca/logos/intercom.svg?v=bdaf7b4bae" alt="" width="22" height="22" loading="lazy" decoding="async">Intercom</span><span class="chip chip-logo"><img src="../marca/logos/buffer.svg?v=575c0cc737" alt="" width="22" height="22" loading="lazy" decoding="async">Buffer</span><span class="chip chip-logo"><img src="../marca/logos/shopify.svg?v=d84b5666d6" alt="" width="22" height="22" loading="lazy" decoding="async">Shopify</span><span class="chip chip-logo"><img src="../marca/logos/stripe.svg?v=b71e5d4592" alt="" width="22" height="22" loading="lazy" decoding="async">Stripe</span><span class="chip chip-logo"><img src="../marca/logos/mercadopago.svg?v=ae08e0d9bd" alt="" width="22" height="22" loading="lazy" decoding="async">Mercado Pago</span><span class="chip chip-logo"><img src="../marca/logos/square.svg?v=92ca53e796" alt="" width="22" height="22" loading="lazy" decoding="async">Square</span><span class="chip chip-logo"><img src="../marca/logos/1password.svg?v=ca3cf1faa3" alt="" width="22" height="22" loading="lazy" decoding="async">1Password</span><span class="chip chip-logo"><img src="../marca/logos/bitwarden.svg?v=78a0a7db9b" alt="" width="22" height="22" loading="lazy" decoding="async">Bitwarden</span><span class="chip chip-logo"><img src="../marca/logos/semrush.svg?v=7931efaf5e" alt="" width="22" height="22" loading="lazy" decoding="async">Semrush</span><span class="chip chip-logo"><img src="../marca/logos/ahrefs.png?v=951d54b46c" alt="" width="22" height="22" loading="lazy" decoding="async">Ahrefs</span><span class="chip chip-logo"><img src="../marca/logos/huggingface.svg?v=94da4f92fc" alt="" width="22" height="22" loading="lazy" decoding="async">Hugging Face</span><span class="chip chip-logo"><img src="../marca/logos/vercel.svg?v=5964d216b6" alt="" width="22" height="22" loading="lazy" decoding="async">Vercel</span><span class="chip chip-logo"><img src="../marca/logos/cloudflare.svg?v=7d266d379f" alt="" width="22" height="22" loading="lazy" decoding="async">Cloudflare</span><span class="chip chip-logo"><img src="../marca/logos/mixpanel.svg?v=7c886c388b" alt="" width="22" height="22" loading="lazy" decoding="async">Mixpanel</span></span><span class="lote"><span class="chip chip-logo"><img src="../marca/logos/composio.png?v=267703a378" alt="" width="22" height="22" loading="lazy" decoding="async">Composio</span><span class="chip chip-logo"><img src="../marca/logos/firecrawl.svg?v=bed029ed83" alt="" width="22" height="22" loading="lazy" decoding="async">Firecrawl</span><span class="chip chip-logo"><img src="../marca/logos/whatsapp.svg?v=bdd253de25" alt="" width="22" height="22" loading="lazy" decoding="async">WhatsApp</span><span class="chip chip-logo"><img src="../marca/logos/gmail.svg?v=9e2c069720" alt="" width="22" height="22" loading="lazy" decoding="async">Gmail</span><span class="chip chip-logo"><img src="../marca/logos/slack.svg?v=d629401b52" alt="" width="22" height="22" loading="lazy" decoding="async">Slack</span><span class="chip chip-logo"><img src="../marca/logos/discord.svg?v=1dc57ff81a" alt="" width="22" height="22" loading="lazy" decoding="async">Discord</span><span class="chip chip-logo"><img src="../marca/logos/telegram.svg?v=438f173ba8" alt="" width="22" height="22" loading="lazy" decoding="async">Telegram</span><span class="chip chip-logo"><img src="../marca/logos/googlecalendar.svg?v=8577ca6334" alt="" width="22" height="22" loading="lazy" decoding="async">Google Agenda</span><span class="chip chip-logo"><img src="../marca/logos/googlesheets.svg?v=379cc279ba" alt="" width="22" height="22" loading="lazy" decoding="async">Planilhas Google</span><span class="chip chip-logo"><img src="../marca/logos/googledocs.svg?v=40ba807612" alt="" width="22" height="22" loading="lazy" decoding="async">Google Docs</span><span class="chip chip-logo"><img src="../marca/logos/googleslides.svg?v=d8ed29ab05" alt="" width="22" height="22" loading="lazy" decoding="async">Google Slides</span><span class="chip chip-logo"><img src="../marca/logos/googledrive.svg?v=c335280622" alt="" width="22" height="22" loading="lazy" decoding="async">Google Drive</span><span class="chip chip-logo"><img src="../marca/logos/dropbox.svg?v=99c4d2fca5" alt="" width="22" height="22" loading="lazy" decoding="async">Dropbox</span><span class="chip chip-logo"><img src="../marca/logos/notion.svg?v=46796de58d" alt="" width="22" height="22" loading="lazy" decoding="async">Notion</span><span class="chip chip-logo"><img src="../marca/logos/hubspot.svg?v=68b64ca492" alt="" width="22" height="22" loading="lazy" decoding="async">HubSpot</span><span class="chip chip-logo"><img src="../marca/logos/intercom.svg?v=bdaf7b4bae" alt="" width="22" height="22" loading="lazy" decoding="async">Intercom</span><span class="chip chip-logo"><img src="../marca/logos/buffer.svg?v=575c0cc737" alt="" width="22" height="22" loading="lazy" decoding="async">Buffer</span><span class="chip chip-logo"><img src="../marca/logos/shopify.svg?v=d84b5666d6" alt="" width="22" height="22" loading="lazy" decoding="async">Shopify</span><span class="chip chip-logo"><img src="../marca/logos/stripe.svg?v=b71e5d4592" alt="" width="22" height="22" loading="lazy" decoding="async">Stripe</span><span class="chip chip-logo"><img src="../marca/logos/mercadopago.svg?v=ae08e0d9bd" alt="" width="22" height="22" loading="lazy" decoding="async">Mercado Pago</span><span class="chip chip-logo"><img src="../marca/logos/square.svg?v=92ca53e796" alt="" width="22" height="22" loading="lazy" decoding="async">Square</span><span class="chip chip-logo"><img src="../marca/logos/1password.svg?v=ca3cf1faa3" alt="" width="22" height="22" loading="lazy" decoding="async">1Password</span><span class="chip chip-logo"><img src="../marca/logos/bitwarden.svg?v=78a0a7db9b" alt="" width="22" height="22" loading="lazy" decoding="async">Bitwarden</span><span class="chip chip-logo"><img src="../marca/logos/semrush.svg?v=7931efaf5e" alt="" width="22" height="22" loading="lazy" decoding="async">Semrush</span><span class="chip chip-logo"><img src="../marca/logos/ahrefs.png?v=951d54b46c" alt="" width="22" height="22" loading="lazy" decoding="async">Ahrefs</span><span class="chip chip-logo"><img src="../marca/logos/huggingface.svg?v=94da4f92fc" alt="" width="22" height="22" loading="lazy" decoding="async">Hugging Face</span><span class="chip chip-logo"><img src="../marca/logos/vercel.svg?v=5964d216b6" alt="" width="22" height="22" loading="lazy" decoding="async">Vercel</span><span class="chip chip-logo"><img src="../marca/logos/cloudflare.svg?v=7d266d379f" alt="" width="22" height="22" loading="lazy" decoding="async">Cloudflare</span><span class="chip chip-logo"><img src="../marca/logos/mixpanel.svg?v=7c886c388b" alt="" width="22" height="22" loading="lazy" decoding="async">Mixpanel</span></span></div></div>
+            <div class="esteira inversa"><div class="esteira-faixa" style="animation-duration: 108s"><span class="lote"><span class="chip chip-logo"><img src="../marca/logos/canva.svg?v=04cd75f600" alt="" width="22" height="22" loading="lazy" decoding="async">Canva</span><span class="chip chip-logo"><img src="../marca/logos/figma.svg?v=2d3dec1b7d" alt="" width="22" height="22" loading="lazy" decoding="async">Figma</span><span class="chip chip-logo"><img src="../marca/logos/paper.png?v=d5d813e3aa" alt="" width="22" height="22" loading="lazy" decoding="async">Paper</span><span class="chip chip-logo"><img src="../marca/logos/higgsfield.png?v=195447753f" alt="" width="22" height="22" loading="lazy" decoding="async">Higgsfield</span><span class="chip chip-logo"><img src="../marca/logos/sunra.png?v=0b6802d97f" alt="" width="22" height="22" loading="lazy" decoding="async">Sunra</span><span class="chip chip-logo"><img src="../marca/logos/meta.svg?v=3997c52ea2" alt="" width="22" height="22" loading="lazy" decoding="async">Meta</span><span class="chip chip-logo"><img src="../marca/logos/instagram.svg?v=2aa6b9997d" alt="" width="22" height="22" loading="lazy" decoding="async">Instagram</span><span class="chip chip-logo"><img src="../marca/logos/trello.svg?v=a2f6eaabcb" alt="" width="22" height="22" loading="lazy" decoding="async">Trello</span><span class="chip chip-logo"><img src="../marca/logos/clickup.svg?v=16b58a7d24" alt="" width="22" height="22" loading="lazy" decoding="async">ClickUp</span><span class="chip chip-logo"><img src="../marca/logos/linear.svg?v=8873feb811" alt="" width="22" height="22" loading="lazy" decoding="async">Linear</span><span class="chip chip-logo"><img src="../marca/logos/todoist.svg?v=242475c9d6" alt="" width="22" height="22" loading="lazy" decoding="async">Todoist</span><span class="chip chip-logo"><img src="../marca/logos/airtable.svg?v=1ba1ee3208" alt="" width="22" height="22" loading="lazy" decoding="async">Airtable</span><span class="chip chip-logo"><img src="../marca/logos/coda.svg?v=6a983e8f12" alt="" width="22" height="22" loading="lazy" decoding="async">Coda</span><span class="chip chip-logo"><img src="../marca/logos/craft.png?v=28ed183d25" alt="" width="22" height="22" loading="lazy" decoding="async">Craft</span><span class="chip chip-logo"><img src="../marca/logos/obsidian.svg?v=e62169e0f4" alt="" width="22" height="22" loading="lazy" decoding="async">Obsidian</span><span class="chip chip-logo"><img src="../marca/logos/evernote.svg?v=edcec3bc88" alt="" width="22" height="22" loading="lazy" decoding="async">Evernote</span><span class="chip chip-logo"><img src="../marca/logos/miro.svg?v=ea1bedb4f6" alt="" width="22" height="22" loading="lazy" decoding="async">Miro</span><span class="chip chip-logo"><img src="../marca/logos/calendly.svg?v=1b2053ccef" alt="" width="22" height="22" loading="lazy" decoding="async">Calendly</span><span class="chip chip-logo"><img src="../marca/logos/supabase.svg?v=2a104a7daf" alt="" width="22" height="22" loading="lazy" decoding="async">Supabase</span><span class="chip chip-logo"><img src="../marca/logos/hostinger.svg?v=ab9e59576b" alt="" width="22" height="22" loading="lazy" decoding="async">Hostinger</span><span class="chip chip-logo"><img src="../marca/logos/webflow.svg?v=fc490c607f" alt="" width="22" height="22" loading="lazy" decoding="async">Webflow</span><span class="chip chip-logo"><img src="../marca/logos/wix.svg?v=ed3945c951" alt="" width="22" height="22" loading="lazy" decoding="async">Wix</span><span class="chip chip-logo"><img src="../marca/logos/posthog.svg?v=cdb60e4d09" alt="" width="22" height="22" loading="lazy" decoding="async">PostHog</span><span class="chip chip-logo"><img src="../marca/logos/elevenlabs.svg?v=501cf2c53a" alt="" width="22" height="22" loading="lazy" decoding="async">ElevenLabs</span><span class="chip chip-logo"><img src="../marca/logos/zapier.svg?v=5962b01f13" alt="" width="22" height="22" loading="lazy" decoding="async">Zapier</span><span class="chip chip-logo"><img src="../marca/logos/n8n.svg?v=f88e15312f" alt="" width="22" height="22" loading="lazy" decoding="async">n8n</span><span class="chip chip-logo"><img src="../marca/logos/make.svg?v=0f302e03dd" alt="" width="22" height="22" loading="lazy" decoding="async">Make</span><span class="chip chip-logo"><img src="../marca/logos/wordpress.svg?v=f6d0fef83a" alt="" width="22" height="22" loading="lazy" decoding="async">WordPress</span><span class="chip chip-logo"><img src="../marca/logos/mailchimp.svg?v=fca82319e5" alt="" width="22" height="22" loading="lazy" decoding="async">Mailchimp</span><span class="chip chip-logo"><img src="../marca/logos/brave.svg?v=061fd9d806" alt="" width="22" height="22" loading="lazy" decoding="async">Brave Search</span></span><span class="lote"><span class="chip chip-logo"><img src="../marca/logos/canva.svg?v=04cd75f600" alt="" width="22" height="22" loading="lazy" decoding="async">Canva</span><span class="chip chip-logo"><img src="../marca/logos/figma.svg?v=2d3dec1b7d" alt="" width="22" height="22" loading="lazy" decoding="async">Figma</span><span class="chip chip-logo"><img src="../marca/logos/paper.png?v=d5d813e3aa" alt="" width="22" height="22" loading="lazy" decoding="async">Paper</span><span class="chip chip-logo"><img src="../marca/logos/higgsfield.png?v=195447753f" alt="" width="22" height="22" loading="lazy" decoding="async">Higgsfield</span><span class="chip chip-logo"><img src="../marca/logos/sunra.png?v=0b6802d97f" alt="" width="22" height="22" loading="lazy" decoding="async">Sunra</span><span class="chip chip-logo"><img src="../marca/logos/meta.svg?v=3997c52ea2" alt="" width="22" height="22" loading="lazy" decoding="async">Meta</span><span class="chip chip-logo"><img src="../marca/logos/instagram.svg?v=2aa6b9997d" alt="" width="22" height="22" loading="lazy" decoding="async">Instagram</span><span class="chip chip-logo"><img src="../marca/logos/trello.svg?v=a2f6eaabcb" alt="" width="22" height="22" loading="lazy" decoding="async">Trello</span><span class="chip chip-logo"><img src="../marca/logos/clickup.svg?v=16b58a7d24" alt="" width="22" height="22" loading="lazy" decoding="async">ClickUp</span><span class="chip chip-logo"><img src="../marca/logos/linear.svg?v=8873feb811" alt="" width="22" height="22" loading="lazy" decoding="async">Linear</span><span class="chip chip-logo"><img src="../marca/logos/todoist.svg?v=242475c9d6" alt="" width="22" height="22" loading="lazy" decoding="async">Todoist</span><span class="chip chip-logo"><img src="../marca/logos/airtable.svg?v=1ba1ee3208" alt="" width="22" height="22" loading="lazy" decoding="async">Airtable</span><span class="chip chip-logo"><img src="../marca/logos/coda.svg?v=6a983e8f12" alt="" width="22" height="22" loading="lazy" decoding="async">Coda</span><span class="chip chip-logo"><img src="../marca/logos/craft.png?v=28ed183d25" alt="" width="22" height="22" loading="lazy" decoding="async">Craft</span><span class="chip chip-logo"><img src="../marca/logos/obsidian.svg?v=e62169e0f4" alt="" width="22" height="22" loading="lazy" decoding="async">Obsidian</span><span class="chip chip-logo"><img src="../marca/logos/evernote.svg?v=edcec3bc88" alt="" width="22" height="22" loading="lazy" decoding="async">Evernote</span><span class="chip chip-logo"><img src="../marca/logos/miro.svg?v=ea1bedb4f6" alt="" width="22" height="22" loading="lazy" decoding="async">Miro</span><span class="chip chip-logo"><img src="../marca/logos/calendly.svg?v=1b2053ccef" alt="" width="22" height="22" loading="lazy" decoding="async">Calendly</span><span class="chip chip-logo"><img src="../marca/logos/supabase.svg?v=2a104a7daf" alt="" width="22" height="22" loading="lazy" decoding="async">Supabase</span><span class="chip chip-logo"><img src="../marca/logos/hostinger.svg?v=ab9e59576b" alt="" width="22" height="22" loading="lazy" decoding="async">Hostinger</span><span class="chip chip-logo"><img src="../marca/logos/webflow.svg?v=fc490c607f" alt="" width="22" height="22" loading="lazy" decoding="async">Webflow</span><span class="chip chip-logo"><img src="../marca/logos/wix.svg?v=ed3945c951" alt="" width="22" height="22" loading="lazy" decoding="async">Wix</span><span class="chip chip-logo"><img src="../marca/logos/posthog.svg?v=cdb60e4d09" alt="" width="22" height="22" loading="lazy" decoding="async">PostHog</span><span class="chip chip-logo"><img src="../marca/logos/elevenlabs.svg?v=501cf2c53a" alt="" width="22" height="22" loading="lazy" decoding="async">ElevenLabs</span><span class="chip chip-logo"><img src="../marca/logos/zapier.svg?v=5962b01f13" alt="" width="22" height="22" loading="lazy" decoding="async">Zapier</span><span class="chip chip-logo"><img src="../marca/logos/n8n.svg?v=f88e15312f" alt="" width="22" height="22" loading="lazy" decoding="async">n8n</span><span class="chip chip-logo"><img src="../marca/logos/make.svg?v=0f302e03dd" alt="" width="22" height="22" loading="lazy" decoding="async">Make</span><span class="chip chip-logo"><img src="../marca/logos/wordpress.svg?v=f6d0fef83a" alt="" width="22" height="22" loading="lazy" decoding="async">WordPress</span><span class="chip chip-logo"><img src="../marca/logos/mailchimp.svg?v=fca82319e5" alt="" width="22" height="22" loading="lazy" decoding="async">Mailchimp</span><span class="chip chip-logo"><img src="../marca/logos/brave.svg?v=061fd9d806" alt="" width="22" height="22" loading="lazy" decoding="async">Brave Search</span></span></div></div>
+            <p class="esteira-rot">Modelos de IA (Provedores)</p>
+            <div class="esteira"><div class="esteira-faixa" style="animation-duration: 50s"><span class="lote"><span class="chip chip-logo"><img src="../marca/logos/ia-claude.svg?v=3d1e845192" alt="" width="22" height="22" loading="lazy" decoding="async">Claude</span><span class="chip chip-logo"><img src="../marca/logos/ia-openai.svg?v=a5103ac7ef" alt="" width="22" height="22" loading="lazy" decoding="async">ChatGPT</span><span class="chip chip-logo"><img src="../marca/logos/ia-gemini.svg?v=9cd8580b6c" alt="" width="22" height="22" loading="lazy" decoding="async">Gemini</span><span class="chip chip-logo"><img src="../marca/logos/ia-grok.svg?v=cc2237871d" alt="" width="22" height="22" loading="lazy" decoding="async">Grok</span><span class="chip chip-logo"><img src="../marca/logos/ia-meta.svg?v=a3160c3dcd" alt="" width="22" height="22" loading="lazy" decoding="async">Llama</span><span class="chip chip-logo"><img src="../marca/logos/ia-mistral.svg?v=3b94b365b0" alt="" width="22" height="22" loading="lazy" decoding="async">Mistral</span><span class="chip chip-logo"><img src="../marca/logos/ia-perplexity.svg?v=956f2bcb28" alt="" width="22" height="22" loading="lazy" decoding="async">Perplexity</span><span class="chip chip-logo"><img src="../marca/logos/ia-copilot.svg?v=a05be0115f" alt="" width="22" height="22" loading="lazy" decoding="async">Copilot</span><span class="chip chip-logo"><img src="../marca/logos/ia-nova.svg?v=b6aa1f862f" alt="" width="22" height="22" loading="lazy" decoding="async">Nova</span><span class="chip chip-logo"><img src="../marca/logos/ia-cohere.svg?v=9ba57d606a" alt="" width="22" height="22" loading="lazy" decoding="async">Cohere</span><span class="chip chip-logo"><img src="../marca/logos/ia-nvidia.svg?v=5615cff3b8" alt="" width="22" height="22" loading="lazy" decoding="async">Nemotron</span><span class="chip chip-logo"><img src="../marca/logos/ia-gemma.svg?v=1982236b35" alt="" width="22" height="22" loading="lazy" decoding="async">Gemma</span><span class="chip chip-logo"><img src="../marca/logos/ia-phi.svg?v=46465ae8f0" alt="" width="22" height="22" loading="lazy" decoding="async">Phi</span><span class="chip chip-logo"><img src="../marca/logos/ia-ollama.svg?v=008896f76d" alt="" width="22" height="22" loading="lazy" decoding="async">Ollama</span></span><span class="lote"><span class="chip chip-logo"><img src="../marca/logos/ia-claude.svg?v=3d1e845192" alt="" width="22" height="22" loading="lazy" decoding="async">Claude</span><span class="chip chip-logo"><img src="../marca/logos/ia-openai.svg?v=a5103ac7ef" alt="" width="22" height="22" loading="lazy" decoding="async">ChatGPT</span><span class="chip chip-logo"><img src="../marca/logos/ia-gemini.svg?v=9cd8580b6c" alt="" width="22" height="22" loading="lazy" decoding="async">Gemini</span><span class="chip chip-logo"><img src="../marca/logos/ia-grok.svg?v=cc2237871d" alt="" width="22" height="22" loading="lazy" decoding="async">Grok</span><span class="chip chip-logo"><img src="../marca/logos/ia-meta.svg?v=a3160c3dcd" alt="" width="22" height="22" loading="lazy" decoding="async">Llama</span><span class="chip chip-logo"><img src="../marca/logos/ia-mistral.svg?v=3b94b365b0" alt="" width="22" height="22" loading="lazy" decoding="async">Mistral</span><span class="chip chip-logo"><img src="../marca/logos/ia-perplexity.svg?v=956f2bcb28" alt="" width="22" height="22" loading="lazy" decoding="async">Perplexity</span><span class="chip chip-logo"><img src="../marca/logos/ia-copilot.svg?v=a05be0115f" alt="" width="22" height="22" loading="lazy" decoding="async">Copilot</span><span class="chip chip-logo"><img src="../marca/logos/ia-nova.svg?v=b6aa1f862f" alt="" width="22" height="22" loading="lazy" decoding="async">Nova</span><span class="chip chip-logo"><img src="../marca/logos/ia-cohere.svg?v=9ba57d606a" alt="" width="22" height="22" loading="lazy" decoding="async">Cohere</span><span class="chip chip-logo"><img src="../marca/logos/ia-nvidia.svg?v=5615cff3b8" alt="" width="22" height="22" loading="lazy" decoding="async">Nemotron</span><span class="chip chip-logo"><img src="../marca/logos/ia-gemma.svg?v=1982236b35" alt="" width="22" height="22" loading="lazy" decoding="async">Gemma</span><span class="chip chip-logo"><img src="../marca/logos/ia-phi.svg?v=46465ae8f0" alt="" width="22" height="22" loading="lazy" decoding="async">Phi</span><span class="chip chip-logo"><img src="../marca/logos/ia-ollama.svg?v=008896f76d" alt="" width="22" height="22" loading="lazy" decoding="async">Ollama</span></span></div></div>
+            <div class="esteira inversa"><div class="esteira-faixa" style="animation-duration: 47s"><span class="lote"><span class="chip chip-logo"><img src="../marca/logos/ia-deepseek.svg?v=409979f777" alt="" width="22" height="22" loading="lazy" decoding="async">DeepSeek</span><span class="chip chip-logo"><img src="../marca/logos/ia-qwen.svg?v=faae76c57c" alt="" width="22" height="22" loading="lazy" decoding="async">Qwen</span><span class="chip chip-logo"><img src="../marca/logos/ia-kimi.svg?v=41f6c4e0ff" alt="" width="22" height="22" loading="lazy" decoding="async">Kimi</span><span class="chip chip-logo"><img src="../marca/logos/ia-zhipu.svg?v=f05fba10dc" alt="" width="22" height="22" loading="lazy" decoding="async">GLM</span><span class="chip chip-logo"><img src="../marca/logos/ia-minimax.svg?v=8f19e0fcce" alt="" width="22" height="22" loading="lazy" decoding="async">MiniMax</span><span class="chip chip-logo"><img src="../marca/logos/ia-doubao.svg?v=9dd09aa327" alt="" width="22" height="22" loading="lazy" decoding="async">Doubao</span><span class="chip chip-logo"><img src="../marca/logos/ia-hunyuan.svg?v=66e371b677" alt="" width="22" height="22" loading="lazy" decoding="async">Hunyuan</span><span class="chip chip-logo"><img src="../marca/logos/ia-ernie.svg?v=b5699a8370" alt="" width="22" height="22" loading="lazy" decoding="async">ERNIE</span><span class="chip chip-logo"><img src="../marca/logos/ia-stepfun.svg?v=42db1eec0f" alt="" width="22" height="22" loading="lazy" decoding="async">Step</span><span class="chip chip-logo"><img src="../marca/logos/ia-yi.svg?v=41b0c29321" alt="" width="22" height="22" loading="lazy" decoding="async">Yi</span><span class="chip chip-logo"><img src="../marca/logos/ia-baichuan.svg?v=9f239a7b1f" alt="" width="22" height="22" loading="lazy" decoding="async">Baichuan</span><span class="chip chip-logo"><img src="../marca/logos/ia-spark.svg?v=130b1a76f3" alt="" width="22" height="22" loading="lazy" decoding="async">Spark</span><span class="chip chip-logo"><img src="../marca/logos/ia-openrouter.svg?v=25e5a3bfde" alt="" width="22" height="22" loading="lazy" decoding="async">OpenRouter</span></span><span class="lote"><span class="chip chip-logo"><img src="../marca/logos/ia-deepseek.svg?v=409979f777" alt="" width="22" height="22" loading="lazy" decoding="async">DeepSeek</span><span class="chip chip-logo"><img src="../marca/logos/ia-qwen.svg?v=faae76c57c" alt="" width="22" height="22" loading="lazy" decoding="async">Qwen</span><span class="chip chip-logo"><img src="../marca/logos/ia-kimi.svg?v=41f6c4e0ff" alt="" width="22" height="22" loading="lazy" decoding="async">Kimi</span><span class="chip chip-logo"><img src="../marca/logos/ia-zhipu.svg?v=f05fba10dc" alt="" width="22" height="22" loading="lazy" decoding="async">GLM</span><span class="chip chip-logo"><img src="../marca/logos/ia-minimax.svg?v=8f19e0fcce" alt="" width="22" height="22" loading="lazy" decoding="async">MiniMax</span><span class="chip chip-logo"><img src="../marca/logos/ia-doubao.svg?v=9dd09aa327" alt="" width="22" height="22" loading="lazy" decoding="async">Doubao</span><span class="chip chip-logo"><img src="../marca/logos/ia-hunyuan.svg?v=66e371b677" alt="" width="22" height="22" loading="lazy" decoding="async">Hunyuan</span><span class="chip chip-logo"><img src="../marca/logos/ia-ernie.svg?v=b5699a8370" alt="" width="22" height="22" loading="lazy" decoding="async">ERNIE</span><span class="chip chip-logo"><img src="../marca/logos/ia-stepfun.svg?v=42db1eec0f" alt="" width="22" height="22" loading="lazy" decoding="async">Step</span><span class="chip chip-logo"><img src="../marca/logos/ia-yi.svg?v=41b0c29321" alt="" width="22" height="22" loading="lazy" decoding="async">Yi</span><span class="chip chip-logo"><img src="../marca/logos/ia-baichuan.svg?v=9f239a7b1f" alt="" width="22" height="22" loading="lazy" decoding="async">Baichuan</span><span class="chip chip-logo"><img src="../marca/logos/ia-spark.svg?v=130b1a76f3" alt="" width="22" height="22" loading="lazy" decoding="async">Spark</span><span class="chip chip-logo"><img src="../marca/logos/ia-openrouter.svg?v=25e5a3bfde" alt="" width="22" height="22" loading="lazy" decoding="async">OpenRouter</span></span></div></div>
+          </div>
+          <h3 class="card-title">Ferramentas a bordo</h3><p class="card-text">Conectores (MCP) ligam os astronautas aos sistemas que você já usa. Modelos de IA, como Claude, ChatGPT, Gemini, DeepSeek e Qwen, são o cérebro de cada um. Cada função usa só o que precisa.</p></li>
+        <li class="card">
+          <div class="vitrine" aria-hidden="true"><div class="jan">
+            <div class="jan-cab"><span><svg class="i"><use href="#i-celular"/></svg>WhatsApp da empresa</span></div>
+            <div class="linha-app" style="--cor:var(--setor-atendimento)"><span class="av"><nave-tripulante tipo="astronauta" estado="falando" size="34"></nave-tripulante></span><span class="ponte-item-txt"><b>Atendimento</b><span>Astronauta: rascunho pronto para a cliente.</span></span><time>09:13</time></div>
+            <div class="linha-app" style="--cor:var(--setor-marketing)"><span class="av"><nave-tripulante tipo="alien" capacete estado="ouvindo" size="34"></nave-tripulante></span><span class="ponte-item-txt"><b>Marketing</b><span>Carlos: pode seguir com o post.</span></span><time>09:10</time></div>
+            <div class="linha-app" style="--cor:var(--setor-operacoes)"><span class="av"><nave-tripulante tipo="robo" capacete estado="pensando" size="34"></nave-tripulante></span><span class="ponte-item-txt"><b>Operações</b><span>Astronauta: resumo de ontem no rascunho.</span></span><span class="pulse-dot"></span></div>
+          </div></div>
+          <h3 class="card-title">O rádio</h3><p class="card-text">Grupos no WhatsApp da sua empresa, um por setor.</p></li>
+        <li class="card bento-tinta" style="--cor:var(--setor-atendimento)">
+          <div class="vitrine" aria-hidden="true"><div class="jan">
+            <div class="jan-cab"><span><svg class="i"><use href="#i-manual"/></svg>Manual de bordo</span><span class="apagado"><svg class="i"><use href="#i-cadeado"/></svg>só da sua empresa</span></div>
+            <div class="arq"><svg class="i"><use href="#i-pasta"/></svg>Produtos</div>
+            <div class="arq"><svg class="i"><use href="#i-pasta"/></svg>Regras</div>
+            <div class="arq"><svg class="i"><use href="#i-pasta"/></svg>Tom de voz</div>
+          </div></div>
+          <h3 class="card-title">Manual de bordo</h3><p class="card-text">O que os astronautas sabem da empresa: produtos, regras e tom de voz.</p></li>
+        <li class="card bento-larga">
+          <div class="vitrine" aria-hidden="true"><div class="jan">
+            <div class="jan-cab"><span><svg class="i"><use href="#i-ok"/></svg>Para você aprovar</span></div>
+            <div class="linha-app" style="--cor:var(--setor-atendimento)"><i class="pino"></i><span class="ponte-item-txt"><b>Resposta para a cliente</b><span>Atendimento</span></span><span class="acao-par"><span>Aprovar</span><span>Editar</span></span></div>
+            <div class="linha-app" style="--cor:var(--setor-marketing)"><i class="pino"></i><span class="ponte-item-txt"><b>Post de sexta</b><span>Marketing</span></span><span class="acao-par"><span>Aprovar</span><span>Editar</span></span></div>
+            <div class="linha-app feito" style="--cor:var(--setor-operacoes)"><i class="pino"></i><span class="ponte-item-txt"><b>Aviso de pagamento</b><span>Operações</span></span><span class="estado-ok"><svg class="i"><use href="#i-check"/></svg>Aprovado</span></div>
+          </div></div>
+          <h3 class="card-title">O capitão</h3><p class="card-text">Você ou alguém da equipe. Aprova o que sai para fora.</p></li>
+      </ul>
+      <p class="exemplo exemplo-bordo">As telas dos cartões são exemplos ilustrativos, com dados fictícios.</p>
+      <p class="secao-cta"><a class="button button-secondary" href="contato/?origem=duvida">Bize soru sorun</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="plano" data-rolagem="lenta">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="eyebrow"><span class="num">06</span>Plano de voo</p>
+        <h2 class="section-title">İlk sohbetten kalkışa</h2>
+        <p class="section-lead">Seis etapas, uma de cada vez. Em cada uma você sabe o que a gente faz e o que precisamos de você.</p>
+      </div>
+      <div class="voo" id="voo">
+        <div class="voo-trilho" aria-hidden="true"><span class="voo-cheio"></span><nave-tripulante id="viajante" tipo="astronauta" estado="parado" size="44"></nave-tripulante></div>
+        <ol class="voo-etapas">
+          <li class="voo-etapa"><div class="voo-marco"><span class="voo-t">T-5</span><h3>Plano de voo</h3></div>
+            <div class="voo-det"><p><b>A gente</b> conversa com você, entende a operação e escolhe o primeiro processo e como medir o resultado.</p><p><b>Você</b> conta qual tarefa mais come o tempo da equipe.</p></div></li>
+          <li class="voo-etapa"><div class="voo-marco"><span class="voo-t">T-4</span><h3>Montagem da nave</h3></div>
+            <div class="voo-det"><p><b>A gente</b> prepara o servidor só da sua empresa e a IA, tudo em contas no nome da empresa.</p><p><b>Você</b> cria ou libera as contas e separa o número de WhatsApp da nave.</p></div></li>
+          <li class="voo-etapa"><div class="voo-marco"><span class="voo-t">T-3</span><h3>Escolha da tripulação</h3></div>
+            <div class="voo-det"><p><b>A gente</b> define de 1 a 3 astronautas, cada um com uma função escrita, e monta o manual de bordo.</p><p><b>Você</b> passa produtos, regras e o jeito como a empresa fala.</p></div></li>
+          <li class="voo-etapa"><div class="voo-marco"><span class="voo-t">T-2</span><h3>Ferramentas a bordo</h3></div>
+            <div class="voo-det"><p><b>A gente</b> liga os sistemas que você já usa. Cada astronauta só acessa o que a função pede.</p><p><b>Você</b> libera os acessos. Senhas ficam guardadas no cofre da nave, nunca no chat.</p></div></li>
+          <li class="voo-etapa"><div class="voo-marco"><span class="voo-t">T-1</span><h3>Voo de teste</h3></div>
+            <div class="voo-det"><p><b>A gente</b> liga os grupos do WhatsApp por setor, com tudo em modo rascunho, e acompanha os testes.</p><p><b>Você</b> sua equipe usa de verdade e você confere a lista de verificação antes de liberar.</p></div></li>
+          <li class="voo-etapa"><div class="voo-marco"><span class="voo-t">T-0</span><h3>Decolagem e entrega</h3></div>
+            <div class="voo-det"><p><b>A gente</b> entrega a nave configurada e passa o comando. A nave é sua.</p><p><b>Você</b> assume como capitão e aprova o que sai para fora.</p></div></li>
+        </ol>
+      </div>
+      <div class="montar reveal" id="montar">
+        <div class="montar-cabeca">
+          <p class="eyebrow">Kendin kur</p>
+          <h3 class="montar-titulo">Gemiyi kendiniz mi kurmak istersiniz?</h3>
+          <p class="montar-lead">Dört adım, yalnızca size ait bir sunucuda. Bir yerde takılırsanız, birlikte bitiririz.</p>
+        </div>
+        <ol class="montar-passos">
+          <li class="montar-passo"><span class="montar-n" aria-hidden="true">1</span><h4 class="montar-t">Bir VPS alın</h4><p>Hostinger'da Ubuntu 24.04 çalışan sanal bir sunucu.</p></li>
+          <li class="montar-passo"><span class="montar-n" aria-hidden="true">2</span><h4 class="montar-t">OpenBot'u kurun</h4><p>VPS'te resmi kurulum komutunu çalıştırın (openbot.run'da) ve şirket e-postasıyla giriş yapın.</p></li>
+          <li class="montar-passo"><span class="montar-n" aria-hidden="true">3</span><h4 class="montar-t">Yapay zekâyı bağlayın</h4><p>Şirketin yapay zekâ hesabını bağlayın: Claude, Codex veya başka biri.</p></li>
+          <li class="montar-passo"><span class="montar-n" aria-hidden="true">4</span><h4 class="montar-t">Mürettebatı çağırın</h4><p>Ajanlar sayfasında her astronotun istemini kopyalayıp OpenBot'a yapıştırın.</p></li>
+        </ol>
+        <div class="montar-botoes">
+          <a class="button" href="https://www.hostinger.com/vps-hosting?REFERRALCODE=E2SOZATIBCTQ" target="_blank" rel="sponsored noopener"><svg class="i" aria-hidden="true"><use href="#i-servidor"/></svg>Hostinger'dan VPS alın<span class="visually-hidden"> (yeni sekmede açılır)</span></a>
+          <a class="button button-secondary" href="../en/agents/" data-href-pt="agentes/" data-href-en="en/agents/">Ajanları gör</a>
+          <a class="button button-secondary" href="contato/?origem=montagem">Takıldınız mı? Sizinle birlikte kuralım</a>
+        </div>
+        <p class="montar-aviso">OZATI tavsiye bağlantısı: bu bağlantıyla satın alırsanız Hostinger bize komisyon ödeyebilir.</p>
+              </div>
+          </div>
+  </section>
+
+  <section class="section section-alt" id="perguntas">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="eyebrow"><span class="num">07</span>Perguntas</p>
+        <h2 class="section-title">Perguntas frequentes</h2>
+      </div>
+      <div class="faq">
+        <details name="faq"><summary>Preciso entender de tecnologia?</summary><p>Não para usar. Sua equipe fala com os astronautas pelo WhatsApp.</p></details>
+        <details name="faq"><summary>Substitui minha equipe?</summary><p>Tira o repetitivo das pessoas, para elas cuidarem do que precisa de gente.</p></details>
+        <details name="faq"><summary>Vai falar com meus clientes sozinho?</summary><p>Não sem regra. O que sai para fora espera o seu ok.</p></details>
+        <details name="faq"><summary>Tem custo além da montagem?</summary><p>Sim: servidor, IA e licença de software, nas contas da sua empresa. Tudo aparece na proposta.</p></details>
+        <details name="faq"><summary>Em quanto tempo fica pronto?</summary><p>O prazo sai do plano de voo, porque depende do processo escolhido.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section final captura" id="captura" aria-labelledby="captura-titulo">
+    <div class="container">
+      <div class="linha-trip" aria-hidden="true">
+        <nave-tripulante tipo="gato" estado="feliz" size="76"></nave-tripulante>
+        <nave-tripulante tipo="astronauta" estado="feliz" size="96"></nave-tripulante>
+        <nave-tripulante tipo="polvo" estado="feliz" size="76"></nave-tripulante>
+      </div>
+      <div class="section-header reveal">
+        <h2 class="section-title" id="captura-titulo">Ekibinizin en çok vaktini hangi iş alıyor?</h2>
+        <p class="section-lead">Bize anlatın. Geminiz oradan başlar.</p>
+      </div>
+            <div class="captura-grade">
+        <figure class="captura-video">
+          <div class="captura-quadro">
+            <span class="captura-quadro-trip" aria-hidden="true"><nave-tripulante tipo="astronauta" estado="parado" size="72"></nave-tripulante></span>
+            <span class="captura-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+            <p class="captura-selo">Video çekilecek</p>
+          </div>
+          <figcaption class="captura-legenda">Buraya kısa bir video gelecek: mürettebatınızı nasıl kurduğumuz.</figcaption>
+        </figure>
+        <div class="card captura-cartao" data-captura-raiz>
+          <form class="captura-form" data-captura data-origem="secao-captura" method="post" novalidate aria-labelledby="captura-titulo">
+            <div class="captura-erros" data-captura-erros tabindex="-1" hidden>
+              <p class="captura-erros-titulo">İşaretli alanları kontrol edin.</p>
+              <ul data-captura-lista></ul>
+            </div>
+            <div class="captura-campos">
+              <div class="field">
+                <label class="field-label" for="cap-nome">Adınız</label>
+                <input class="field-input" id="cap-nome" name="nome" type="text" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="cap-nome-erro">
+                <p class="field-error" id="cap-nome-erro" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="cap-empresa">Şirket</label>
+                <input class="field-input" id="cap-empresa" name="empresa" type="text" autocomplete="organization" required minlength="2" maxlength="120" aria-describedby="cap-empresa-erro">
+                <p class="field-error" id="cap-empresa-erro" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="cap-whatsapp">WhatsApp</label>
+                <input class="field-input" id="cap-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required maxlength="40" aria-describedby="cap-whatsapp-dica cap-whatsapp-erro">
+                <p class="field-hint" id="cap-whatsapp-dica">Alan koduyla. Size buradan döneriz.</p>
+                <p class="field-error" id="cap-whatsapp-erro" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="cap-email"><span>E-mail</span> <span class="captura-opc">(isteğe bağlı)</span></label>
+                <input class="field-input" id="cap-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="cap-email-erro">
+                <p class="field-error" id="cap-email-erro" hidden></p>
+              </div>
+              <div class="field captura-larga">
+                <label class="field-label" for="cap-tarefa">En çok zaman alan görev</label>
+                <textarea class="field-input" id="cap-tarefa" name="tarefa" rows="4" required minlength="3" maxlength="1000" aria-describedby="cap-tarefa-dica cap-tarefa-erro"></textarea>
+                <div class="captura-dica-linha">
+                  <p class="field-hint" id="cap-tarefa-dica">Örnek: gün boyu WhatsApp'ta aynı sorulara cevap vermek.</p>
+                  <span class="field-hint captura-conta" data-captura-conta aria-hidden="true">0/1000</span>
+                </div>
+                <p class="field-error" id="cap-tarefa-erro" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="cap-tamanho"><span>Ekip büyüklüğü</span> <span class="captura-opc">(isteğe bağlı)</span></label>
+                <select class="field-input" id="cap-tamanho" name="tamanho_equipe" data-seletor-campo aria-describedby="cap-tamanho-erro">
+                  <option value="">Seçin</option>
+                  <option value="1">Sadece ben</option>
+                  <option value="2-5">2-5 kişi</option>
+                  <option value="6-10">6-10 kişi</option>
+                  <option value="11-50">11-50 kişi</option>
+                  <option value="51+">50 kişiden fazla</option>
+                </select>
+                <p class="field-error" id="cap-tamanho-erro" hidden></p>
+              </div>
+            </div>
+            <div class="captura-aceite">
+              <label class="captura-caixa" for="cap-aceite">
+                <input id="cap-aceite" name="consentimento" type="checkbox" value="1" required aria-describedby="cap-aceite-erro">
+                <span>Şunu okudum: <a href="../privacidade/" hreflang="pt-BR">Gizlilik Politikası (Portekizce)</a>. Teklifim hakkında benimle iletişime geçilmesini kabul ediyorum.</span>
+              </label>
+              <p class="field-error" id="cap-aceite-erro" hidden></p>
+            </div>
+            <div class="captura-isca" aria-hidden="true">
+              <label for="cap-site">Doldurmayın</label>
+              <input id="cap-site" name="site" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="captura-aviso" data-captura-aviso role="status" hidden></div>
+            <div class="form-actions captura-acoes">
+              <button class="button captura-enviar" type="submit" data-captura-enviar disabled>Anlatın</button>
+              <noscript><p class="field-hint">Buradan göndermek için JavaScript'i açın. Ya da hemen aşağıdan WhatsApp veya e-posta ile bize ulaşın.</p></noscript>
+            </div>
+          </form>
+          <div class="captura-obrigado" data-captura-obrigado tabindex="-1" hidden>
+            <span class="captura-obrigado-trip" aria-hidden="true"><nave-tripulante tipo="astronauta" estado="feliz" size="80"></nave-tripulante></span>
+            <h3 class="captura-obrigado-titulo">Görevinizi aldık.</h3>
+            <p>OZATI ekibi bıraktığınız WhatsApp numarasından size ulaşacak.</p>
+          </div>
+          <div class="captura-msgs" data-captura-msgs hidden>
+            <span data-msg="obrigatorio">Bu alanı doldurun.</span>
+            <span data-msg="invalido">Bu alanı kontrol edin.</span>
+            <span data-msg="whatsapp">Numarayı alan koduyla kontrol edin.</span>
+            <span data-msg="email">E-postayı kontrol edin.</span>
+            <span data-msg="curto">Biraz daha yazın.</span>
+            <span data-msg="longo">Karakter sınırı aşıldı.</span>
+            <span data-msg="aceite">Sizinle iletişime geçebilmemiz için kutuyu işaretleyin.</span>
+            <span data-msg="enviando">Gönderiliyor…</span>
+            <span data-msg="limite">Arka arkaya çok fazla deneme. {min} dk sonra tekrar deneyin. Yazdıklarınız burada duruyor.</span>
+            <span data-msg="erro">Şu an gönderilemedi. Yazdıklarınız burada duruyor. Tekrar deneyin ya da alttaki WhatsApp'tan yazın.</span>
+            <span data-msg="rascunho">Taslak: gönderim henüz açık değil. Yazdıklarınız burada duruyor.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer footer">
+  <div class="wrap container">
+    <div class="footer-grid">
+      <div class="f-brand">
+        <a class="logo nave-logo" href="#" aria-label="NAVE, başa dön">
+          <svg class="nave-icone" viewBox="0 0 23 23" fill="currentColor" aria-hidden="true" focusable="false"><use href="#f-nave"></use></svg>
+          <span class="nave-wordmark" aria-hidden="true">n<span class="nave__a">a</span>v<span class="nave__e">e</span></span>
+        </a>
+        <p class="tagline">Yapay zekâ mürettebat. İnsan kaptan.</p>
+        <div class="f-social" role="group" aria-label="Sosyal medya">
+          <a class="f-soc button-icon" href="https://wa.me/558186544577" target="_blank" rel="noopener" aria-label="OZATI – WhatsApp" title="OZATI – WhatsApp"><svg class="f-ic" aria-hidden="true" focusable="false"><use href="#f-wa"></use></svg></a>
+          <a class="f-soc button-icon" href="https://www.instagram.com/ozati.co/" target="_blank" rel="noopener" aria-label="OZATI – Instagram" title="OZATI – Instagram"><svg class="f-ic" aria-hidden="true" focusable="false"><use href="#f-insta"></use></svg></a>
+          <a class="f-soc button-icon" href="https://www.linkedin.com/company/ozati/" target="_blank" rel="noopener" aria-label="OZATI – LinkedIn" title="OZATI – LinkedIn"><svg class="f-ic" aria-hidden="true" focusable="false"><use href="#f-linkedin"></use></svg></a>
+          <a class="f-soc button-icon" href="https://www.youtube.com/@Ozati" target="_blank" rel="noopener" aria-label="OZATI – YouTube" title="OZATI – YouTube"><svg class="f-ic" aria-hidden="true" focusable="false"><use href="#f-youtube"></use></svg></a>
+          <a class="f-soc button-icon" href="https://github.com/OZATI" target="_blank" rel="noopener" aria-label="OZATI – GitHub" title="OZATI – GitHub"><svg class="f-ic" aria-hidden="true" focusable="false"><use href="#f-github"></use></svg></a>
+        </div>
+              </div>
+      <div class="f-navs">
+        <nav class="f-nav" aria-label="Alt bilgi: NAVE">
+          <h2 class="f-heading">A nave</h2>
+          <ul class="f-nav-list">
+            <li><a href="#tripulacao">Mürettebat</a></li>
+            <li><a href="#como">Nasıl çalışır</a></li>
+            <li><a href="#plano">Başlarken</a></li>
+            <li><a href="../en/agents/" data-href-pt="agentes/" data-href-en="en/agents/">Ajanlar</a></li>
+            <li><a href="../en/blog/" data-href-pt="blog/" data-href-en="en/blog/">Blog</a></li>
+            <li><a href="#perguntas">SSS</a></li>
+          </ul>
+        </nav>
+        <nav class="f-nav" aria-label="Alt bilgi: OZATI">
+          <h2 class="f-heading">OZATI</h2>
+          <ul class="f-nav-list">
+            <li><a href="https://ozati.co">ozati.co</a></li>
+          </ul>
+        </nav>
+        <nav class="f-nav" aria-label="Alt bilgi: gizlilik">
+          <h2 class="f-heading">Gizlilik</h2>
+          <ul class="f-nav-list f-nav-legal">
+            <li><a href="../privacidade/" hreflang="pt-BR">Gizlilik Politikası (Portekizce)</a></li>
+            <li><a href="../cookies/" hreflang="pt-BR">Çerez Politikası (Portekizce)</a></li>
+            <li><button type="button" class="f-link-botao" data-cookies-abrir hidden>Çerez tercihleri</button></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="f-contact" id="contato">
+        <h2 class="f-heading" id="fale-titulo">İletişim</h2>
+        <ul class="f-contact-list" aria-labelledby="fale-titulo">
+          <li><a class="f-row" href="https://wa.me/558186544577" target="_blank" rel="noopener" aria-label="Kurumsal WhatsApp: (81) 98654-4577">
+            <span class="f-contact-ic" aria-hidden="true"><svg class="f-ic"><use href="#f-wa"></use></svg></span>
+            <span class="f-txt"><small>Kurumsal WhatsApp</small><span>(81) 98654-4577</span></span>
+            <span class="f-go-circle glass" aria-hidden="true"><svg class="f-go-arrow" viewBox="0 0 24 24"><use href="#f-arrow"></use></svg></span>
+          </a></li>
+          <li><a class="f-row" href="mailto:contato@ozati.co" aria-label="Doğrudan e-posta: contato@ozati.co">
+            <span class="f-contact-ic" aria-hidden="true"><svg class="f-ic"><use href="#f-mail"></use></svg></span>
+            <span class="f-txt"><small>Doğrudan e-posta</small><span>contato@<wbr>ozati.co</span></span>
+            <span class="f-go-circle glass" aria-hidden="true"><svg class="f-go-arrow" viewBox="0 0 24 24"><use href="#f-arrow"></use></svg></span>
+          </a></li>
+          <li><div class="f-row">
+            <span class="f-contact-ic" aria-hidden="true"><svg class="f-ic"><use href="#f-clock"></use></svg></span>
+            <span class="f-txt"><small>Destek ve saatler</small><span>Pazartesi–Cuma, 08.00–18.00 (BRT)</span></span>
+          </div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-brand-large" aria-hidden="true"><span class="nave-wordmark">n<span class="nave__a">a</span>v<span class="nave__e">e</span></span></div>
+    <div class="footer-bottom">
+      <div class="fb-left">
+        <p class="fb-legal">NAVE, OZATI ürünü · CNPJ 59.762.154/0001-63</p>
+        <form class="f-prefs f-prefs-form" data-tema-controle hidden>
+          <label class="f-theme-switch">
+            <span class="f-prefs-title">Koyu tema</span>
+            <input class="visually-hidden" type="checkbox" role="switch" name="tema" value="escuro">
+            <span class="f-theme-track glass glass-bar" aria-hidden="true">
+              <span class="f-theme-thumb"></span>
+              <svg class="f-theme-icon f-theme-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <svg class="f-theme-icon f-theme-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </label>
+        </form>
+        <details class="seletor-idioma" data-seletor-idioma data-abre="cima">
+          <summary><svg class="si-globo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="si-oculto">Dil: </span><span>TR</span><span class="si-oculto">, Türkçe</span><svg class="si-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary>
+          <ul class="si-lista" aria-label="Dil">
+            <li><a href="./" hreflang="tr" lang="tr" aria-current="page"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/tr.svg?v=ef28f465a1" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Türkçe</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+            <li><a href="../ar/" hreflang="ar" lang="ar"><svg class="si-globo-item" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span dir="rtl">العربية</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+            <li><a href="../de/" hreflang="de" lang="de"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/de.svg?v=6ec343f4bf" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Deutsch</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+            <li><a href="../en/" hreflang="en" lang="en"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/us.svg?v=de47125b6a" alt="" width="24" height="16" loading="lazy" decoding="async"><span>English</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+            <li><a href="../es/" hreflang="es" lang="es"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/es.svg?v=d07ec3d0f1" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Español</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+            <li><a href="../fr/" hreflang="fr" lang="fr"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/fr.svg?v=549e1b317a" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Français</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+            <li><a href="../he/" hreflang="he" lang="he"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/il.svg?v=12144959b5" alt="" width="24" height="16" loading="lazy" decoding="async"><span dir="rtl">עברית</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+            <li><a href="../it/" hreflang="it" lang="it"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/it.svg?v=2832fb6cfa" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Italiano</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+            <li><a href="../ja/" hreflang="ja" lang="ja"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/jp.svg?v=f977bd6001" alt="" width="24" height="16" loading="lazy" decoding="async"><span>日本語</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+            <li><a href="../ko/" hreflang="ko" lang="ko"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/kr.svg?v=6aed5358e6" alt="" width="24" height="16" loading="lazy" decoding="async"><span>한국어</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+            <li><a href="../nl/" hreflang="nl" lang="nl"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/nl.svg?v=03651db437" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Nederlands</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+            <li><a href="../pl/" hreflang="pl" lang="pl"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/pl.svg?v=2bba859bab" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Polski</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+            <li><a href="../" hreflang="pt-BR" lang="pt-BR"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/br.svg?v=5918e60aac" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Português (Brasil)</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+            <li><a href="../ru/" hreflang="ru" lang="ru"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/ru.svg?v=0f26eca646" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Русский</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+            <li><a href="../th/" hreflang="th" lang="th"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/th.svg?v=4ad1bdc6f1" alt="" width="24" height="16" loading="lazy" decoding="async"><span>ไทย</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+            <li><a href="../zh-cn/" hreflang="zh-CN" lang="zh-CN"><img class="si-bandeira" src="../componentes/seletor-idioma/bandeiras/cn.svg?v=dbd85f9714" alt="" width="24" height="16" loading="lazy" decoding="async"><span>简体中文</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          </ul>
+        </details>
+      </div>
+      <a class="by glass glass-bar" href="https://ozati.co" aria-label="OZATI tarafından geliştirildi">
+        <span>Geliştiren: <b>ozati</b></span>
+        <span class="by-go" aria-hidden="true"><svg class="by-go-arrow" viewBox="0 0 24 24"><use href="#f-arrow"></use></svg></span>
+      </a>
+    </div>
+      </div>
+  <section class="consent" aria-labelledby="consent-titulo" data-consentimento hidden>
+    <h2 class="consent-titulo" id="consent-titulo">Ziyaretinizi ölçebilir miyiz?</h2>
+    <p class="consent-texto">Ölçüm çerezlerini yalnızca izin verirseniz, bu sayfada neyin işe yaradığını anlamak için kullanırız. <a href="../cookies/" hreflang="pt-BR">Daha fazla bilgi</a></p>
+    <p class="consent-estado" data-estado="aceitou" hidden>Mevcut seçiminiz: ölçüme izin verdiniz.</p>
+    <p class="consent-estado" data-estado="recusou" hidden>Mevcut seçiminiz: ölçümü reddettiniz.</p>
+    <div class="consent-botoes">
+      <button type="button" class="button button-secondary button-compact consent-nao" data-escolha="recusou">Reddet</button>
+      <button type="button" class="button button-compact" data-escolha="aceitou">İzin ver</button>
+    </div>
+  </section>
+  <svg class="visually-hidden" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="f-wa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z"/><path d="M9.1 8.3c-.5 0-1 .5-1 1.2 0 1.8 2.4 5 5.7 6 .9.3 1.7-.2 1.9-.9l.1-.6-1.9-.9-.8.9c-1.1-.5-2.1-1.5-2.6-2.6l.9-.8-.9-1.9-1.4-.4Z"/></g></symbol>
+    <symbol id="f-insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="3.8" width="16.4" height="16.4" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="16.9" cy="7.1" r=".6" fill="currentColor"/></g></symbol>
+    <symbol id="f-linkedin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></g></symbol>
+    <symbol id="f-youtube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><polygon points="10 15 15 12 10 9" fill="currentColor"/></g></symbol>
+    <symbol id="f-github" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></g></symbol>
+    <symbol id="f-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></g></symbol>
+    <symbol id="f-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></g></symbol>
+    <symbol id="f-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="f-nave" viewBox="0 0 23 23"><g fill="currentColor"><path d="M16.9081 2.97708L19.6886 3.98211C19.443 5.21047 19.0856 6.26016 18.6166 7.13118C18.1476 7.97987 17.5893 8.71689 16.9416 9.34224C16.3162 9.94525 15.6015 10.4813 14.7975 10.9503C14.0158 11.397 13.156 11.8325 12.218 12.2568C11.0789 12.7928 10.0627 13.3623 9.16938 13.9654C8.29835 14.5684 7.68816 14.9485 7.01814 15.8418C6.34813 16.7128 5.60712 18.2311 5.11578 19.6605L2.43571 18.5885C2.86005 17.2708 3.37373 16.1429 3.97675 15.2049C4.6021 14.2669 5.27211 13.474 5.9868 12.8263C6.72381 12.1786 7.48317 11.6203 8.26485 11.1513C9.04654 10.6823 9.81706 10.2468 10.5764 9.84475C11.4028 9.4204 12.1509 9.01839 12.821 8.63872C13.5133 8.23671 14.1196 7.90963 14.6556 7.44062C15.2139 6.9716 15.6797 6.2825 16.037 5.59015C16.4167 4.8978 16.7071 4.02677 16.9081 2.97708Z"/><path d="M21.2288 10.6883L22.1767 13.4889C21.0632 14.0627 20.0197 14.4378 19.0463 14.6142C18.0903 14.7766 17.166 14.7996 16.2732 14.6831C15.4119 14.5702 14.5472 14.3456 13.6792 14.0094C12.8426 13.6768 11.966 13.2761 11.0494 12.8073C9.92017 12.2509 8.84132 11.8115 7.81286 11.489C6.79833 11.184 6.12072 10.9439 5.00452 10.9771C3.90578 10.9963 2.25672 11.3636 0.832845 11.8707L0 9.10691C1.29479 8.61711 2.49686 8.31551 3.60621 8.20212C4.72948 8.10619 5.76711 8.1357 6.71908 8.29064C7.68498 8.46304 8.59497 8.7086 9.44903 9.02732C10.3031 9.34604 11.124 9.67692 11.9118 10.02C12.7587 10.4014 13.5395 10.7358 14.2541 11.0229C15.0001 11.3135 15.6338 11.5836 16.3347 11.7102C17.0495 11.8543 17.8787 11.7888 18.6428 11.6365C19.4208 11.5017 20.2828 11.1856 21.2288 10.6883Z"/><path d="M17.8939 18.8743L16.2953 21.3615C15.1524 20.8487 14.2086 20.2667 13.4638 19.6156C12.7407 18.9695 12.1464 18.2612 11.6809 17.4906C11.2321 16.7467 10.8686 15.9307 10.5902 15.0425C10.3287 14.181 10.0955 13.2458 9.89048 12.2369C9.62136 11.0071 9.29225 9.88967 8.90315 8.88453C8.50907 7.90116 8.2743 7.22169 7.55243 6.36968C6.85234 5.52264 5.53701 4.46236 4.25281 3.66527L5.89433 1.29095C7.08457 1.99787 8.06984 2.74964 8.85016 3.54627C9.62551 4.36467 10.2494 5.19431 10.7218 6.0352C11.1892 6.89786 11.5646 7.76242 11.8479 8.62887C12.1312 9.49533 12.3844 10.3434 12.6073 11.1732C12.8372 12.0733 13.0626 12.8921 13.2837 13.6299C13.5215 14.3943 13.7055 15.0581 14.0435 15.6851C14.3765 16.3338 14.9447 16.9412 15.5402 17.4437C16.1307 17.9679 16.9153 18.4448 17.8939 18.8743Z"/><path d="M9.41453 21.3708L6.47326 21.6718C6.16164 20.4585 6.02815 19.3577 6.07279 18.3694C6.12713 17.4013 6.3104 16.495 6.62261 15.6506C6.9244 14.8359 7.33574 14.0429 7.85664 13.2715C8.3671 12.5299 8.95284 11.7644 9.61386 10.9751C10.4075 9.99799 11.076 9.04397 11.6192 8.11306C12.1423 7.19184 12.5272 6.58464 12.7433 5.48904C12.969 4.41357 12.9779 2.72413 12.8004 1.22312L15.6802 1.02615C15.8696 2.39748 15.8961 3.63651 15.7598 4.74328C15.6034 5.85974 15.3437 6.86478 14.9808 7.75841C14.5978 8.66174 14.1559 9.49426 13.6551 10.256C13.1544 11.0177 12.6491 11.7444 12.1394 12.4361C11.579 13.1769 11.0793 13.8638 10.6404 14.4966C10.191 15.1592 9.78674 15.7169 9.5073 16.372C9.20775 17.0368 9.08709 17.8598 9.06553 18.6386C9.02386 19.4271 9.14019 20.3379 9.41453 21.3708Z"/><path d="M2.17587 16.298L0.106731 14.186C0.861043 13.1859 1.63844 12.3952 2.43893 11.8139C3.22972 11.2528 4.05256 10.831 4.90743 10.5486C5.73249 10.2767 6.60897 10.1038 7.53686 10.0301C8.43494 9.96681 9.3986 9.94751 10.4278 9.97218C11.6866 9.98345 12.8493 9.91125 13.9158 9.75556C14.9622 9.59019 15.6769 9.5125 16.6682 8.99832C17.6498 8.50427 18.9762 7.45784 20.039 6.38321L21.9885 8.51192C21.0345 9.51501 20.0823 10.3083 19.132 10.8918C18.1616 11.4656 17.214 11.8892 16.289 12.1627C15.344 12.4264 14.4176 12.6 13.5098 12.6834C12.602 12.7668 11.7188 12.8249 10.8603 12.8576C9.93164 12.8814 9.08312 12.919 8.31472 12.9703C7.51651 13.0321 6.82838 13.0638 6.14195 13.2538C5.4354 13.4341 4.71676 13.8529 4.09441 14.3216C3.45193 14.7806 2.81242 15.4394 2.17587 16.298Z"/><path d="M1.62878 7.47567L1.98987 4.54117C3.2421 4.50735 4.34499 4.62215 5.29854 4.88559C6.23031 5.15399 7.0731 5.53433 7.82689 6.02662C8.55394 6.50211 9.23555 7.0796 9.87172 7.7591C10.4811 8.42179 11.0971 9.16318 11.7195 9.98326C12.4955 10.9745 13.2769 11.8384 14.0636 12.5752C14.8453 13.2902 15.3516 13.8005 16.3717 14.255C17.37 14.7144 19.0151 15.0989 20.5179 15.2599L20.0692 18.1113C18.6901 17.9908 17.4762 17.741 16.4275 17.3618C15.3738 16.9609 14.4518 16.4841 13.6613 15.9315C12.8659 15.357 12.1525 14.741 11.5213 14.0832C10.8901 13.4255 10.2941 12.7712 9.73318 12.1204C9.1356 11.4092 8.57718 10.7692 8.05793 10.2005C7.51194 9.61493 7.05816 9.09666 6.48163 8.67845C5.90013 8.23847 5.12466 7.93771 4.37015 7.74339C3.61067 7.5273 2.69688 7.43805 1.62878 7.47567Z"/><path d="M8.18522 1.54731L10.7046 0C11.5118 0.957948 12.1097 1.8918 12.4983 2.80156C12.8694 3.6974 13.0975 4.59346 13.1826 5.48973C13.2641 6.35462 13.2376 7.24759 13.103 8.16862C12.9649 9.05827 12.7693 10.0021 12.5162 11C12.2251 12.2247 12.0367 13.3743 11.9512 14.4487C11.8796 15.5057 11.7963 16.2198 12.077 17.3006C12.3402 18.3675 13.0653 19.8935 13.8765 21.1688L11.3673 22.5958C10.6017 21.4425 10.0402 20.3376 9.68276 19.2813C9.33928 18.2076 9.13715 17.1894 9.07637 16.2268C9.02952 15.2468 9.06643 14.305 9.18712 13.4014C9.3078 12.4978 9.44771 11.6239 9.60685 10.7795C9.79031 9.86888 9.94249 9.03328 10.0634 8.27271C10.1808 7.48076 10.303 6.80285 10.2706 6.09135C10.252 5.36239 10.0036 4.56858 9.68513 3.85753C9.38055 3.12901 8.88058 2.35894 8.18522 1.54731Z"/></g></symbol>
+  </svg>
+</footer>
+
+<script src="../i18n/i18n.js?v=e11671162c" defer></script>
+<script src="../mascote/nave-tripulante.js?v=461690c509" defer></script>
+<script src="../espaco.js?v=537413212a" defer></script>
+<script src="../estilo/nave-pagina.js?v=e8a551f858" defer></script>
+<script src="../estilo/nave-rolagem.js?v=5d164e804a" defer></script>
+<script src="../estilo/nave-trilho.js?v=4af90da00a" defer></script>
+<script src="../estilo/nave-ponte.js?v=a93529622f" defer></script>
+<script src="../estilo/nave-vozes.js?v=5970ed4f03" defer></script>
+<script src="../componentes/consentimento/consentimento.js?v=26ef13773c" defer></script>
+<script src="../config.js?v=4c1764bb18" defer></script>
+<script src="../telemetria.js?v=3f73c42d2c" defer></script>
+<script src="../componentes/seletor-campo/seletor-campo.js?v=64e5318779" defer></script>
+<script src="../componentes/captura/captura.js?v=08ff467cb1" defer></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why the setup matters more than the AI tool | NAVE</title>
+<meta name="description" content="What stays invisible in an AI agent that works: queues, memory, permissions and approval, and why that&#x27;s the real work of a setup.">
+<link rel="canonical" href="https://nave.ozati.co/en/blog/ai-agent-setup/">
+<link rel="alternate" hreflang="pt-BR" href="https://nave.ozati.co/blog/implantacao-agentes-de-ia/">
+<link rel="alternate" hreflang="en" href="https://nave.ozati.co/en/blog/ai-agent-setup/">
+<link rel="alternate" hreflang="x-default" href="https://nave.ozati.co/blog/implantacao-agentes-de-ia/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NAVE">
+<meta property="og:title" content="Why the setup matters more than the AI tool | NAVE">
+<meta property="og:description" content="What stays invisible in an AI agent that works: queues, memory, permissions and approval, and why that&#x27;s the real work of a setup.">
+<meta property="og:url" content="https://nave.ozati.co/en/blog/ai-agent-setup/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<script>try{var t=localStorage.getItem("nave_tema");if(t==="claro"||t==="escuro")document.documentElement.setAttribute("data-tema",t)}catch(e){}try{var q=new URLSearchParams(location.search).get("carga"),c=navigator.connection||{};if(q==="leve"||q!=="cheia"&&(c.saveData||/^(slow-2g|2g|3g)$/.test(c.effectiveType)))document.documentElement.setAttribute("data-carga","leve")}catch(e){}</script>
+<link rel="preload" href="../../../marca/fontes/inter-latin.woff2?v=3100e775e8" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../estilo/pacote/nave.7f978655cf.css">
+<script src="../../../lib-ozati/nav.js?v=f80c0306a6" defer></script>
+<script src="../../../lib-ozati/glass.js?v=0593959192" type="module"></script>
+<script src="../../../estilo/nave-nav.js?v=bf1a1759f5" defer></script>
+<script src="../../../componentes/tema/tema.js?v=a291a27777" defer></script>
+<script src="../../../componentes/seletor-idioma/seletor-idioma.js?v=b804526cde" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why the setup matters more than the AI tool", "description": "What stays invisible in an AI agent that works: queues, memory, permissions and approval, and why that's the real work of a setup.", "inLanguage": "en", "url": "https://nave.ozati.co/en/blog/ai-agent-setup/", "mainEntityOfPage": "https://nave.ozati.co/en/blog/ai-agent-setup/", "author": {"@type": "Organization", "name": "OZATI", "url": "https://ozati.co"}, "publisher": {"@type": "Organization", "name": "OZATI", "url": "https://ozati.co"}, "isPartOf": {"@type": "Blog", "name": "Crew notes", "url": "https://nave.ozati.co/en/blog/"}, "timeRequired": "PT4M"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Why isn't subscribing to an AI tool enough?", "acceptedAnswer": {"@type": "Answer", "text": "Because the model is only one part. Queues, memory, permissions and approvals have to be built and tested around how your business runs."}}, {"@type": "Question", "name": "What does setting up AI agents include?", "acceptedAnswer": {"@type": "Answer", "text": "At NAVE: understanding your operation, building the server, defining the crew, connecting your systems, testing with your team and handing it over."}}, {"@type": "Question", "name": "Will I depend on whoever set it up?", "acceptedAnswer": {"@type": "Answer", "text": "In NAVE's model, the accounts are in your company's name and the ship is handed over to you."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nave.ozati.co/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://nave.ozati.co/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Why the setup matters more than the AI tool", "item": "https://nave.ozati.co/en/blog/ai-agent-setup/"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Skip to content</a>
+<canvas id="espaco" aria-hidden="true"></canvas>
+
+<header class="site-header">
+  <div class="container">
+    <div class="site-bar">
+      <a class="site-logo nave-logo" href="../../../en/" aria-label="NAVE, home">
+        <svg class="site-logo-svg nave-icone" viewBox="0 0 23 23" fill="currentColor" aria-hidden="true" focusable="false">
+          <path d="M16.9081 2.97708L19.6886 3.98211C19.443 5.21047 19.0856 6.26016 18.6166 7.13118C18.1476 7.97987 17.5893 8.71689 16.9416 9.34224C16.3162 9.94525 15.6015 10.4813 14.7975 10.9503C14.0158 11.397 13.156 11.8325 12.218 12.2568C11.0789 12.7928 10.0627 13.3623 9.16938 13.9654C8.29835 14.5684 7.68816 14.9485 7.01814 15.8418C6.34813 16.7128 5.60712 18.2311 5.11578 19.6605L2.43571 18.5885C2.86005 17.2708 3.37373 16.1429 3.97675 15.2049C4.6021 14.2669 5.27211 13.474 5.9868 12.8263C6.72381 12.1786 7.48317 11.6203 8.26485 11.1513C9.04654 10.6823 9.81706 10.2468 10.5764 9.84475C11.4028 9.4204 12.1509 9.01839 12.821 8.63872C13.5133 8.23671 14.1196 7.90963 14.6556 7.44062C15.2139 6.9716 15.6797 6.2825 16.037 5.59015C16.4167 4.8978 16.7071 4.02677 16.9081 2.97708Z"/>
+          <path d="M21.2288 10.6883L22.1767 13.4889C21.0632 14.0627 20.0197 14.4378 19.0463 14.6142C18.0903 14.7766 17.166 14.7996 16.2732 14.6831C15.4119 14.5702 14.5472 14.3456 13.6792 14.0094C12.8426 13.6768 11.966 13.2761 11.0494 12.8073C9.92017 12.2509 8.84132 11.8115 7.81286 11.489C6.79833 11.184 6.12072 10.9439 5.00452 10.9771C3.90578 10.9963 2.25672 11.3636 0.832845 11.8707L0 9.10691C1.29479 8.61711 2.49686 8.31551 3.60621 8.20212C4.72948 8.10619 5.76711 8.1357 6.71908 8.29064C7.68498 8.46304 8.59497 8.7086 9.44903 9.02732C10.3031 9.34604 11.124 9.67692 11.9118 10.02C12.7587 10.4014 13.5395 10.7358 14.2541 11.0229C15.0001 11.3135 15.6338 11.5836 16.3347 11.7102C17.0495 11.8543 17.8787 11.7888 18.6428 11.6365C19.4208 11.5017 20.2828 11.1856 21.2288 10.6883Z"/>
+          <path d="M17.8939 18.8743L16.2953 21.3615C15.1524 20.8487 14.2086 20.2667 13.4638 19.6156C12.7407 18.9695 12.1464 18.2612 11.6809 17.4906C11.2321 16.7467 10.8686 15.9307 10.5902 15.0425C10.3287 14.181 10.0955 13.2458 9.89048 12.2369C9.62136 11.0071 9.29225 9.88967 8.90315 8.88453C8.50907 7.90116 8.2743 7.22169 7.55243 6.36968C6.85234 5.52264 5.53701 4.46236 4.25281 3.66527L5.89433 1.29095C7.08457 1.99787 8.06984 2.74964 8.85016 3.54627C9.62551 4.36467 10.2494 5.19431 10.7218 6.0352C11.1892 6.89786 11.5646 7.76242 11.8479 8.62887C12.1312 9.49533 12.3844 10.3434 12.6073 11.1732C12.8372 12.0733 13.0626 12.8921 13.2837 13.6299C13.5215 14.3943 13.7055 15.0581 14.0435 15.6851C14.3765 16.3338 14.9447 16.9412 15.5402 17.4437C16.1307 17.9679 16.9153 18.4448 17.8939 18.8743Z"/>
+          <path d="M9.41453 21.3708L6.47326 21.6718C6.16164 20.4585 6.02815 19.3577 6.07279 18.3694C6.12713 17.4013 6.3104 16.495 6.62261 15.6506C6.9244 14.8359 7.33574 14.0429 7.85664 13.2715C8.3671 12.5299 8.95284 11.7644 9.61386 10.9751C10.4075 9.99799 11.076 9.04397 11.6192 8.11306C12.1423 7.19184 12.5272 6.58464 12.7433 5.48904C12.969 4.41357 12.9779 2.72413 12.8004 1.22312L15.6802 1.02615C15.8696 2.39748 15.8961 3.63651 15.7598 4.74328C15.6034 5.85974 15.3437 6.86478 14.9808 7.75841C14.5978 8.66174 14.1559 9.49426 13.6551 10.256C13.1544 11.0177 12.6491 11.7444 12.1394 12.4361C11.579 13.1769 11.0793 13.8638 10.6404 14.4966C10.191 15.1592 9.78674 15.7169 9.5073 16.372C9.20775 17.0368 9.08709 17.8598 9.06553 18.6386C9.02386 19.4271 9.14019 20.3379 9.41453 21.3708Z"/>
+          <path d="M2.17587 16.298L0.106731 14.186C0.861043 13.1859 1.63844 12.3952 2.43893 11.8139C3.22972 11.2528 4.05256 10.831 4.90743 10.5486C5.73249 10.2767 6.60897 10.1038 7.53686 10.0301C8.43494 9.96681 9.3986 9.94751 10.4278 9.97218C11.6866 9.98345 12.8493 9.91125 13.9158 9.75556C14.9622 9.59019 15.6769 9.5125 16.6682 8.99832C17.6498 8.50427 18.9762 7.45784 20.039 6.38321L21.9885 8.51192C21.0345 9.51501 20.0823 10.3083 19.132 10.8918C18.1616 11.4656 17.214 11.8892 16.289 12.1627C15.344 12.4264 14.4176 12.6 13.5098 12.6834C12.602 12.7668 11.7188 12.8249 10.8603 12.8576C9.93164 12.8814 9.08312 12.919 8.31472 12.9703C7.51651 13.0321 6.82838 13.0638 6.14195 13.2538C5.4354 13.4341 4.71676 13.8529 4.09441 14.3216C3.45193 14.7806 2.81242 15.4394 2.17587 16.298Z"/>
+          <path d="M1.62878 7.47567L1.98987 4.54117C3.2421 4.50735 4.34499 4.62215 5.29854 4.88559C6.23031 5.15399 7.0731 5.53433 7.82689 6.02662C8.55394 6.50211 9.23555 7.0796 9.87172 7.7591C10.4811 8.42179 11.0971 9.16318 11.7195 9.98326C12.4955 10.9745 13.2769 11.8384 14.0636 12.5752C14.8453 13.2902 15.3516 13.8005 16.3717 14.255C17.37 14.7144 19.0151 15.0989 20.5179 15.2599L20.0692 18.1113C18.6901 17.9908 17.4762 17.741 16.4275 17.3618C15.3738 16.9609 14.4518 16.4841 13.6613 15.9315C12.8659 15.357 12.1525 14.741 11.5213 14.0832C10.8901 13.4255 10.2941 12.7712 9.73318 12.1204C9.1356 11.4092 8.57718 10.7692 8.05793 10.2005C7.51194 9.61493 7.05816 9.09666 6.48163 8.67845C5.90013 8.23847 5.12466 7.93771 4.37015 7.74339C3.61067 7.5273 2.69688 7.43805 1.62878 7.47567Z"/>
+          <path d="M8.18522 1.54731L10.7046 0C11.5118 0.957948 12.1097 1.8918 12.4983 2.80156C12.8694 3.6974 13.0975 4.59346 13.1826 5.48973C13.2641 6.35462 13.2376 7.24759 13.103 8.16862C12.9649 9.05827 12.7693 10.0021 12.5162 11C12.2251 12.2247 12.0367 13.3743 11.9512 14.4487C11.8796 15.5057 11.7963 16.2198 12.077 17.3006C12.3402 18.3675 13.0653 19.8935 13.8765 21.1688L11.3673 22.5958C10.6017 21.4425 10.0402 20.3376 9.68276 19.2813C9.33928 18.2076 9.13715 17.1894 9.07637 16.2268C9.02952 15.2468 9.06643 14.305 9.18712 13.4014C9.3078 12.4978 9.44771 11.6239 9.60685 10.7795C9.79031 9.86888 9.94249 9.03328 10.0634 8.27271C10.1808 7.48076 10.303 6.80285 10.2706 6.09135C10.252 5.36239 10.0036 4.56858 9.68513 3.85753C9.38055 3.12901 8.88058 2.35894 8.18522 1.54731Z"/>
+        </svg>
+        <span class="nave-wordmark" aria-hidden="true">n<span class="nave__a">a</span>v<span class="nave__e">e</span></span>
+      </a>
+      <nav class="site-nav glass glass-strong" id="site-nav" popover aria-label="Sections">
+        <ul class="site-menu">
+          <li><a href="../../../en/#tripulacao">Crew</a></li>
+          <li><a href="../../../en/#como">How it works</a></li>
+          <li><a href="../../../en/#plano">Getting started</a></li>
+          <li><a href="../../../en/agents/" data-href-pt="agentes/" data-href-en="en/agents/">Agents</a></li>
+          <li><a href="../../../en/blog/" data-href-pt="blog/" data-href-en="en/blog/">Blog</a></li>
+          <li><a href="../../../en/#perguntas">FAQ</a></li>
+        </ul>
+        <a class="button button-compact" href="../../../en/contato/?origem=menu">Take off</a>
+      </nav>
+      <div class="topo-acoes">
+        <button class="button-icon tema-botao" type="button" data-tema-botao aria-pressed="false" hidden>
+          <span class="visually-hidden">Dark theme</span>
+          <svg class="tema-ic tema-ic-sol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="tema-ic tema-ic-lua" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      <details class="seletor-idioma" data-seletor-idioma data-abre="baixo">
+        <summary><svg class="si-globo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="si-oculto">Language: </span><span>EN</span><span class="si-oculto">, English</span><svg class="si-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary>
+        <ul class="si-lista" aria-label="Language">
+          <li><a href="../../../en/blog/ai-agent-setup/" hreflang="en" lang="en" aria-current="page"><img class="si-bandeira" src="../../../componentes/seletor-idioma/bandeiras/us.svg?v=de47125b6a" alt="" width="24" height="16" loading="lazy" decoding="async"><span>English</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="../../../blog/implantacao-agentes-de-ia/" hreflang="pt-BR" lang="pt-BR"><img class="si-bandeira" src="../../../componentes/seletor-idioma/bandeiras/br.svg?v=5918e60aac" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Português (Brasil)</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+        </ul>
+      </details>
+        <button class="menu-toggle" type="button" popovertarget="site-nav" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="menu-toggle-line" d="M4 9h16"/><path class="menu-toggle-line" d="M4 15h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+  <svg class="sprite" aria-hidden="true" focusable="false"><symbol id="i-relogio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-manual" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 2-2h12v16H7a2 2 0 0 0-2 2z"/><path d="M5 19V5M9 7h6"/></symbol><symbol id="i-ferr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4a5 5 0 0 0-4.6 7L4 17.4V20h2.6l6.4-6.4A5 5 0 0 0 20 9l-3 1-2-2 1-3z"/></symbol><symbol id="i-mapa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></symbol><symbol id="i-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol></svg>
+  <article class="artigo">
+    <header class="artigo-topo container">
+      <nav class="trilha" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/blog/">Blog</a></li><li><span aria-current="page">Why the setup matters more than the AI tool</span></li></ol></nav>
+      <span class="estudo-topo artigo-arte" style="--c1:var(--setor-operacoes);--c2:var(--setor-vendas)" aria-hidden="true"><span class="estudo-par"><span class="estudo-av"><nave-tripulante tipo="astronauta" estado="pensando" size="60"></nave-tripulante></span><span class="estudo-ic"><svg class="i"><use href="#i-ferr"/></svg></span></span></span>
+      <p class="eyebrow">Crew notes</p>
+      <h1 class="artigo-titulo">Why the setup matters more than the AI tool</h1>
+      <p class="artigo-linha">The AI model is the easy part to swap. Queues, memory, permissions and approvals are what make an agent work.</p>
+      <p class="artigo-meta"><span class="estudo-tempo"><svg class="i"><use href="#i-relogio"/></svg>4 min read</span></p>
+          </header>
+    <div class="container artigo-grade">
+      <nav class="artigo-indice" aria-labelledby="indice-titulo"><h2 id="indice-titulo">In this article</h2><ol><li><a href="#what-stays-invisible">What stays invisible</a></li><li><a href="#what-usually-goes-wrong">What usually goes wrong</a></li><li><a href="#what-a-setup-actually-does">What a setup actually does</a></li><li><a href="#set-it-up-once-hand-it-over-step-back">Set it up once, hand it over, step back</a></li><li><a href="#perguntas">Frequently asked questions</a></li><li><a href="#fontes">Sources</a></li></ol></nav>
+      <div class="artigo-corpo">
+<p>Getting access to an AI model has never been easier. In a few minutes you can open an account, type a question and get a good answer. So why do so many businesses try AI and give up?</p>
+<p>Because the model is just one part. What makes an agent actually work inside a company is the system around it, and almost nobody sees that system.</p>
+<h2 id="what-stays-invisible">What stays invisible</h2>
+<p>Engineer Ronnald Hawk walked through this layer in a video about "always-on" agents (<a href="https://www.youtube.com/watch?v=GO6KZ2sooGY">YouTube, in Portuguese</a>). Combined with what we learn building crews, here's the list:</p>
+<ol><li><strong>An intake queue.</strong> Requests arrive from several places at once: a team group chat, a scheduled time, an alert from your store. Without a queue, requests get lost or answered twice.</li><li><strong>One conversation at a time.</strong> Each conversation is handled in order, and back-to-back messages are bundled. That prevents crossed replies and keeps costs down.</li><li><strong>Memory.</strong> Company instructions, history, notes and task status. Without it, the agent starts from scratch with every message.</li><li><strong>Permissions per person.</strong> "The agent can edit the spreadsheet" isn't enough. In a business, the question is who on the team can ask for what. An intern can request a report but can't tell the agent to cancel an order.</li><li><strong>Approval before anything goes out.</strong> Anything headed to a customer, a supplier or social media waits for a person's OK.</li><li><strong>Knowing when to stay quiet.</strong> The agent decides whether a reply is worth sending. Agents that talk too much get ignored.</li></ol>
+<p>Hawk sums up the business case in one line: the best marketing is the truth. There's no magic. The value lies in a system that isn't trivial to build.</p>
+<h2 id="what-usually-goes-wrong">What usually goes wrong</h2>
+<p>In a separate breakdown of system design, the Eric Tech channel points out that a frequent cause of failure is <strong>people</strong>, not machines: bad configuration (<a href="https://youtu.be/v3yiCJl77U8">YouTube</a>). The same holds for AI agents:</p>
+<ul><li>a permission left too open;</li><li>an ambiguous instruction;</li><li>a system connected without testing.</li></ul>
+<p>Business owners describe the pain in their own words. One shop owner on a Brazilian forum called the integration between their sales platforms and their back-office system plain chaos (<a href="https://www.reddit.com/r/ecommercebr/comments/1xnffph/">Reddit, in Portuguese</a>). Another said they felt enormous pressure to use AI in every process, without knowing where to begin (<a href="https://www.reddit.com/r/ecommercebr/comments/1rqjl0b/">Reddit, in Portuguese</a>). A tool on its own fixes neither.</p>
+<h2 id="what-a-setup-actually-does">What a setup actually does</h2>
+<p>At NAVE, a setup follows six steps, one at a time:</p>
+<ol><li><strong>Flight plan:</strong> we learn how you operate, then pick the first process and how to measure results.</li><li><strong>Building the ship:</strong> a private server and the AI, on accounts in your company's name.</li><li><strong>Choosing the crew:</strong> 1 to 3 crew members to start, each with a written job description, plus the company handbook.</li><li><strong>Tools on board:</strong> we connect the systems you already use. Each crew member only accesses what its job requires, and passwords live in a vault, never in the chat.</li><li><strong>Test flight:</strong> WhatsApp groups for each team, everything in draft mode, with your people using it for real.</li><li><strong>Liftoff and handover:</strong> the configured ship is handed to your company. The ship is yours.</li></ol>
+<p>Notice that almost nothing on that list is "pick the AI model." The model can even be swapped later. What lasts is the structure: who asks, who does the work, who approves, what the agent knows and what it's allowed to touch.</p>
+<h2 id="set-it-up-once-hand-it-over-step-back">Set it up once, hand it over, step back</h2>
+<p>Our model is simple: we configure it, test it with your team, and hand it over. You're not locked into us to use what's yours. The accounts are in your company's name, and the handbook belongs to you.</p>
+<p>The tool is the engine. The setup is the whole ship: a route, a crew, and someone in command.</p>
+        <section class="artigo-bloco" aria-labelledby="perguntas"><h2 id="perguntas">Frequently asked questions</h2><div class="faq"><details><summary>Why isn't subscribing to an AI tool enough?</summary><p>Because the model is only one part. Queues, memory, permissions and approvals have to be built and tested around how your business runs.</p></details><details><summary>What does setting up AI agents include?</summary><p>At NAVE: understanding your operation, building the server, defining the crew, connecting your systems, testing with your team and handing it over.</p></details><details><summary>Will I depend on whoever set it up?</summary><p>In NAVE's model, the accounts are in your company's name and the ship is handed over to you.</p></details></div></section>
+        <section class="artigo-bloco" aria-labelledby="fontes"><h2 id="fontes">Sources</h2><ol class="artigo-fontes"><li>Ronnald Hawk, <a href="https://www.youtube.com/watch?v=GO6KZ2sooGY">"A arquitetura de IA MAIS importante do ano (always-on agents)"</a>.</li><li>Eric Tech, <a href="https://youtu.be/v3yiCJl77U8">System design em 11 lições</a>.</li><li>Reddit: <a href="https://www.reddit.com/r/ecommercebr/comments/1xnffph/">r/ecommercebr 1xnffph</a> and <a href="https://www.reddit.com/r/ecommercebr/comments/1rqjl0b/">r/ecommercebr 1rqjl0b</a>.</li></ol></section>
+      </div>
+    </div>
+    <aside class="container artigo-cta" aria-labelledby="cta-titulo">
+      <div class="artigo-cta-caixa">
+        <h2 id="cta-titulo">What eats up most of your team's time?</h2>
+        <p>Tell us. That's where your ship starts.</p>
+        <a class="button" href="../../../en/contato/?origem=blog">Set it up in my business</a>
+      </div>
+    </aside>
+    <section class="container leia-tambem" aria-labelledby="leia-titulo">
+      <div class="leia-topo"><h2 id="leia-titulo">Keep reading</h2><a class="link-arrow" href="../../../en/blog/">See all notes</a></div>
+      <ul class="estudos" role="list"><li><a class="estudo" href="../../../en/blog/skills-agents-crews/"><span class="estudo-topo" style="--c1:var(--setor-pessoas);--c2:var(--setor-conteudo)" aria-hidden="true"><span class="estudo-par"><span class="estudo-av"><nave-tripulante tipo="astronauta" estado="feliz" size="48"></nave-tripulante></span><span class="estudo-ic"><svg class="i"><use href="#i-manual"/></svg></span></span></span><span class="estudo-corpo"><h3 class="estudo-titulo">Skills, agents and crews: the difference, explained for business owners</h3><span class="estudo-meta"><span class="estudo-tempo"><svg class="i"><use href="#i-relogio"/></svg>4 min read</span><span class="estudo-ler">Read article<svg class="i i-dir"><use href="#i-seta"/></svg></span></span></span></a></li><li><a class="estudo" href="../../../en/blog/always-on-agents/"><span class="estudo-topo" style="--c1:var(--setor-agenda);--c2:var(--setor-atendimento)" aria-hidden="true"><span class="estudo-par"><span class="estudo-av"><nave-tripulante tipo="astronauta" estado="ouvindo" size="48"></nave-tripulante></span><span class="estudo-ic"><svg class="i"><use href="#i-relogio"/></svg></span></span></span><span class="estudo-corpo"><h3 class="estudo-titulo">"Always-on" agents aren't always on: how your AI crew wakes up</h3><span class="estudo-meta"><span class="estudo-tempo"><svg class="i"><use href="#i-relogio"/></svg>4 min read</span><span class="estudo-ler">Read article<svg class="i i-dir"><use href="#i-seta"/></svg></span></span></span></a></li><li><a class="estudo" href="../../../en/blog/agent-skill-map/"><span class="estudo-topo" style="--c1:var(--setor-marketing);--c2:var(--setor-financeiro)" aria-hidden="true"><span class="estudo-par"><span class="estudo-av"><nave-tripulante tipo="astronauta" estado="falando" size="48"></nave-tripulante></span><span class="estudo-ic"><svg class="i"><use href="#i-mapa"/></svg></span></span></span><span class="estudo-corpo"><h3 class="estudo-titulo">Mapping the skills of an agent team: organizing a crew around results</h3><span class="estudo-meta"><span class="estudo-tempo"><svg class="i"><use href="#i-relogio"/></svg>4 min read</span><span class="estudo-ler">Read article<svg class="i i-dir"><use href="#i-seta"/></svg></span></span></span></a></li></ul>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer footer">
+  <div class="wrap container">
+    <div class="footer-grid">
+      <div class="f-brand">
+        <a class="logo nave-logo" href="../../../en/" aria-label="NAVE, back to top">
+          <svg class="nave-icone" viewBox="0 0 23 23" fill="currentColor" aria-hidden="true" focusable="false"><use href="#f-nave"></use></svg>
+          <span class="nave-wordmark" aria-hidden="true">n<span class="nave__a">a</span>v<span class="nave__e">e</span></span>
+        </a>
+        <p class="tagline">AI crew. Human captain.</p>
+        <div class="f-social" role="group" aria-label="Social media">
+          <a class="f-soc button-icon" href="https://wa.me/558186544577" target="_blank" rel="noopener" aria-label="OZATI on WhatsApp" title="OZATI on WhatsApp"><svg class="f-ic" aria-hidden="true" focusable="false"><use href="#f-wa"></use></svg></a>
+          <a class="f-soc button-icon" href="https://www.instagram.com/ozati.co/" target="_blank" rel="noopener" aria-label="OZATI on Instagram" title="OZATI on Instagram"><svg class="f-ic" aria-hidden="true" focusable="false"><use href="#f-insta"></use></svg></a>
+          <a class="f-soc button-icon" href="https://www.linkedin.com/company/ozati/" target="_blank" rel="noopener" aria-label="OZATI on LinkedIn" title="OZATI on LinkedIn"><svg class="f-ic" aria-hidden="true" focusable="false"><use href="#f-linkedin"></use></svg></a>
+          <a class="f-soc button-icon" href="https://www.youtube.com/@Ozati" target="_blank" rel="noopener" aria-label="OZATI on YouTube" title="OZATI on YouTube"><svg class="f-ic" aria-hidden="true" focusable="false"><use href="#f-youtube"></use></svg></a>
+          <a class="f-soc button-icon" href="https://github.com/OZATI" target="_blank" rel="noopener" aria-label="OZATI on GitHub" title="OZATI on GitHub"><svg class="f-ic" aria-hidden="true" focusable="false"><use href="#f-github"></use></svg></a>
+        </div>
+              </div>
+      <div class="f-navs">
+        <nav class="f-nav" aria-label="Footer: NAVE">
+          <h2 class="f-heading">The ship</h2>
+          <ul class="f-nav-list">
+            <li><a href="../../../en/#tripulacao">Crew</a></li>
+            <li><a href="../../../en/#como">How it works</a></li>
+            <li><a href="../../../en/#plano">Getting started</a></li>
+            <li><a href="../../../en/agents/" data-href-pt="agentes/" data-href-en="en/agents/">Agents</a></li>
+            <li><a href="../../../en/blog/" data-href-pt="blog/" data-href-en="en/blog/">Blog</a></li>
+            <li><a href="../../../en/#perguntas">FAQ</a></li>
+          </ul>
+        </nav>
+        <nav class="f-nav" aria-label="Footer: OZATI">
+          <h2 class="f-heading">OZATI</h2>
+          <ul class="f-nav-list">
+            <li><a href="https://ozati.co">ozati.co</a></li>
+          </ul>
+        </nav>
+        <nav class="f-nav" aria-label="Footer: privacy">
+          <h2 class="f-heading">Privacy</h2>
+          <ul class="f-nav-list f-nav-legal">
+            <li><a href="../../../privacidade/" hreflang="pt-BR">Privacy Policy (in Portuguese)</a></li>
+            <li><a href="../../../cookies/" hreflang="pt-BR">Cookie Policy (in Portuguese)</a></li>
+            <li><button type="button" class="f-link-botao" data-cookies-abrir hidden>Cookie preferences</button></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="f-contact" id="contato">
+        <h2 class="f-heading" id="fale-titulo">Get in touch</h2>
+        <ul class="f-contact-list" aria-labelledby="fale-titulo">
+          <li><a class="f-row" href="https://wa.me/558186544577" target="_blank" rel="noopener" aria-label="Business WhatsApp: (81) 98654-4577">
+            <span class="f-contact-ic" aria-hidden="true"><svg class="f-ic"><use href="#f-wa"></use></svg></span>
+            <span class="f-txt"><small>Business WhatsApp</small><span>(81) 98654-4577</span></span>
+            <span class="f-go-circle glass" aria-hidden="true"><svg class="f-go-arrow" viewBox="0 0 24 24"><use href="#f-arrow"></use></svg></span>
+          </a></li>
+          <li><a class="f-row" href="mailto:contato@ozati.co" aria-label="Direct E-mail: contato@ozati.co">
+            <span class="f-contact-ic" aria-hidden="true"><svg class="f-ic"><use href="#f-mail"></use></svg></span>
+            <span class="f-txt"><small>Direct E-mail</small><span>contato@<wbr>ozati.co</span></span>
+            <span class="f-go-circle glass" aria-hidden="true"><svg class="f-go-arrow" viewBox="0 0 24 24"><use href="#f-arrow"></use></svg></span>
+          </a></li>
+          <li><div class="f-row">
+            <span class="f-contact-ic" aria-hidden="true"><svg class="f-ic"><use href="#f-clock"></use></svg></span>
+            <span class="f-txt"><small>Support &amp; Hours</small><span>Monday to Friday, 8:00 AM – 6:00 PM (BRT)</span></span>
+          </div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-brand-large" aria-hidden="true"><span class="nave-wordmark">n<span class="nave__a">a</span>v<span class="nave__e">e</span></span></div>
+    <div class="footer-bottom">
+      <div class="fb-left">
+        <p class="fb-legal">NAVE, by OZATI · CNPJ 59.762.154/0001-63</p>
+        <form class="f-prefs f-prefs-form" data-tema-controle hidden>
+          <label class="f-theme-switch">
+            <span class="f-prefs-title">Dark theme</span>
+            <input class="visually-hidden" type="checkbox" role="switch" name="tema" value="escuro">
+            <span class="f-theme-track glass glass-bar" aria-hidden="true">
+              <span class="f-theme-thumb"></span>
+              <svg class="f-theme-icon f-theme-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <svg class="f-theme-icon f-theme-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </label>
+        </form>
+        <details class="seletor-idioma" data-seletor-idioma data-abre="cima">
+          <summary><svg class="si-globo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="si-oculto">Language: </span><span>EN</span><span class="si-oculto">, English</span><svg class="si-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary>
+          <ul class="si-lista" aria-label="Language">
+            <li><a href="../../../en/blog/ai-agent-setup/" hreflang="en" lang="en" aria-current="page"><img class="si-bandeira" src="../../../componentes/seletor-idioma/bandeiras/us.svg?v=de47125b6a" alt="" width="24" height="16" loading="lazy" decoding="async"><span>English</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+            <li><a href="../../../blog/implantacao-agentes-de-ia/" hreflang="pt-BR" lang="pt-BR"><img class="si-bandeira" src="../../../componentes/seletor-idioma/bandeiras/br.svg?v=5918e60aac" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Português (Brasil)</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          </ul>
+        </details>
+      </div>
+      <a class="by glass glass-bar" href="https://ozati.co" aria-label="Developed by OZATI">
+        <span>Developed by <b>ozati</b></span>
+        <span class="by-go" aria-hidden="true"><svg class="by-go-arrow" viewBox="0 0 24 24"><use href="#f-arrow"></use></svg></span>
+      </a>
+    </div>
+  </div>
+  <section class="consent" aria-labelledby="consent-titulo" data-consentimento hidden>
+    <h2 class="consent-titulo" id="consent-titulo">Can we measure your visit?</h2>
+    <p class="consent-texto">We only use analytics cookies if you allow it, to learn what works on this page. <a href="../../../cookies/" hreflang="pt-BR">Learn more</a></p>
+    <p class="consent-estado" data-estado="aceitou" hidden>Your current choice: you allowed analytics.</p>
+    <p class="consent-estado" data-estado="recusou" hidden>Your current choice: you declined analytics.</p>
+    <div class="consent-botoes">
+      <button type="button" class="button button-secondary button-compact consent-nao" data-escolha="recusou">Decline</button>
+      <button type="button" class="button button-compact" data-escolha="aceitou">Allow</button>
+    </div>
+  </section>
+  <svg class="visually-hidden" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="f-wa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z"/><path d="M9.1 8.3c-.5 0-1 .5-1 1.2 0 1.8 2.4 5 5.7 6 .9.3 1.7-.2 1.9-.9l.1-.6-1.9-.9-.8.9c-1.1-.5-2.1-1.5-2.6-2.6l.9-.8-.9-1.9-1.4-.4Z"/></g></symbol>
+    <symbol id="f-insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="3.8" width="16.4" height="16.4" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="16.9" cy="7.1" r=".6" fill="currentColor"/></g></symbol>
+    <symbol id="f-linkedin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></g></symbol>
+    <symbol id="f-youtube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><polygon points="10 15 15 12 10 9" fill="currentColor"/></g></symbol>
+    <symbol id="f-github" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></g></symbol>
+    <symbol id="f-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></g></symbol>
+    <symbol id="f-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></g></symbol>
+    <symbol id="f-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="f-nave" viewBox="0 0 23 23"><g fill="currentColor"><path d="M16.9081 2.97708L19.6886 3.98211C19.443 5.21047 19.0856 6.26016 18.6166 7.13118C18.1476 7.97987 17.5893 8.71689 16.9416 9.34224C16.3162 9.94525 15.6015 10.4813 14.7975 10.9503C14.0158 11.397 13.156 11.8325 12.218 12.2568C11.0789 12.7928 10.0627 13.3623 9.16938 13.9654C8.29835 14.5684 7.68816 14.9485 7.01814 15.8418C6.34813 16.7128 5.60712 18.2311 5.11578 19.6605L2.43571 18.5885C2.86005 17.2708 3.37373 16.1429 3.97675 15.2049C4.6021 14.2669 5.27211 13.474 5.9868 12.8263C6.72381 12.1786 7.48317 11.6203 8.26485 11.1513C9.04654 10.6823 9.81706 10.2468 10.5764 9.84475C11.4028 9.4204 12.1509 9.01839 12.821 8.63872C13.5133 8.23671 14.1196 7.90963 14.6556 7.44062C15.2139 6.9716 15.6797 6.2825 16.037 5.59015C16.4167 4.8978 16.7071 4.02677 16.9081 2.97708Z"/><path d="M21.2288 10.6883L22.1767 13.4889C21.0632 14.0627 20.0197 14.4378 19.0463 14.6142C18.0903 14.7766 17.166 14.7996 16.2732 14.6831C15.4119 14.5702 14.5472 14.3456 13.6792 14.0094C12.8426 13.6768 11.966 13.2761 11.0494 12.8073C9.92017 12.2509 8.84132 11.8115 7.81286 11.489C6.79833 11.184 6.12072 10.9439 5.00452 10.9771C3.90578 10.9963 2.25672 11.3636 0.832845 11.8707L0 9.10691C1.29479 8.61711 2.49686 8.31551 3.60621 8.20212C4.72948 8.10619 5.76711 8.1357 6.71908 8.29064C7.68498 8.46304 8.59497 8.7086 9.44903 9.02732C10.3031 9.34604 11.124 9.67692 11.9118 10.02C12.7587 10.4014 13.5395 10.7358 14.2541 11.0229C15.0001 11.3135 15.6338 11.5836 16.3347 11.7102C17.0495 11.8543 17.8787 11.7888 18.6428 11.6365C19.4208 11.5017 20.2828 11.1856 21.2288 10.6883Z"/><path d="M17.8939 18.8743L16.2953 21.3615C15.1524 20.8487 14.2086 20.2667 13.4638 19.6156C12.7407 18.9695 12.1464 18.2612 11.6809 17.4906C11.2321 16.7467 10.8686 15.9307 10.5902 15.0425C10.3287 14.181 10.0955 13.2458 9.89048 12.2369C9.62136 11.0071 9.29225 9.88967 8.90315 8.88453C8.50907 7.90116 8.2743 7.22169 7.55243 6.36968C6.85234 5.52264 5.53701 4.46236 4.25281 3.66527L5.89433 1.29095C7.08457 1.99787 8.06984 2.74964 8.85016 3.54627C9.62551 4.36467 10.2494 5.19431 10.7218 6.0352C11.1892 6.89786 11.5646 7.76242 11.8479 8.62887C12.1312 9.49533 12.3844 10.3434 12.6073 11.1732C12.8372 12.0733 13.0626 12.8921 13.2837 13.6299C13.5215 14.3943 13.7055 15.0581 14.0435 15.6851C14.3765 16.3338 14.9447 16.9412 15.5402 17.4437C16.1307 17.9679 16.9153 18.4448 17.8939 18.8743Z"/><path d="M9.41453 21.3708L6.47326 21.6718C6.16164 20.4585 6.02815 19.3577 6.07279 18.3694C6.12713 17.4013 6.3104 16.495 6.62261 15.6506C6.9244 14.8359 7.33574 14.0429 7.85664 13.2715C8.3671 12.5299 8.95284 11.7644 9.61386 10.9751C10.4075 9.99799 11.076 9.04397 11.6192 8.11306C12.1423 7.19184 12.5272 6.58464 12.7433 5.48904C12.969 4.41357 12.9779 2.72413 12.8004 1.22312L15.6802 1.02615C15.8696 2.39748 15.8961 3.63651 15.7598 4.74328C15.6034 5.85974 15.3437 6.86478 14.9808 7.75841C14.5978 8.66174 14.1559 9.49426 13.6551 10.256C13.1544 11.0177 12.6491 11.7444 12.1394 12.4361C11.579 13.1769 11.0793 13.8638 10.6404 14.4966C10.191 15.1592 9.78674 15.7169 9.5073 16.372C9.20775 17.0368 9.08709 17.8598 9.06553 18.6386C9.02386 19.4271 9.14019 20.3379 9.41453 21.3708Z"/><path d="M2.17587 16.298L0.106731 14.186C0.861043 13.1859 1.63844 12.3952 2.43893 11.8139C3.22972 11.2528 4.05256 10.831 4.90743 10.5486C5.73249 10.2767 6.60897 10.1038 7.53686 10.0301C8.43494 9.96681 9.3986 9.94751 10.4278 9.97218C11.6866 9.98345 12.8493 9.91125 13.9158 9.75556C14.9622 9.59019 15.6769 9.5125 16.6682 8.99832C17.6498 8.50427 18.9762 7.45784 20.039 6.38321L21.9885 8.51192C21.0345 9.51501 20.0823 10.3083 19.132 10.8918C18.1616 11.4656 17.214 11.8892 16.289 12.1627C15.344 12.4264 14.4176 12.6 13.5098 12.6834C12.602 12.7668 11.7188 12.8249 10.8603 12.8576C9.93164 12.8814 9.08312 12.919 8.31472 12.9703C7.51651 13.0321 6.82838 13.0638 6.14195 13.2538C5.4354 13.4341 4.71676 13.8529 4.09441 14.3216C3.45193 14.7806 2.81242 15.4394 2.17587 16.298Z"/><path d="M1.62878 7.47567L1.98987 4.54117C3.2421 4.50735 4.34499 4.62215 5.29854 4.88559C6.23031 5.15399 7.0731 5.53433 7.82689 6.02662C8.55394 6.50211 9.23555 7.0796 9.87172 7.7591C10.4811 8.42179 11.0971 9.16318 11.7195 9.98326C12.4955 10.9745 13.2769 11.8384 14.0636 12.5752C14.8453 13.2902 15.3516 13.8005 16.3717 14.255C17.37 14.7144 19.0151 15.0989 20.5179 15.2599L20.0692 18.1113C18.6901 17.9908 17.4762 17.741 16.4275 17.3618C15.3738 16.9609 14.4518 16.4841 13.6613 15.9315C12.8659 15.357 12.1525 14.741 11.5213 14.0832C10.8901 13.4255 10.2941 12.7712 9.73318 12.1204C9.1356 11.4092 8.57718 10.7692 8.05793 10.2005C7.51194 9.61493 7.05816 9.09666 6.48163 8.67845C5.90013 8.23847 5.12466 7.93771 4.37015 7.74339C3.61067 7.5273 2.69688 7.43805 1.62878 7.47567Z"/><path d="M8.18522 1.54731L10.7046 0C11.5118 0.957948 12.1097 1.8918 12.4983 2.80156C12.8694 3.6974 13.0975 4.59346 13.1826 5.48973C13.2641 6.35462 13.2376 7.24759 13.103 8.16862C12.9649 9.05827 12.7693 10.0021 12.5162 11C12.2251 12.2247 12.0367 13.3743 11.9512 14.4487C11.8796 15.5057 11.7963 16.2198 12.077 17.3006C12.3402 18.3675 13.0653 19.8935 13.8765 21.1688L11.3673 22.5958C10.6017 21.4425 10.0402 20.3376 9.68276 19.2813C9.33928 18.2076 9.13715 17.1894 9.07637 16.2268C9.02952 15.2468 9.06643 14.305 9.18712 13.4014C9.3078 12.4978 9.44771 11.6239 9.60685 10.7795C9.79031 9.86888 9.94249 9.03328 10.0634 8.27271C10.1808 7.48076 10.303 6.80285 10.2706 6.09135C10.252 5.36239 10.0036 4.56858 9.68513 3.85753C9.38055 3.12901 8.88058 2.35894 8.18522 1.54731Z"/></g></symbol>
+  </svg>
+</footer>
+
+<script src="../../../mascote/nave-tripulante.js?v=461690c509" defer></script>
+<script src="../../../espaco.js?v=537413212a" defer></script>
+<script src="../../../estilo/nave-rolagem.js?v=5d164e804a" defer></script>
+<script src="../../../componentes/consentimento/consentimento.js?v=26ef13773c" defer></script>
+</body>
+</html>
