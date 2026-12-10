@@ -1,0 +1,13 @@
+{
+  "name": "nave-orcamento-pagina",
+  "private": true,
+  "description": "Orçamento de desempenho da página inteira (QA de arquitetura da NAVE).",
+  "type": "module",
+  "scripts": {
+    "teste": "node orcamento-pagina.mjs"
+  },
+  "dependencies": {
+    "lighthouse": "13.8.0",
+    "puppeteer-core": "24.x"
+  }
+}
