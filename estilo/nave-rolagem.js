@@ -58,7 +58,7 @@
   }
 
   addEventListener("wheel", (e) => {
-    if (semMovimento.matches || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+    if (semMovimento.matches || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return; // Shift + roda é rolagem lateral
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // gesto lateral: trilhos e carrosséis
     let dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
     if (!dy || dentroDeOutro(e.target, dy) || travada()) return;

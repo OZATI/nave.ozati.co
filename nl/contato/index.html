@@ -31,11 +31,11 @@
 <meta property="og:locale" content="nl_NL">
 <script>try{var t=localStorage.getItem("nave_tema");if(t==="claro"||t==="escuro")document.documentElement.setAttribute("data-tema",t)}catch(e){}try{var q=new URLSearchParams(location.search).get("carga"),c=navigator.connection||{};if(q==="leve"||q!=="cheia"&&(c.saveData||/^(slow-2g|2g|3g)$/.test(c.effectiveType)))document.documentElement.setAttribute("data-carga","leve")}catch(e){}</script>
 <link rel="preload" href="../../marca/fontes/inter-latin.woff2?v=3100e775e8" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../estilo/pacote/nave.01ef3de2ad.css">
+<link rel="stylesheet" href="../../estilo/pacote/nave.0016b3a9c6.css">
 <script src="../../componentes/seletor-idioma/seletor-idioma.js?v=b804526cde" defer></script>
 <script src="../../lib-ozati/nav.js?v=f80c0306a6" defer></script>
 <script src="../../lib-ozati/glass.js?v=0593959192" type="module"></script>
-<script src="../../estilo/nave-nav.js?v=bf1a1759f5" defer></script>
+<script src="../../estilo/nave-nav.js?v=d173fa8e5b" defer></script>
 <script src="../../componentes/tema/tema.js?v=a291a27777" defer></script>
 </head>
 <body>
@@ -59,21 +59,22 @@
       </a>
       <nav class="site-nav glass glass-strong" id="site-nav" popover aria-label="Secties">
         <ul class="site-menu">
-          <li><a href="../../nl/#tripulacao">Bemanning</a></li>
-          <li><a href="../../nl/#como">Zo werkt het</a></li>
-          <li><a href="../../nl/#plano">Aan de slag</a></li>
-          <li><a href="../../en/agents/" data-href-pt="agentes/" data-href-en="en/agents/">Agents</a></li>
+          
+          <li><a href="../../nl/" data-nav="inicio">Home</a></li>
+          <li class="nv-tem-painel"><a href="../../en/agents/" data-href-pt="agentes/" data-href-en="en/agents/">Agents</a><button class="nv-abre" type="button" aria-expanded="false" aria-controls="nv-painel" hidden><span class="visually-hidden nv-abre-t">Agents tonen</span><svg class="nv-abre-ic" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nv-painel" id="nv-painel"><ul class="nv-cols" role="list"><li class="nv-col-item is-ativo" style="--cor:var(--setor-pesquisa)"><a class="nv-col" href="../../en/agents/#col-atrair" data-href-pt="agentes/#col-atrair" data-href-en="en/agents/#col-atrair"><span class="nv-col-av" aria-hidden="true"><nave-tripulante tipo="planeta" estado="pensando" size="26"></nave-tripulante></span><span class="nv-col-n">Aantrekken</span><span class="nv-col-q" aria-hidden="true">3</span></a><div class="nv-grupo"><p class="nv-grupo-l">Nieuwe mensen leren uw bedrijf kennen.</p><ul class="nv-ags" role="list"><li><a class="nv-ag" href="../../en/agents/pesquisa/" data-href-pt="agentes/pesquisa/" data-href-en="en/agents/pesquisa/" style="--cor:var(--setor-pesquisa)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="planeta" estado="pensando" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Research</span></span><span class="nv-ag-l">Finds information on websites and in documents.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/#col-atrair" data-href-pt="agentes/#col-atrair" data-href-en="en/agents/#col-atrair" style="--cor:var(--setor-marketing)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="alien" capacete estado="pensando" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Marketing</span><span class="nv-ag-e">In voorbereiding</span></span><span class="nv-ag-l">Drafts posts and ad copy.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/#col-atrair" data-href-pt="agentes/#col-atrair" data-href-en="en/agents/#col-atrair" style="--cor:var(--setor-conteudo)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="estrela" estado="feliz" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Content</span><span class="nv-ag-e">In voorbereiding</span></span><span class="nv-ag-l">Writes scripts and captions.</span></span></a></li></ul></div></li><li class="nv-col-item" style="--cor:var(--setor-vendas)"><a class="nv-col" href="../../en/agents/#col-vender" data-href-pt="agentes/#col-vender" data-href-en="en/agents/#col-vender"><span class="nv-col-av" aria-hidden="true"><nave-tripulante tipo="gato" estado="feliz" size="26"></nave-tripulante></span><span class="nv-col-n">Verkopen</span><span class="nv-col-q" aria-hidden="true">3</span></a><div class="nv-grupo"><p class="nv-grupo-l">Van interesse tot afgeronde bestelling.</p><ul class="nv-ags" role="list"><li><a class="nv-ag" href="../../en/agents/#col-vender" data-href-pt="agentes/#col-vender" data-href-en="en/agents/#col-vender" style="--cor:var(--setor-vendas)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="gato" estado="feliz" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Sales</span><span class="nv-ag-e">In voorbereiding</span></span><span class="nv-ag-l">Tracks leads and the next step for every deal.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/#col-vender" data-href-pt="agentes/#col-vender" data-href-en="en/agents/#col-vender" style="--cor:var(--setor-agenda)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="nuvem" estado="ouvindo" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Scheduling</span><span class="nv-ag-e">In voorbereiding</span></span><span class="nv-ag-l">Books and reschedules appointments.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/#col-vender" data-href-pt="agentes/#col-vender" data-href-en="en/agents/#col-vender" style="--cor:var(--setor-estoque)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="urso" capacete estado="feliz" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Marketplace</span><span class="nv-ag-e">In voorbereiding</span></span><span class="nv-ag-l">Producers, products, buyers and campaigns.</span></span></a></li></ul></div></li><li class="nv-col-item" style="--cor:var(--setor-atendimento)"><a class="nv-col" href="../../en/agents/#col-atender" data-href-pt="agentes/#col-atender" data-href-en="en/agents/#col-atender"><span class="nv-col-av" aria-hidden="true"><nave-tripulante tipo="astronauta" estado="ouvindo" size="26"></nave-tripulante></span><span class="nv-col-n">Bedienen</span><span class="nv-col-q" aria-hidden="true">2</span></a><div class="nv-grupo"><p class="nv-grupo-l">Bestaande klanten, goed geholpen.</p><ul class="nv-ags" role="list"><li><a class="nv-ag" href="../../en/agents/#col-atender" data-href-pt="agentes/#col-atender" data-href-en="en/agents/#col-atender" style="--cor:var(--setor-atendimento)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="astronauta" estado="ouvindo" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Support</span><span class="nv-ag-e">In voorbereiding</span></span><span class="nv-ag-l">Answers team questions about products and policies.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/#col-atender" data-href-pt="agentes/#col-atender" data-href-en="en/agents/#col-atender" style="--cor:var(--setor-suporte)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="coelho" estado="pensando" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Tech support</span><span class="nv-ag-e">In voorbereiding</span></span><span class="nv-ag-l">Walks customers through step by step.</span></span></a></li></ul></div></li><li class="nv-col-item" style="--cor:var(--setor-dados)"><a class="nv-col" href="../../en/agents/#col-produzir" data-href-pt="agentes/#col-produzir" data-href-en="en/agents/#col-produzir"><span class="nv-col-av" aria-hidden="true"><nave-tripulante tipo="gema" capacete estado="falando" size="26"></nave-tripulante></span><span class="nv-col-n">Produceren</span><span class="nv-col-q" aria-hidden="true">2</span></a><div class="nv-grupo"><p class="nv-grupo-l">Video, beeld en materiaal klaar om te posten.</p><ul class="nv-ags" role="list"><li><a class="nv-ag" href="../../en/agents/editor-video/" data-href-pt="agentes/editor-video/" data-href-en="en/agents/editor-video/" style="--cor:var(--setor-dados)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="gema" capacete estado="falando" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Video Editor</span></span><span class="nv-ag-l">Turns raw footage, a script or a web page into a video ready to post: Reels, TikTok, Shorts and ads.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/#col-produzir" data-href-pt="agentes/#col-produzir" data-href-en="en/agents/#col-produzir" style="--cor:var(--setor-pessoas)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="polvo" capacete estado="pensando" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Designer</span><span class="nv-ag-e">In voorbereiding</span></span></span></a></li></ul></div></li><li class="nv-col-item" style="--cor:var(--setor-operacoes)"><a class="nv-col" href="../../en/agents/#col-operar" data-href-pt="agentes/#col-operar" data-href-en="en/agents/#col-operar"><span class="nv-col-av" aria-hidden="true"><nave-tripulante tipo="robo" capacete estado="falando" size="26"></nave-tripulante></span><span class="nv-col-n">Uitvoeren</span><span class="nv-col-q" aria-hidden="true">2</span></a><div class="nv-grupo"><p class="nv-grupo-l">Het dagelijkse werk loopt zonder haperen.</p><ul class="nv-ags" role="list"><li><a class="nv-ag" href="../../en/agents/#col-operar" data-href-pt="agentes/#col-operar" data-href-en="en/agents/#col-operar" style="--cor:var(--setor-operacoes)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="robo" capacete estado="falando" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">ERP Operator</span><span class="nv-ag-e">In voorbereiding</span></span><span class="nv-ag-l">ERPs without an API, such as Bling and Tiny, through the browser and mouse and keyboard.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/#col-operar" data-href-pt="agentes/#col-operar" data-href-en="en/agents/#col-operar" style="--cor:var(--setor-pesquisa)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="gota" capacete estado="pensando" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Wiki</span><span class="nv-ag-e">In voorbereiding</span></span><span class="nv-ag-l">Your company's knowledge base as a graph, on Notion, Obsidian, the cloud or a local server.</span></span></a></li></ul></div></li><li class="nv-col-item" style="--cor:var(--setor-financeiro)"><a class="nv-col" href="../../en/agents/#col-controlar" data-href-pt="agentes/#col-controlar" data-href-en="en/agents/#col-controlar"><span class="nv-col-av" aria-hidden="true"><nave-tripulante tipo="gota" estado="parado" size="26"></nave-tripulante></span><span class="nv-col-n">Controleren</span><span class="nv-col-q" aria-hidden="true">1</span></a><div class="nv-grupo"><p class="nv-grupo-l">Gecontroleerde cijfers, per land en valuta.</p><ul class="nv-ags" role="list"><li><a class="nv-ag" href="../../en/agents/#col-controlar" data-href-pt="agentes/#col-controlar" data-href-en="en/agents/#col-controlar" style="--cor:var(--setor-financeiro)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="gota" estado="parado" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Finance</span><span class="nv-ag-e">In voorbereiding</span></span><span class="nv-ag-l">Reviews payables and receivables.</span></span></a></li></ul></div></li><li class="nv-col-item" style="--cor:var(--setor-financeiro)"><a class="nv-col" href="../../en/agents/#col-construir" data-href-pt="agentes/#col-construir" data-href-en="en/agents/#col-construir"><span class="nv-col-av" aria-hidden="true"><nave-tripulante tipo="astronauta" capacete estado="pensando" size="26"></nave-tripulante></span><span class="nv-col-n">Bouwen</span><span class="nv-col-q" aria-hidden="true">11</span></a><div class="nv-grupo"><p class="nv-grupo-l">Een compleet devteam: van plan tot livegang, elk op het juiste model om minder uit te geven.</p><ul class="nv-ags" role="list"><li><a class="nv-ag" href="../../en/agents/product-manager/" data-href-pt="agentes/product-manager/" data-href-en="en/agents/product-manager/" style="--cor:var(--setor-financeiro)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="astronauta" capacete estado="pensando" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Product Manager</span></span><span class="nv-ag-l">Decides what the team builds and why: turns requests into prioritized problems, each with a success metric.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/tech-lead/" data-href-pt="agentes/tech-lead/" data-href-en="en/agents/tech-lead/" style="--cor:var(--setor-pessoas)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="polvo" capacete estado="pensando" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Tech Lead</span></span><span class="nv-ag-l">Decides the architecture, breaks the project into small tasks and reviews the hard parts.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/scrum-master/" data-href-pt="agentes/scrum-master/" data-href-en="en/agents/scrum-master/" style="--cor:var(--setor-agenda)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="coelho" capacete estado="falando" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Scrum Master</span></span><span class="nv-ag-l">Looks after the task board, the pace and whatever is blocking the team.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/ux/" data-href-pt="agentes/ux/" data-href-en="en/agents/ux/" style="--cor:var(--setor-atendimento)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="estrela" capacete estado="feliz" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">UX</span></span><span class="nv-ag-l">Looks after how people use the product: reviews screens, accessibility, color and text, and tests with real people.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/frontend/" data-href-pt="agentes/frontend/" data-href-en="en/agents/frontend/" style="--cor:var(--setor-marketing)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="gato" capacete estado="feliz" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Frontend</span></span><span class="nv-ag-l">Builds the screens: pages, forms and components.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/backend/" data-href-pt="agentes/backend/" data-href-en="en/agents/backend/" style="--cor:var(--setor-operacoes)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="robo" capacete estado="pensando" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Backend</span></span><span class="nv-ag-l">Builds the back end: connections between systems (APIs), databases and business rules.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/full-stack/" data-href-pt="agentes/full-stack/" data-href-en="en/agents/full-stack/" style="--cor:var(--setor-conteudo)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="alien" capacete estado="feliz" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Full stack</span></span><span class="nv-ag-l">Does the whole task, from screen to database, when the project is small.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/qa/" data-href-pt="agentes/qa/" data-href-en="en/agents/qa/" style="--cor:var(--setor-suporte)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="gota" capacete estado="ouvindo" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">QA</span></span><span class="nv-ag-l">Checks quality: tests, screen checks and a checklist before delivery.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/ci-cd/" data-href-pt="agentes/ci-cd/" data-href-en="en/agents/ci-cd/" style="--cor:var(--setor-estoque)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="gema" capacete estado="falando" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">CI/CD</span></span><span class="nv-ag-l">Builds the pipeline that tests and ships every change on its own, with tests that act like a real user.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/devops/" data-href-pt="agentes/devops/" data-href-en="en/agents/devops/" style="--cor:var(--setor-dados)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="nuvem" capacete estado="pensando" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">DevOps</span></span><span class="nv-ag-l">Looks after the path from code to user: servers, containers, monitoring and the plan for when something goes down.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/deploy/" data-href-pt="agentes/deploy/" data-href-en="en/agents/deploy/" style="--cor:var(--setor-vendas)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="planeta" capacete estado="falando" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Deploy</span></span><span class="nv-ag-l">Puts approved work live (deploy), with few commands and a way back.</span></span></a></li></ul></div></li><li class="nv-col-item" style="--cor:var(--setor-pesquisa)"><a class="nv-col" href="../../en/agents/#col-saude" data-href-pt="agentes/#col-saude" data-href-en="en/agents/#col-saude"><span class="nv-col-av" aria-hidden="true"><nave-tripulante tipo="estrela" capacete estado="pensando" size="26"></nave-tripulante></span><span class="nv-col-n">Wetenschap en Gezondheid</span><span class="nv-col-q" aria-hidden="true">10</span></a><div class="nv-grupo"><p class="nv-grupo-l">Steun voor zorgprofessionals, met studies en bronnen.</p><ul class="nv-ags" role="list"><li><a class="nv-ag" href="../../en/agents/ciencia/" data-href-pt="agentes/ciencia/" data-href-en="en/agents/ciencia/" style="--cor:var(--setor-pesquisa)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="estrela" capacete estado="pensando" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Science</span></span><span class="nv-ag-l">Reads scientific studies and delivers a summary with source, year and strength of evidence.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/nutricionista/" data-href-pt="agentes/nutricionista/" data-href-en="en/agents/nutricionista/" style="--cor:var(--setor-agenda)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="coelho" capacete estado="feliz" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Nutritionist</span></span><span class="nv-ag-l">Supports the nutritionist: intake interview, draft meal plans and evidence.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/dentista/" data-href-pt="agentes/dentista/" data-href-en="en/agents/dentista/" style="--cor:var(--setor-suporte)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="gato" capacete estado="feliz" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Dentist</span></span><span class="nv-ag-l">Supports the dentist and front desk: schedule, quotes and draft treatment plans.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/clinica-medica/" data-href-pt="agentes/clinica-medica/" data-href-en="en/agents/clinica-medica/" style="--cor:var(--setor-atendimento)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="astronauta" capacete estado="ouvindo" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">General Practice</span></span><span class="nv-ag-l">Supports the physician: history summary, guidelines and draft reports.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/psicologia/" data-href-pt="agentes/psicologia/" data-href-en="en/agents/psicologia/" style="--cor:var(--setor-pessoas)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="nuvem" capacete estado="ouvindo" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Psychology</span></span><span class="nv-ag-l">Supports the psychologist: de-identified session notes, sleep and activity signals and research.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/fisioterapia/" data-href-pt="agentes/fisioterapia/" data-href-en="en/agents/fisioterapia/" style="--cor:var(--setor-operacoes)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="alien" capacete estado="falando" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Physiotherapy</span></span><span class="nv-ag-l">Supports the physiotherapist: assessment, progress and home exercises through the patient's device data.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/educacao-fisica/" data-href-pt="agentes/educacao-fisica/" data-href-en="en/agents/educacao-fisica/" style="--cor:var(--setor-vendas)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="planeta" capacete estado="feliz" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Physical Education</span></span><span class="nv-ag-l">Supports fitness professionals and personal trainers: training and recovery data and periodization.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/farmacia/" data-href-pt="agentes/farmacia/" data-href-en="en/agents/farmacia/" style="--cor:var(--setor-dados)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="gema" capacete estado="pensando" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Pharmacy</span></span><span class="nv-ag-l">Supports the pharmacist: interactions and duplicates in medication lists, plus follow-up.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/sono/" data-href-pt="agentes/sono/" data-href-en="en/agents/sono/" style="--cor:var(--setor-estoque)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="gota" capacete estado="parado" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Sleep</span></span><span class="nv-ag-l">Supports the sleep professional: diary, questionnaires and watch or ring data in a weekly summary.</span></span></a></li><li><a class="nv-ag" href="../../en/agents/#col-saude" data-href-pt="agentes/#col-saude" data-href-en="en/agents/#col-saude" style="--cor:var(--setor-marketing)"><span class="nv-ag-av" aria-hidden="true"><nave-tripulante tipo="urso" capacete estado="ouvindo" size="30"></nave-tripulante></span><span class="nv-ag-t"><span class="nv-ag-topo"><span class="nv-ag-n">Veterinary</span><span class="nv-ag-e">In voorbereiding</span></span></span></a></li></ul></div></li></ul><aside class="nv-destaque"><p class="nv-dq-e">Bemanningskaart</p><span class="nv-dq-av" aria-hidden="true"><span style="--cor:var(--setor-pesquisa)"><nave-tripulante tipo="planeta" estado="pensando" size="34"></nave-tripulante></span><span style="--cor:var(--setor-vendas)"><nave-tripulante tipo="gato" estado="feliz" size="34"></nave-tripulante></span><span style="--cor:var(--setor-atendimento)"><nave-tripulante tipo="astronauta" estado="ouvindo" size="34"></nave-tripulante></span><span style="--cor:var(--setor-dados)"><nave-tripulante tipo="gema" capacete estado="falando" size="34"></nave-tripulante></span></span><p class="nv-dq-t">35 astronauten</p><p class="nv-dq-l">Elk zorgt voor een deel van uw bedrijf. 22 hebben al een bestand om te installeren.</p><a class="button button-compact nv-dq-b" href="../../en/agents/" data-href-pt="agentes/" data-href-en="en/agents/"><span class="nv-dq-bt">Bekijk de hele kaart</span></a><ul class="nv-dq-guias" role="list"><li><a class="nv-dq-g" href="../../en/agents/premissas-saude/" data-href-pt="agentes/premissas-saude/" data-href-en="en/agents/premissas-saude/"><span class="nv-dq-gt">Gezondheidsprincipes</span></a></li><li><a class="nv-dq-g" href="../../en/agents/integracoes-saude/" data-href-pt="agentes/integracoes-saude/" data-href-en="en/agents/integracoes-saude/"><span class="nv-dq-gt">Wearable-koppelingen</span></a></li></ul></aside></div></li>
+          <li><a href="../../en/books/" data-href-pt="livros/" data-href-en="en/books/">Boeken</a></li>
           <li><a href="../../en/blog/" data-href-pt="blog/" data-href-en="en/blog/">Blog</a></li>
-          <li><a href="../../nl/#perguntas">Vragen</a></li>
         </ul>
         <a class="button button-compact" href="../../nl/contato/?origem=menu">Opstijgen</a>
       </nav>
       <div class="topo-acoes">
+        
         <button class="button-icon tema-botao" type="button" data-tema-botao aria-pressed="false" hidden>
           <span class="visually-hidden">Donker thema</span>
           <svg class="tema-ic tema-ic-sol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           <svg class="tema-ic tema-ic-lua" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
+        
       <details class="seletor-idioma" data-seletor-idioma data-abre="baixo">
         <summary><svg class="si-globo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="si-oculto">Taal: </span><span>NL</span><span class="si-oculto">, Nederlands</span><svg class="si-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary>
         <ul class="si-lista" aria-label="Taal">
@@ -95,6 +96,7 @@
           <li><a href="../../zh-cn/contato/" hreflang="zh-CN" lang="zh-CN"><img class="si-bandeira" src="../../componentes/seletor-idioma/bandeiras/cn.svg?v=dbd85f9714" alt="" width="24" height="16" loading="lazy" decoding="async"><span>简体中文</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
         </ul>
       </details>
+        
         <button class="menu-toggle" type="button" popovertarget="site-nav" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="menu-toggle-line" d="M4 9h16"/><path class="menu-toggle-line" d="M4 15h16"/></svg></button>
       </div>
     </div>
@@ -102,6 +104,7 @@
 </header>
 
 <main id="conteudo" class="pagina-contato">
+
   <section class="section final captura" id="captura" aria-labelledby="captura-titulo">
     <div class="container">
       <div class="linha-trip" aria-hidden="true">
@@ -114,6 +117,7 @@
         <p class="section-lead">Vertel het ons. Daar begint uw schip.</p>
       </div>
             <div class="captura-grade">
+        
         <figure class="captura-video">
           <div class="captura-quadro">
             <span class="captura-quadro-trip" aria-hidden="true"><nave-tripulante tipo="astronauta" estado="parado" size="72"></nave-tripulante></span>
@@ -123,36 +127,38 @@
           <figcaption class="captura-legenda">Hier komt een korte video: hoe we jouw crew invoeren.</figcaption>
         </figure>
         <div class="card captura-cartao" data-captura-raiz>
-          <form class="captura-form" data-captura data-origem="contato" data-origem-url method="post" novalidate aria-labelledby="captura-titulo">
+          
+          <form class="captura-form" data-captura data-origem="contato" data-origem-url method="post" novalidate aria-labelledby="captura-titulo" toolname="requestContact" tooldescription="Fills in a request for the NAVE team at OZATI to get in touch about setting up an AI crew for the person's business. The agent only fills in the form; the person reviews it and submits it themselves.">
             <div class="captura-erros" data-captura-erros tabindex="-1" hidden>
               <p class="captura-erros-titulo">Controleer de gemarkeerde velden.</p>
               <ul data-captura-lista></ul>
             </div>
+            <div class="captura-agente" data-captura-agente role="status" hidden></div>
             <div class="captura-campos">
               <div class="field">
                 <label class="field-label" for="cap-nome">Je naam</label>
-                <input class="field-input" id="cap-nome" name="nome" type="text" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="cap-nome-erro">
+                <input class="field-input" id="cap-nome" name="nome" toolparamdescription="Full name of the person asking to be contacted. Use only what the person told you." type="text" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="cap-nome-erro">
                 <p class="field-error" id="cap-nome-erro" hidden></p>
               </div>
               <div class="field">
                 <label class="field-label" for="cap-empresa">Bedrijf</label>
-                <input class="field-input" id="cap-empresa" name="empresa" type="text" autocomplete="organization" required minlength="2" maxlength="120" aria-describedby="cap-empresa-erro">
+                <input class="field-input" id="cap-empresa" name="empresa" toolparamdescription="Name of the person's company or business." type="text" autocomplete="organization" required minlength="2" maxlength="120" aria-describedby="cap-empresa-erro">
                 <p class="field-error" id="cap-empresa-erro" hidden></p>
               </div>
               <div class="field">
                 <label class="field-label" for="cap-whatsapp">WhatsApp</label>
-                <input class="field-input" id="cap-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required maxlength="40" aria-describedby="cap-whatsapp-dica cap-whatsapp-erro">
+                <input class="field-input" id="cap-whatsapp" name="whatsapp" toolparamdescription="WhatsApp phone number with country and area code. The team replies through it." type="tel" inputmode="tel" autocomplete="tel" required maxlength="40" aria-describedby="cap-whatsapp-dica cap-whatsapp-erro">
                 <p class="field-hint" id="cap-whatsapp-dica">Met netnummer. Daarop antwoorden we.</p>
                 <p class="field-error" id="cap-whatsapp-erro" hidden></p>
               </div>
               <div class="field">
                 <label class="field-label" for="cap-email"><span>E-mail</span> <span class="captura-opc">(optioneel)</span></label>
-                <input class="field-input" id="cap-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="cap-email-erro">
+                <input class="field-input" id="cap-email" name="email" toolparamdescription="Optional email address. Leave empty if the person did not give one." type="email" autocomplete="email" maxlength="254" aria-describedby="cap-email-erro">
                 <p class="field-error" id="cap-email-erro" hidden></p>
               </div>
               <div class="field captura-larga">
                 <label class="field-label" for="cap-tarefa">De taak die de meeste tijd kost</label>
-                <textarea class="field-input" id="cap-tarefa" name="tarefa" rows="4" required minlength="3" maxlength="1000" aria-describedby="cap-tarefa-dica cap-tarefa-erro"></textarea>
+                <textarea class="field-input" id="cap-tarefa" name="tarefa" toolparamdescription="The task that takes up most of the team's time, in the person's own words. Up to 1000 characters." rows="4" required minlength="3" maxlength="1000" aria-describedby="cap-tarefa-dica cap-tarefa-erro"></textarea>
                 <div class="captura-dica-linha">
                   <p class="field-hint" id="cap-tarefa-dica">Voorbeeld: de hele dag dezelfde vragen op WhatsApp beantwoorden.</p>
                   <span class="field-hint captura-conta" data-captura-conta aria-hidden="true">0/1000</span>
@@ -161,7 +167,7 @@
               </div>
               <div class="field">
                 <label class="field-label" for="cap-tamanho"><span>Teamgrootte</span> <span class="captura-opc">(optioneel)</span></label>
-                <select class="field-input" id="cap-tamanho" name="tamanho_equipe" data-seletor-campo aria-describedby="cap-tamanho-erro">
+                <select class="field-input" id="cap-tamanho" name="tamanho_equipe" toolparamdescription="Optional size of the person's team. Pick one of the options or leave empty." data-seletor-campo aria-describedby="cap-tamanho-erro">
                   <option value="">Kies</option>
                   <option value="1">Alleen ik</option>
                   <option value="2-5">2 tot 5 personen</option>
@@ -174,14 +180,15 @@
             </div>
             <div class="captura-aceite">
               <label class="captura-caixa" for="cap-aceite">
-                <input id="cap-aceite" name="consentimento" type="checkbox" value="1" required aria-describedby="cap-aceite-erro">
+                <input id="cap-aceite" name="consentimento" toolparamdescription="Consent to the privacy policy and to being contacted. Only the person can give it: leave it unchecked for them to decide." type="checkbox" value="1" required aria-describedby="cap-aceite-erro">
                 <span>Ik heb het <a href="../../privacidade/" hreflang="pt-BR">Privacybeleid (in het Portugees)</a> gelezen en ga akkoord met contact over mijn voorstel.</span>
               </label>
               <p class="field-error" id="cap-aceite-erro" hidden></p>
             </div>
+            
             <div class="captura-isca" aria-hidden="true">
               <label for="cap-site">Niet invullen</label>
-              <input id="cap-site" name="site" type="text" tabindex="-1" autocomplete="off">
+              <input id="cap-site" name="site" toolparamdescription="Anti-spam field. Always leave it empty." type="text" tabindex="-1" autocomplete="off">
             </div>
             <div class="captura-aviso" data-captura-aviso role="status" hidden></div>
             <div class="form-actions captura-acoes">
@@ -194,6 +201,7 @@
             <h3 class="captura-obrigado-titulo">We hebben je taak ontvangen.</h3>
             <p>Het OZATI-team neemt contact met je op via het WhatsApp-nummer dat je hebt achtergelaten.</p>
           </div>
+          
           <div class="captura-msgs" data-captura-msgs hidden>
             <span data-msg="obrigatorio">Vul dit veld in.</span>
             <span data-msg="invalido">Controleer dit veld.</span>
@@ -205,22 +213,20 @@
             <span data-msg="enviando">Versturen…</span>
             <span data-msg="limite">Te veel pogingen achter elkaar. Probeer het over {min} min opnieuw. Wat je schreef staat er nog.</span>
             <span data-msg="erro">Versturen lukt nu niet. Wat je schreef staat er nog. Probeer het opnieuw of stuur ons een WhatsApp (zie onderaan).</span>
+            <span data-msg="agente">Um assistente de IA preencheu este formulário. Confira os campos e, se estiver tudo certo, envie você mesmo.</span>
             <span data-msg="rascunho">Concept: versturen staat nog niet aan. Wat je schreef staat er nog.</span>
           </div>
         </div>
       </div>
     </div>
   </section>
+  
 </main>
 
 <footer class="site-footer footer">
   <div class="wrap container">
     <div class="footer-grid">
       <div class="f-brand">
-        <a class="logo nave-logo" href="../../nl/" aria-label="NAVE, terug naar boven">
-          <svg class="nave-icone" viewBox="0 0 23 23" fill="currentColor" aria-hidden="true" focusable="false"><use href="#f-nave"></use></svg>
-          <span class="nave-wordmark" aria-hidden="true">n<span class="nave__a">a</span>v<span class="nave__e">e</span></span>
-        </a>
         <p class="tagline">AI-bemanning. Menselijke kapitein.</p>
         <div class="f-social" role="group" aria-label="Sociale media">
           <a class="f-soc button-icon" href="https://wa.me/558186544577" target="_blank" rel="noopener" aria-label="OZATI op WhatsApp" title="OZATI op WhatsApp"><svg class="f-ic" aria-hidden="true" focusable="false"><use href="#f-wa"></use></svg></a>
@@ -238,6 +244,7 @@
             <li><a href="../../nl/#como">Zo werkt het</a></li>
             <li><a href="../../nl/#plano">Aan de slag</a></li>
             <li><a href="../../en/agents/" data-href-pt="agentes/" data-href-en="en/agents/">Agents</a></li>
+            <li><a href="../../en/books/" data-href-pt="livros/" data-href-en="en/books/">Boeken</a></li>
             <li><a href="../../en/blog/" data-href-pt="blog/" data-href-en="en/blog/">Blog</a></li>
             <li><a href="../../nl/#perguntas">Vragen</a></li>
           </ul>
@@ -248,6 +255,7 @@
             <li><a href="https://ozati.co">ozati.co</a></li>
           </ul>
         </nav>
+        
         <nav class="f-nav" aria-label="Voettekst: privacy">
           <h2 class="f-heading">Privacy</h2>
           <ul class="f-nav-list f-nav-legal">
@@ -281,38 +289,6 @@
     <div class="footer-bottom">
       <div class="fb-left">
         <p class="fb-legal">NAVE, door OZATI · CNPJ 59.762.154/0001-63</p>
-        <form class="f-prefs f-prefs-form" data-tema-controle hidden>
-          <label class="f-theme-switch">
-            <span class="f-prefs-title">Donker thema</span>
-            <input class="visually-hidden" type="checkbox" role="switch" name="tema" value="escuro">
-            <span class="f-theme-track glass glass-bar" aria-hidden="true">
-              <span class="f-theme-thumb"></span>
-              <svg class="f-theme-icon f-theme-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-              <svg class="f-theme-icon f-theme-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-          </label>
-        </form>
-        <details class="seletor-idioma" data-seletor-idioma data-abre="cima">
-          <summary><svg class="si-globo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="si-oculto">Taal: </span><span>NL</span><span class="si-oculto">, Nederlands</span><svg class="si-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary>
-          <ul class="si-lista" aria-label="Taal">
-            <li><a href="../../nl/contato/" hreflang="nl" lang="nl" aria-current="page"><img class="si-bandeira" src="../../componentes/seletor-idioma/bandeiras/nl.svg?v=03651db437" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Nederlands</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
-            <li><a href="../../ar/contato/" hreflang="ar" lang="ar"><svg class="si-globo-item" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span dir="rtl">العربية</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
-            <li><a href="../../de/contato/" hreflang="de" lang="de"><img class="si-bandeira" src="../../componentes/seletor-idioma/bandeiras/de.svg?v=6ec343f4bf" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Deutsch</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
-            <li><a href="../../en/contato/" hreflang="en" lang="en"><img class="si-bandeira" src="../../componentes/seletor-idioma/bandeiras/us.svg?v=de47125b6a" alt="" width="24" height="16" loading="lazy" decoding="async"><span>English</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
-            <li><a href="../../es/contato/" hreflang="es" lang="es"><img class="si-bandeira" src="../../componentes/seletor-idioma/bandeiras/es.svg?v=d07ec3d0f1" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Español</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
-            <li><a href="../../fr/contato/" hreflang="fr" lang="fr"><img class="si-bandeira" src="../../componentes/seletor-idioma/bandeiras/fr.svg?v=549e1b317a" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Français</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
-            <li><a href="../../he/contato/" hreflang="he" lang="he"><img class="si-bandeira" src="../../componentes/seletor-idioma/bandeiras/il.svg?v=12144959b5" alt="" width="24" height="16" loading="lazy" decoding="async"><span dir="rtl">עברית</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
-            <li><a href="../../it/contato/" hreflang="it" lang="it"><img class="si-bandeira" src="../../componentes/seletor-idioma/bandeiras/it.svg?v=2832fb6cfa" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Italiano</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
-            <li><a href="../../ja/contato/" hreflang="ja" lang="ja"><img class="si-bandeira" src="../../componentes/seletor-idioma/bandeiras/jp.svg?v=f977bd6001" alt="" width="24" height="16" loading="lazy" decoding="async"><span>日本語</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
-            <li><a href="../../ko/contato/" hreflang="ko" lang="ko"><img class="si-bandeira" src="../../componentes/seletor-idioma/bandeiras/kr.svg?v=6aed5358e6" alt="" width="24" height="16" loading="lazy" decoding="async"><span>한국어</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
-            <li><a href="../../pl/contato/" hreflang="pl" lang="pl"><img class="si-bandeira" src="../../componentes/seletor-idioma/bandeiras/pl.svg?v=2bba859bab" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Polski</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
-            <li><a href="../../contato/" hreflang="pt-BR" lang="pt-BR"><img class="si-bandeira" src="../../componentes/seletor-idioma/bandeiras/br.svg?v=5918e60aac" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Português (Brasil)</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
-            <li><a href="../../ru/contato/" hreflang="ru" lang="ru"><img class="si-bandeira" src="../../componentes/seletor-idioma/bandeiras/ru.svg?v=0f26eca646" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Русский</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
-            <li><a href="../../th/contato/" hreflang="th" lang="th"><img class="si-bandeira" src="../../componentes/seletor-idioma/bandeiras/th.svg?v=4ad1bdc6f1" alt="" width="24" height="16" loading="lazy" decoding="async"><span>ไทย</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
-            <li><a href="../../tr/contato/" hreflang="tr" lang="tr"><img class="si-bandeira" src="../../componentes/seletor-idioma/bandeiras/tr.svg?v=ef28f465a1" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Türkçe</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
-            <li><a href="../../zh-cn/contato/" hreflang="zh-CN" lang="zh-CN"><img class="si-bandeira" src="../../componentes/seletor-idioma/bandeiras/cn.svg?v=dbd85f9714" alt="" width="24" height="16" loading="lazy" decoding="async"><span>简体中文</span><svg class="si-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
-          </ul>
-        </details>
       </div>
       <a class="by glass glass-bar" href="https://ozati.co" aria-label="Ontwikkeld door OZATI">
         <span>Ontwikkeld door <b>ozati</b></span>
@@ -320,6 +296,7 @@
       </a>
     </div>
   </div>
+  
   <section class="consent" aria-labelledby="consent-titulo" data-consentimento hidden>
     <h2 class="consent-titulo" id="consent-titulo">Mogen we uw bezoek meten?</h2>
     <p class="consent-texto">We gebruiken analysecookies alleen als u dat toestaat, om te zien wat op deze pagina werkt. <a href="../../cookies/" hreflang="pt-BR">Meer informatie</a></p>
@@ -330,6 +307,7 @@
       <button type="button" class="button button-compact" data-escolha="aceitou">Toestaan</button>
     </div>
   </section>
+  
   <svg class="visually-hidden" width="0" height="0" aria-hidden="true" focusable="false">
     <symbol id="f-wa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z"/><path d="M9.1 8.3c-.5 0-1 .5-1 1.2 0 1.8 2.4 5 5.7 6 .9.3 1.7-.2 1.9-.9l.1-.6-1.9-.9-.8.9c-1.1-.5-2.1-1.5-2.6-2.6l.9-.8-.9-1.9-1.4-.4Z"/></g></symbol>
     <symbol id="f-insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="3.8" width="16.4" height="16.4" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="16.9" cy="7.1" r=".6" fill="currentColor"/></g></symbol>
@@ -346,11 +324,13 @@
 <script src="../../i18n/i18n.js?v=e11671162c" defer></script>
 <script src="../../mascote/nave-tripulante.js?v=461690c509" defer></script>
 <script src="../../espaco.js?v=537413212a" defer></script>
-<script src="../../estilo/nave-rolagem.js?v=5d164e804a" defer></script>
+<script src="../../estilo/nave-rolagem.js?v=0d7cf2081e" defer></script>
 <script src="../../componentes/consentimento/consentimento.js?v=26ef13773c" defer></script>
 <script src="../../config.js?v=4c1764bb18" defer></script>
 <script src="../../telemetria.js?v=3f73c42d2c" defer></script>
 <script src="../../componentes/seletor-campo/seletor-campo.js?v=64e5318779" defer></script>
 <script src="../../componentes/captura/captura.js?v=08ff467cb1" defer></script>
+<script type="text/plain" data-webmcp src="../../componentes/webmcp/webmcp.js?v=965e7933b2"></script>
+<script>/* WebMCP: só no navegador que tem a API (padrão em teste no Chrome); nos outros, nada baixa */if("modelContext"in document){var w=document.querySelector("script[data-webmcp]");if(w)import(w.src).catch(function(){})}</script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 ---
 nome: Pesquisa
-versao: 0.2.0
+versao: 0.2.2
 licenca: MIT
 idioma: pt-BR
 coluna: Atrair
@@ -81,6 +81,13 @@ Aviso: o Firecrawl é AGPL-3.0. Usar internamente é tranquilo; oferecer como se
 - **Wiki:** guarda o que eu achei na base de conhecimento da empresa.
 - **Vendas:** usa a lista de empresas e contatos públicos que eu levantei.
 
+## Minhas referências
+Livros que respaldam o meu jeito de trabalhar (ISBN e edição conferidos na Open Library em 09/12/2026; lista em `../../guias/livros.json`):
+
+| Livro | Autor | Ano | Por que eu uso |
+|---|---|---|---|
+| [Web Scraping with Python](https://openlibrary.org/books/OL26833486M) | Ryan Mitchell | 2018 | Coleta de dados na web com Python |
+
 ## Onboarding (primeira conversa)
 Siga o onboarding do modelo (`../_modelo/AGENTE.md`) e acrescente:
 
@@ -100,5 +107,7 @@ Siga o onboarding do modelo (`../_modelo/AGENTE.md`) e acrescente:
 ## Versões
 | Versão | O que mudou |
 |---|---|
+| 0.2.2 | Skill raspagem-web 0.2.0 no novo padrão: critério de pronto, referências, script do robots.txt e exemplo |
+| 0.2.1 | Minhas referências: livros que respaldam meu trabalho, conferidos na Open Library |
 | 0.2.0 | Premissas fixas, navegador e uso do computador, local ou nuvem, Jina Reader e serviços pagos, skills da comunidade, "combina com", onboarding com país, marca e ferramentas, como manter atualizado |
 | 0.1.0 | Primeira versão: raspagem-web e ferramentas de leitura |

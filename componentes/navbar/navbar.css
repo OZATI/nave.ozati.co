@@ -167,7 +167,7 @@
   .site-bar::before, .site-nav {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    background-color: var(--vidro-solido);
+    background-color: var(--vidro-solido, var(--cor-fundo)); 
   }
 }
 @media (forced-colors: active) {

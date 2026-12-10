@@ -1,0 +1,17 @@
+name: Pedido
+description: Uma melhoria ou recurso novo
+labels: [melhoria]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qual problema isso resolve
+    validations:
+      required: true
+  - type: textarea
+    id: pronto
+    attributes:
+      label: Critério de pronto
+      description: Como saber que terminou.
+    validations:
+      required: true

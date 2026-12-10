@@ -1,0 +1,4 @@
+# Quem revisa cada parte. Troque pelos usuários ou times do seu GitHub.
+*               @sua-org/tech-lead
+/.github/       @sua-org/devops
+/docs/          @sua-org/tech-lead

@@ -1,0 +1,33 @@
+# NAVE
+
+> NAVE é o serviço da OZATI que implanta agentes de IA ("astronautas") numa empresa. Cada empresa ganha uma "nave": um servidor só dela, onde os astronautas trabalham com as ferramentas instaladas a bordo. A equipe fala com eles pelo WhatsApp e uma pessoa da empresa (o "capitão") aprova o que sai para fora.
+
+Este arquivo é a versão de rascunho da maquete (09/12/2026): endereços e textos podem mudar antes de publicar.
+
+## Para agentes de IA
+
+- O site oferece ferramentas WebMCP (padrão em teste no Chrome) quando o navegador tem `document.modelContext`:
+  - `listCrew` (só leitura): lista os astronautas por área.
+  - `getAstronautSummary` (só leitura): resumo público de um astronauta.
+  - `requestContact` (formulário de contato): o agente só preenche; a pessoa confere e envia. O consentimento é sempre da pessoa.
+- Sem WebMCP, use as páginas abaixo. Nenhuma página pede login.
+- Preços e prazos não estão publicados: saem da proposta de cada empresa. Não informe valores.
+
+## Páginas principais
+
+- [Início](https://nave.ozati.co/): o que é a NAVE, a tripulação, como a nave funciona, plano de voo e perguntas frequentes.
+- [Mapa da tripulação](https://nave.ozati.co/agentes/): astronautas organizados por área (atrair, vender, atender, produzir, operar, controlar, construir, ciência e saúde), com a página de cada um.
+- [Contato](https://nave.ozati.co/contato/): formulário para contar a tarefa que mais toma tempo da equipe.
+- [English version](https://nave.ozati.co/en/): home in English. Crew map: https://nave.ozati.co/en/agents/
+
+## Blog
+
+- [Skill, agente e tripulação](https://nave.ozati.co/blog/skill-agente-tripulacao/): a diferença explicada para quem é dono de empresa.
+- [Por que a implantação vale mais que a ferramenta de IA](https://nave.ozati.co/blog/implantacao-agentes-de-ia/): fila, memória, permissões e aprovação.
+- [Agente "sempre ligado" não fica ligado](https://nave.ozati.co/blog/agente-sempre-ligado/): eventos, fila, memória e quando avisar.
+- [O mapa de skills de um time de agentes](https://nave.ozati.co/blog/mapa-de-skills-agentes/): organizar uma tripulação pelo resultado.
+
+## Optional
+
+- [Política de Privacidade](https://nave.ozati.co/privacidade/)
+- [Política de Cookies](https://nave.ozati.co/cookies/)
