@@ -230,8 +230,18 @@ async function main() {
   const a = args()
   const paginas = CFG.paginas.filter(p => !a.so || a.so.includes(p.id))
   mkdirSync(RELATORIOS, { recursive: true })
+  // Sanidade da rede: 3 pedidos pequenos. Rede ruim no computador de quem mede inflaria LCP e TBT sem culpa da página.
+  const tempos = []
+  for (let i = 0; i < 3; i++) {
+    const t0 = Date.now()
+    try { await (await fetch(a.base + 'robots.txt', { signal: AbortSignal.timeout(30000) })).arrayBuffer() } catch { /* conta o tempo */ }
+    tempos.push(Date.now() - t0)
+  }
+  const redeMs = mediana(tempos)
+  const redeRuim = redeMs > 800
+  if (!a.json) process.stderr.write(`rede: pedido pequeno leva ${redeMs} ms${redeRuim ? ' (RUIM: LCP e TBT desta rodada não são confiáveis; contagens valem)' : ''}\n`)
   const browser = await lancarChrome()
-  const resultado = { teste: 'orcamento-pagina-inteira', rotulo: a.rotulo, base: a.base, vezes: a.vezes, quando: new Date().toISOString(), paginas: {} }
+  const resultado = { teste: 'orcamento-pagina-inteira', rotulo: a.rotulo, base: a.base, vezes: a.vezes, quando: new Date().toISOString(), rede_ms: redeMs, rede_ruim: redeRuim, paginas: {} }
   let erro = null
   try {
     for (const p of paginas) {
@@ -277,6 +287,7 @@ async function main() {
       console.log(`      animações por nome: ${JSON.stringify(p.parado_computador.animacoes_por_nome)}`)
     }
     console.log(`\nRelatório completo: ${arquivo}`)
+    if (redeRuim) console.log(`AVISO: rede lenta no computador (${redeMs} ms por pedido pequeno). Meça de novo ou use o runner do GitHub.`)
     console.log(erro ? `ERRO AO RODAR: ${erro}` : resultado.ok ? 'RESULTADO: APROVADO'
       : 'RESULTADO: REPROVADO: ' + todas.filter(p => !p.ok).map(p => `${p.nome} (${p.falhas.join(', ')})`).join('; '))
   }
