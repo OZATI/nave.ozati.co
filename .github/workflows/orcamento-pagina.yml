@@ -1,0 +1,52 @@
+# Orçamento de desempenho da página inteira (QA de arquitetura da NAVE).
+# Só manual: Actions > "Orçamento da página inteira" > Run workflow. Não publica nada,
+# só abre as páginas e mede. Limites em .github/desempenho/orcamento.json.
+name: Orçamento da página inteira
+
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "Endereço base (ex.: https://nave.ozati.co/ ou a prévia)"
+        required: true
+        default: "https://nave.ozati.co/"
+      vezes:
+        description: "Rodadas do Lighthouse por página (usa a mediana)"
+        default: "3"
+
+permissions:
+  contents: read
+
+jobs:
+  orcamento:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: .github/desempenho
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-audit --no-fund
+      # ubuntu-latest já traz o Google Chrome em /usr/bin/google-chrome.
+      - name: Medir
+        run: node orcamento-pagina.mjs --base "${{ inputs.base }}" --vezes "${{ inputs.vezes }}" | tee saida.txt
+      - name: Resumo
+        if: always()
+        run: |
+          {
+            echo "### Orçamento da página inteira"
+            grep -E '^RESULTADO|^ERRO' saida.txt || echo "Teste não terminou"
+            echo '```'
+            grep -E '^(APROVADA|REPROVADA)|  XX  ' saida.txt || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orcamento-pagina
+          path: .github/desempenho/relatorios/
+          retention-days: 30

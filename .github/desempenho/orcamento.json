@@ -1,0 +1,50 @@
+{
+  "_sobre": "Orçamento de desempenho da PÁGINA INTEIRA da NAVE. Mude os limites aqui, não no script. Cada mudança de limite vai na wiki NAVE/06 com o motivo. Dono: oz CI/CD.",
+
+  "base_padrao": "http://127.0.0.1:8765/pagina/",
+
+  "paginas": [
+    { "id": "home",   "nome": "Home",                     "caminho": "" },
+    { "id": "livros", "nome": "Livros",                   "caminho": "livros/" },
+    { "id": "blog",   "nome": "Blog",                     "caminho": "blog/" },
+    { "id": "agente", "nome": "Agente (nutricionista)",   "caminho": "agentes/nutricionista/" }
+  ],
+
+  "rede_celular": {
+    "_fonte": "Mesmo perfil 'Slow 4G' do Lighthouse celular e de infra/desempenho.json (perfil 4g-lento).",
+    "rtt_ms": 150, "kbps_down": 1600, "cpu_mais_lenta": 4
+  },
+
+  "parado": {
+    "_sobre": "Depois que a página carrega, ninguém mexe por 'espera_s' segundos; então medimos por 'janela_s' segundos.",
+    "espera_s": 5,
+    "janela_s": 5,
+    "laco_min_chamadas_por_s": 10
+  },
+
+  "limites": {
+    "carga": {
+      "_fonte": "Core Web Vitals 'bom' (web.dev/articles/vitals) e TBT do Lighthouse (developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time). Mediana de N rodadas, celular em 4G lento.",
+      "lcp_s":  { "max": 2.5,  "reprova": true },
+      "tbt_ms": { "max": 200,  "reprova": true },
+      "cls":    { "max": 0.1,  "reprova": true }
+    },
+    "peso": {
+      "_sobre": "KB estimados com gzip (o mockup local não comprime). Arquivos: meta de 1 CSS e 1 JS montados por tipo de página, mais fontes, imagens e carregamentos sob demanda.",
+      "arquivos":      { "max": 20,  "reprova": true },
+      "arquivos_css":  { "max": 2,   "reprova": true },
+      "arquivos_js":   { "max": 4,   "reprova": true },
+      "kb_total":      { "max": 400, "reprova": true },
+      "kb_html":       { "max": 30,  "reprova": true },
+      "elementos_dom": { "max": 1500, "reprova": false }
+    },
+    "parado": {
+      "_fonte": "Animações: document.getAnimations() (CSS e Web Animations). Laços: chamadas a requestAnimationFrame por ponto do código. Bloqueio: Long Animation Frames API (developer.chrome.com/docs/web-platform/long-animation-frames), Chrome 123+.",
+      "animacoes_ativas":        { "max": 6,   "reprova": true },
+      "animacoes_fora_da_tela":  { "max": 0,   "reprova": true },
+      "lacos_raf":               { "max": 1,   "reprova": true },
+      "bloqueio_parado_ms":      { "max": 100, "reprova": true },
+      "canvas_megapixels":       { "max": 2,   "reprova": false }
+    }
+  }
+}
