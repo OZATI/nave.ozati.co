@@ -1,0 +1,22 @@
+name: Erro
+description: Algo não funciona como deveria
+labels: [bug]
+body:
+  - type: textarea
+    id: o-que
+    attributes:
+      label: O que aconteceu
+      description: E o que você esperava que acontecesse.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir
+      placeholder: "1. Abri...\n2. Cliquei..."
+    validations:
+      required: true
+  - type: input
+    id: onde
+    attributes:
+      label: Onde (navegador, aparelho, versão)

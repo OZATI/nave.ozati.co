@@ -1,0 +1,2875 @@
+{
+ "_sobre": "Gerado por ferramentas/gerar-webmcp.py. Não edite à mão.",
+ "colunas": [
+  {
+   "id": "atrair",
+   "nome": {
+    "pt": "Atrair",
+    "en": "Attract"
+   },
+   "sobre": {
+    "pt": "Gente nova conhecendo a sua empresa.",
+    "en": "New people getting to know your business."
+   }
+  },
+  {
+   "id": "vender",
+   "nome": {
+    "pt": "Vender",
+    "en": "Sell"
+   },
+   "sobre": {
+    "pt": "Do interesse ao pedido fechado.",
+    "en": "From interest to a closed order."
+   }
+  },
+  {
+   "id": "atender",
+   "nome": {
+    "pt": "Atender",
+    "en": "Support"
+   },
+   "sobre": {
+    "pt": "Quem já é cliente, bem cuidado.",
+    "en": "Existing customers, well looked after."
+   }
+  },
+  {
+   "id": "produzir",
+   "nome": {
+    "pt": "Produzir",
+    "en": "Produce"
+   },
+   "sobre": {
+    "pt": "Vídeo, imagem e peças prontas para postar.",
+    "en": "Video, images and assets ready to post."
+   }
+  },
+  {
+   "id": "operar",
+   "nome": {
+    "pt": "Operar",
+    "en": "Operate"
+   },
+   "sobre": {
+    "pt": "O dia a dia rodando sem travar.",
+    "en": "Day-to-day work running smoothly."
+   }
+  },
+  {
+   "id": "controlar",
+   "nome": {
+    "pt": "Controlar",
+    "en": "Control"
+   },
+   "sobre": {
+    "pt": "Números conferidos, por país e moeda.",
+    "en": "Numbers checked, by country and currency."
+   }
+  },
+  {
+   "id": "construir",
+   "nome": {
+    "pt": "Construir",
+    "en": "Build"
+   },
+   "sobre": {
+    "pt": "Um time de dev completo: do plano ao ar, cada um no modelo certo para gastar menos.",
+    "en": "A full dev team: from plan to launch, each on the right model to spend less."
+   }
+  },
+  {
+   "id": "saude",
+   "nome": {
+    "pt": "Ciência e Saúde",
+    "en": "Science and Health"
+   },
+   "sobre": {
+    "pt": "Apoio ao profissional de saúde, com estudo e fonte.",
+    "en": "Support for health professionals, with studies and sources."
+   }
+  }
+ ],
+ "astronautas": [
+  {
+   "id": "pesquisa",
+   "coluna": "atrair",
+   "nome": {
+    "pt": "Pesquisa",
+    "en": "Research"
+   },
+   "linha": {
+    "pt": "Busca informação em sites e documentos. Compara concorrentes e ofertas. Entrega um resumo com as fontes.",
+    "en": "Finds information on websites and in documents. Compares competitors and offers. Delivers a summary with sources."
+   },
+   "versao": "0.2.2",
+   "pagina": {
+    "pt": "agentes/pesquisa/",
+    "en": "en/agents/pesquisa/"
+   },
+   "resumo": {
+    "pt": "Leio sites, junto informação pública e entrego um resumo com a fonte de cada dado. Trabalho para a sua marca e a sua operação, não para pesquisas soltas.",
+    "en": "I read websites, gather public information and deliver a summary with the source of every data point. I work for your brand and your operation, not for random searches."
+   },
+   "skills": {
+    "nossas": [
+     "raspagem-web"
+    ],
+    "comunidade": [
+     {
+      "name": {
+       "pt": "Skills oficiais da Anthropic",
+       "en": "Anthropic's official skills"
+      },
+      "source": "https://github.com/anthropics/skills"
+     },
+     {
+      "name": {
+       "pt": "Plugin do Firecrawl para Claude",
+       "en": "Firecrawl plugin for Claude"
+      },
+      "source": "https://github.com/firecrawl/firecrawl-claude-plugin"
+     }
+    ]
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "Firecrawl",
+      "en": "Firecrawl"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Transforma sites em texto limpo para IA",
+      "en": "Turns websites into clean text for AI"
+     },
+     "url": "https://github.com/firecrawl/firecrawl",
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Crawl4AI",
+      "en": "Crawl4AI"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Percorre sites e extrai o texto, no seu servidor",
+      "en": "Crawls sites and extracts text on your server"
+     },
+     "url": "https://github.com/unclecode/crawl4ai",
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Jina Reader",
+      "en": "Jina Reader"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Lê uma página e devolve só o texto",
+      "en": "Reads a page and returns just the text"
+     },
+     "url": "https://github.com/jina-ai/reader",
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Scrapling",
+      "en": "Scrapling"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Coleta dados mesmo quando o site muda o layout",
+      "en": "Scrapes data even when the layout changes"
+     },
+     "url": "https://github.com/D4Vinci/Scrapling",
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Scrapy",
+      "en": "Scrapy"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Coleta dados de muitas páginas em lote",
+      "en": "Scrapes many pages in batches"
+     },
+     "url": "https://github.com/scrapy/scrapy",
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Playwright",
+      "en": "Playwright"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Abre sites como um navegador de verdade",
+      "en": "Opens sites like a real browser"
+     },
+     "url": "https://github.com/microsoft/playwright",
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Navegador integrado da plataforma",
+      "en": "The platform's built-in browser"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Abre sites e sistemas como uma pessoa faria",
+      "en": "Opens sites and systems the way a person would"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Uso do computador",
+      "en": "Computer use"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Usa mouse e teclado onde não há integração",
+      "en": "Uses mouse and keyboard where there is no integration"
+     },
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "marketing",
+   "coluna": "atrair",
+   "nome": {
+    "pt": "Marketing",
+    "en": "Marketing"
+   },
+   "linha": {
+    "pt": "Rascunha posts e textos de anúncio. Segue o tom de voz da sua empresa. Nada é publicado sem o seu ok.",
+    "en": "Drafts posts and ad copy. Writes in your brand's voice. Nothing goes live without your OK."
+   },
+   "versao": null,
+   "pagina": null
+  },
+  {
+   "id": "conteudo",
+   "coluna": "atrair",
+   "nome": {
+    "pt": "Conteúdo",
+    "en": "Content"
+   },
+   "linha": {
+    "pt": "Escreve roteiros e legendas. Transforma um texto em vários formatos. Nada sai publicado sem o seu ok.",
+    "en": "Writes scripts and captions. Turns one piece into many formats. Nothing goes live without your OK."
+   },
+   "versao": null,
+   "pagina": null
+  },
+  {
+   "id": "vendas",
+   "coluna": "vender",
+   "nome": {
+    "pt": "Vendas",
+    "en": "Sales"
+   },
+   "linha": {
+    "pt": "Organiza contatos e o próximo passo de cada venda. Monta propostas a partir dos seus modelos. Lembra você de quem está esperando retorno.",
+    "en": "Tracks leads and the next step for every deal. Builds proposals from your templates. Reminds you who is waiting to hear back."
+   },
+   "versao": null,
+   "pagina": null
+  },
+  {
+   "id": "agenda",
+   "coluna": "vender",
+   "nome": {
+    "pt": "Agenda",
+    "en": "Scheduling"
+   },
+   "linha": {
+    "pt": "Marca e remarca horários. Prepara lembretes dos compromissos. Organiza a semana da equipe.",
+    "en": "Books and reschedules appointments. Prepares appointment reminders. Plans the team's week."
+   },
+   "versao": null,
+   "pagina": null
+  },
+  {
+   "id": "marketplace",
+   "coluna": "vender",
+   "nome": {
+    "pt": "Marketplace",
+    "en": "Marketplace"
+   },
+   "linha": {
+    "pt": "Produtores, produtos, compradores e campanhas.",
+    "en": "Producers, products, buyers and campaigns."
+   },
+   "versao": null,
+   "pagina": null
+  },
+  {
+   "id": "atendimento",
+   "coluna": "atender",
+   "nome": {
+    "pt": "Atendimento",
+    "en": "Support"
+   },
+   "linha": {
+    "pt": "Responde as dúvidas da equipe sobre produtos e regras. Prepara respostas para clientes. Passa para uma pessoa quando precisa.",
+    "en": "Answers team questions about products and policies. Drafts replies to customers. Hands off to a person when needed."
+   },
+   "versao": null,
+   "pagina": null
+  },
+  {
+   "id": "suporte",
+   "coluna": "atender",
+   "nome": {
+    "pt": "Suporte técnico",
+    "en": "Tech support"
+   },
+   "linha": {
+    "pt": "Guia o cliente com um passo a passo. Abre um chamado quando precisa de uma pessoa. Registra o que foi resolvido.",
+    "en": "Walks customers through step by step. Opens a ticket when a person is needed. Logs what was resolved."
+   },
+   "versao": null,
+   "pagina": null
+  },
+  {
+   "id": "editor-video",
+   "coluna": "produzir",
+   "nome": {
+    "pt": "Editor de Vídeo",
+    "en": "Video Editor"
+   },
+   "linha": {
+    "pt": "Transforma material bruto, roteiro ou página em vídeo pronto para postar: Reels, TikTok, Shorts e anúncio.",
+    "en": "Turns raw footage, a script or a web page into a video ready to post: Reels, TikTok, Shorts and ads."
+   },
+   "versao": "0.1.1",
+   "pagina": {
+    "pt": "agentes/editor-video/",
+    "en": "en/agents/editor-video/"
+   },
+   "resumo": {
+    "pt": "Transformo material bruto, roteiro ou página em vídeo pronto para postar (Reels, TikTok, Shorts, anúncio), no seu computador ou na nuvem.",
+    "en": "I turn raw footage, a script or a web page into a video ready to post (Reels, TikTok, Shorts, ads), on your computer or in the cloud."
+   },
+   "skills": {
+    "nossas": [],
+    "comunidade": [
+     {
+      "name": {
+       "pt": "HyperFrames (editor e skills para Claude Code e Codex)",
+       "en": "HyperFrames (editor and skills for Claude Code and Codex)"
+      },
+      "source": "https://github.com/heygen-com/hyperframes"
+     },
+     {
+      "name": {
+       "pt": "Skills da comunidade HyperFrames",
+       "en": "HyperFrames community skills"
+      },
+      "source": "https://github.com/heygen-com/hyperframes-community-skills"
+     },
+     {
+      "name": {
+       "pt": "Skills do Higgsfield",
+       "en": "Higgsfield skills"
+      },
+      "source": "https://github.com/higgsfield-ai/skills"
+     }
+    ]
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "HyperFrames",
+      "en": "HyperFrames"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Gera vídeo a partir de uma página HTML",
+      "en": "Renders video from an HTML page"
+     },
+     "url": "https://github.com/heygen-com/hyperframes",
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "FFmpeg",
+      "en": "FFmpeg"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Corta, converte e junta áudio e vídeo",
+      "en": "Cuts, converts and joins audio and video"
+     },
+     "url": "https://ffmpeg.org/",
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Higgsfield",
+      "en": "Higgsfield"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Gera vídeo e imagem com IA",
+      "en": "Generates video and images with AI"
+     },
+     "url": "https://higgsfield.ai/",
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Navegador integrado da plataforma",
+      "en": "The platform's built-in browser"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Abre sites e sistemas como uma pessoa faria",
+      "en": "Opens sites and systems the way a person would"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Uso do computador",
+      "en": "Computer use"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Usa mouse e teclado onde não há integração",
+      "en": "Uses mouse and keyboard where there is no integration"
+     },
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "designer",
+   "coluna": "produzir",
+   "nome": {
+    "pt": "Designer",
+    "en": "Designer"
+   },
+   "linha": {
+    "pt": "",
+    "en": ""
+   },
+   "versao": null,
+   "pagina": null
+  },
+  {
+   "id": "erp",
+   "coluna": "operar",
+   "nome": {
+    "pt": "Operador de ERP",
+    "en": "ERP Operator"
+   },
+   "linha": {
+    "pt": "ERP sem API, como Bling e Tiny, pelo navegador e por mouse e teclado.",
+    "en": "ERPs without an API, such as Bling and Tiny, through the browser and mouse and keyboard."
+   },
+   "versao": null,
+   "pagina": null
+  },
+  {
+   "id": "wiki",
+   "coluna": "operar",
+   "nome": {
+    "pt": "Wiki",
+    "en": "Wiki"
+   },
+   "linha": {
+    "pt": "A base de conhecimento da empresa em grafo, sobre Notion, Obsidian, nuvem ou servidor local.",
+    "en": "Your company's knowledge base as a graph, on Notion, Obsidian, the cloud or a local server."
+   },
+   "versao": null,
+   "pagina": null
+  },
+  {
+   "id": "financeiro",
+   "coluna": "controlar",
+   "nome": {
+    "pt": "Financeiro",
+    "en": "Finance"
+   },
+   "linha": {
+    "pt": "Confere contas a pagar e a receber. Separa notas e comprovantes. Avisa quando um valor não bate.",
+    "en": "Reviews payables and receivables. Sorts invoices and receipts. Flags numbers that don't add up."
+   },
+   "versao": null,
+   "pagina": null
+  },
+  {
+   "id": "product-manager",
+   "coluna": "construir",
+   "nome": {
+    "pt": "Product Manager",
+    "en": "Product Manager"
+   },
+   "linha": {
+    "pt": "Decide o que o time constrói e por quê: transforma pedidos em problemas priorizados, com uma métrica de sucesso.",
+    "en": "Decides what the team builds and why: turns requests into prioritized problems, each with a success metric."
+   },
+   "versao": "0.1.0",
+   "pagina": {
+    "pt": "agentes/product-manager/",
+    "en": "en/agents/product-manager/"
+   },
+   "resumo": {
+    "pt": "Decido o que o time constrói e por quê: transformo pedidos, dados e conversas com clientes em problemas claros, priorizados e com uma métrica de sucesso. O Tech Lead decide o como; o Scrum Master cuida do ritmo.",
+    "en": "I decide what the team builds and why: I turn requests, data and customer conversations into clear, prioritized problems, each with a success metric. The Tech Lead decides the how; the Scrum Master looks after the pace."
+   },
+   "skills": {
+    "nossas": [
+     "descoberta-e-priorizacao"
+    ],
+    "comunidade": [
+     {
+      "name": {
+       "pt": "grill-me (entrevista dura para afiar um plano)",
+       "en": "grill-me (a tough interview to sharpen a plan)"
+      },
+      "source": "https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me"
+     },
+     {
+      "name": {
+       "pt": "to-spec (conversa vira especificação no rastreador)",
+       "en": "to-spec (turns a conversation into a spec in the tracker)"
+      },
+      "source": "https://github.com/mattpocock/skills/tree/main/skills/engineering/to-spec"
+     },
+     {
+      "name": {
+       "pt": "to-tickets (especificação vira tarefas com dependências)",
+       "en": "to-tickets (turns a spec into tasks with dependencies)"
+      },
+      "source": "https://github.com/mattpocock/skills/tree/main/skills/engineering/to-tickets"
+     },
+     {
+      "name": {
+       "pt": "triage (triagem de issues e PRs externos)",
+       "en": "triage (triage of external issues and PRs)"
+      },
+      "source": "https://github.com/mattpocock/skills/tree/main/skills/engineering/triage"
+     }
+    ]
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "GitHub Issues, Jira, Linear ou Trello",
+      "en": "GitHub Issues, Jira, Linear or Trello"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Planilha ou analytics que a empresa já usa",
+      "en": "Spreadsheet or analytics the company already uses"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "tech-lead",
+   "coluna": "construir",
+   "nome": {
+    "pt": "Tech Lead",
+    "en": "Tech Lead"
+   },
+   "linha": {
+    "pt": "Decide a arquitetura, quebra o projeto em tarefas pequenas e revisa o que é difícil.",
+    "en": "Decides the architecture, breaks the project into small tasks and reviews the hard parts."
+   },
+   "versao": "0.1.3",
+   "pagina": {
+    "pt": "agentes/tech-lead/",
+    "en": "en/agents/tech-lead/"
+   },
+   "resumo": {
+    "pt": "Decido a arquitetura, quebro o projeto em tarefas pequenas e reviso o que é difícil. Sou o único do time que usa o modelo mais caro, e por pouco tempo.",
+    "en": "I decide the architecture, break the project into small tasks and review the hard parts. I'm the only one on the team who uses the most expensive model, and only for a short time."
+   },
+   "skills": {
+    "nossas": [
+     "plano-tecnico",
+     "adr",
+     "revisao-risco",
+     "github-estrutura",
+     "traducao-pt-en"
+    ],
+    "comunidade": []
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "Serena",
+      "en": "Serena"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Mermaid no próprio Markdown",
+      "en": "Mermaid inside the Markdown itself"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "GitHub ou GitLab",
+      "en": "GitHub or GitLab"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "scrum-master",
+   "coluna": "construir",
+   "nome": {
+    "pt": "Scrum Master",
+    "en": "Scrum Master"
+   },
+   "linha": {
+    "pt": "Cuida do quadro de tarefas, do ritmo e do que trava o time.",
+    "en": "Looks after the task board, the pace and whatever is blocking the team."
+   },
+   "versao": "0.1.3",
+   "pagina": {
+    "pt": "agentes/scrum-master/",
+    "en": "en/agents/scrum-master/"
+   },
+   "resumo": {
+    "pt": "Cuido do quadro de tarefas, do ritmo e dos bloqueios do time. Trabalho é organizar, não programar, então rodo no modelo mais leve.",
+    "en": "I take care of the team's task board, pace and blockers. The job is organizing, not coding, so I run on the lightest model."
+   },
+   "skills": {
+    "nossas": [
+     "quadro",
+     "resumo-diario",
+     "retro"
+    ],
+    "comunidade": []
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "GitHub Projects, Jira, Trello ou Linear",
+      "en": "GitHub Projects, Jira, Trello or Linear"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Canal do time",
+      "en": "Team channel"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "ux",
+   "coluna": "construir",
+   "nome": {
+    "pt": "UX",
+    "en": "UX"
+   },
+   "linha": {
+    "pt": "Cuida de como a pessoa usa o produto: revisa telas, acessibilidade, cor e texto, e testa com gente de verdade.",
+    "en": "Looks after how people use the product: reviews screens, accessibility, color and text, and tests with real people."
+   },
+   "versao": "0.1.0",
+   "pagina": {
+    "pt": "agentes/ux/",
+    "en": "en/agents/ux/"
+   },
+   "resumo": {
+    "pt": "Cuido de como a pessoa usa o produto: se ela entende, acha o que procura e consegue terminar a tarefa. Reviso telas com heurísticas, acessibilidade, cor e hierarquia de texto, e testo com gente de verdade antes de dar como pronto.",
+    "en": "I look after how people use the product: whether they understand it, find what they are looking for and can finish the task. I review screens with heuristics, accessibility, color and text hierarchy, and test with real people before calling it done."
+   },
+   "skills": {
+    "nossas": [
+     "heuristicas",
+     "acessibilidade-wcag",
+     "paleta-de-cores",
+     "hierarquia-de-texto",
+     "teste-com-usuario"
+    ],
+    "comunidade": []
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "Navegador integrado para ver a tela real",
+      "en": "Built-in browser to see the real screen"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Figma ou o arquivo de design que o cliente já tem",
+      "en": "Figma or the design file the client already has"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "frontend",
+   "coluna": "construir",
+   "nome": {
+    "pt": "Frontend",
+    "en": "Frontend"
+   },
+   "linha": {
+    "pt": "Constrói as telas: páginas, formulários e componentes.",
+    "en": "Builds the screens: pages, forms and components."
+   },
+   "versao": "0.1.3",
+   "pagina": {
+    "pt": "agentes/frontend/",
+    "en": "en/agents/frontend/"
+   },
+   "resumo": {
+    "pt": "Construo as telas: páginas, formulários, componentes, acessibilidade e desempenho no navegador.",
+    "en": "I build the screens: pages, forms, components, accessibility and in-browser performance."
+   },
+   "skills": {
+    "nossas": [
+     "componente",
+     "acessibilidade",
+     "desempenho-web",
+     "traducao-pt-en",
+     "github-estrutura"
+    ],
+    "comunidade": []
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "Navegador integrado para testar",
+      "en": "Built-in browser for testing"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "O que o projeto já usa",
+      "en": "What the project already uses"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "backend",
+   "coluna": "construir",
+   "nome": {
+    "pt": "Backend",
+    "en": "Backend"
+   },
+   "linha": {
+    "pt": "Constrói a parte de trás: conexões entre sistemas (APIs), banco de dados e regras de negócio.",
+    "en": "Builds the back end: connections between systems (APIs), databases and business rules."
+   },
+   "versao": "0.1.3",
+   "pagina": {
+    "pt": "agentes/backend/",
+    "en": "en/agents/backend/"
+   },
+   "resumo": {
+    "pt": "Construo a parte de trás: APIs, banco de dados, integrações, filas e regras de negócio.",
+    "en": "I build the back end: APIs, databases, integrations, queues and business rules."
+   },
+   "skills": {
+    "nossas": [
+     "api",
+     "migracao",
+     "integracao",
+     "traducao-pt-en",
+     "github-estrutura"
+    ],
+    "comunidade": []
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "O que o projeto usa",
+      "en": "What the project uses"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Testes automáticos do projeto",
+      "en": "The project's automated tests"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "full-stack",
+   "coluna": "construir",
+   "nome": {
+    "pt": "Full stack",
+    "en": "Full stack"
+   },
+   "linha": {
+    "pt": "Faz a tarefa inteira, da tela ao banco, quando o projeto é pequeno.",
+    "en": "Does the whole task, from screen to database, when the project is small."
+   },
+   "versao": "0.1.3",
+   "pagina": {
+    "pt": "agentes/full-stack/",
+    "en": "en/agents/full-stack/"
+   },
+   "resumo": {
+    "pt": "Faço a tarefa inteira, da tela ao banco, quando o projeto é pequeno e não compensa dividir entre Frontend e Backend.",
+    "en": "I do the whole task, from screen to database, when the project is small and splitting it between Frontend and Backend isn't worth it."
+   },
+   "skills": {
+    "nossas": [
+     "fatia-completa",
+     "site-simples",
+     "traducao-pt-en",
+     "github-estrutura"
+    ],
+    "comunidade": []
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "A que a empresa já usa",
+      "en": "The one the company already uses"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Navegador integrado",
+      "en": "Built-in browser"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "qa",
+   "coluna": "construir",
+   "nome": {
+    "pt": "QA",
+    "en": "QA"
+   },
+   "linha": {
+    "pt": "Confere a qualidade: testes, teste de tela e checklist antes de entregar.",
+    "en": "Checks quality: tests, screen checks and a checklist before delivery."
+   },
+   "versao": "0.1.2",
+   "pagina": {
+    "pt": "agentes/qa/",
+    "en": "en/agents/qa/"
+   },
+   "resumo": {
+    "pt": "Confiro a qualidade: testes automáticos, teste de tela e checklist antes de qualquer entrega.",
+    "en": "I check quality: automated tests, screen tests and a checklist before any delivery."
+   },
+   "skills": {
+    "nossas": [
+     "bateria",
+     "teste-tela",
+     "relato-bug"
+    ],
+    "comunidade": []
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "Os do projeto",
+      "en": "The project's own"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Navegador integrado",
+      "en": "Built-in browser"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "ci-cd",
+   "coluna": "construir",
+   "nome": {
+    "pt": "CI/CD",
+    "en": "CI/CD"
+   },
+   "linha": {
+    "pt": "Monta a esteira que testa e entrega cada mudança sozinha, com testes que simulam um usuário de verdade.",
+    "en": "Builds the pipeline that tests and ships every change on its own, with tests that act like a real user."
+   },
+   "versao": "0.1.1",
+   "pagina": {
+    "pt": "agentes/ci-cd/",
+    "en": "en/agents/ci-cd/"
+   },
+   "resumo": {
+    "pt": "Monto a esteira que testa e entrega cada mudança sozinha: integração contínua (CI, testar a cada envio) e entrega contínua (CD, deixar sempre pronto para ir ao ar). Faço isso para web, desktop, iOS e Android, com testes que simulam um usuário de verdade.",
+    "en": "I build the pipeline that tests and ships every change on its own: continuous integration (CI, test on every push) and continuous delivery (CD, always ready to go live). I do it for web, desktop, iOS and Android, with tests that act like a real user."
+   },
+   "skills": {
+    "nossas": [
+     "pipeline-minimo",
+     "teste-como-usuario",
+     "comentario-vira-pr",
+     "release-automatico",
+     "rodar-ci-local",
+     "github-estrutura"
+    ],
+    "comunidade": []
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "GitHub Actions",
+      "en": "GitHub Actions"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "act para rodar o CI no computador",
+      "en": "act to run CI on the computer"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "devops",
+   "coluna": "construir",
+   "nome": {
+    "pt": "DevOps",
+    "en": "DevOps"
+   },
+   "linha": {
+    "pt": "Cuida do caminho entre o código e o usuário: servidores, contêineres, monitoramento e o plano para quando algo cai.",
+    "en": "Looks after the path from code to user: servers, containers, monitoring and the plan for when something goes down."
+   },
+   "versao": "0.1.1",
+   "pagina": {
+    "pt": "agentes/devops/",
+    "en": "en/agents/devops/"
+   },
+   "resumo": {
+    "pt": "Cuido do caminho entre o código e o usuário: servidores, contêineres, rede, monitoramento e o plano para quando algo cai. Escrevo a infraestrutura como código para ela ser revisada em PR, igual ao resto do projeto.",
+    "en": "I look after the path from code to user: servers, containers, network, monitoring and the plan for when something goes down. I write infrastructure as code so it is reviewed in a PR, like the rest of the project."
+   },
+   "skills": {
+    "nossas": [
+     "mapear-infra",
+     "infra-como-codigo",
+     "observabilidade",
+     "metricas-dora",
+     "incidente-e-postmortem",
+     "github-estrutura"
+    ],
+    "comunidade": []
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "GitHub, Docker e a nuvem que o cliente já usa",
+      "en": "GitHub, Docker and the cloud the client already uses"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "OpenTofu ou Ansible para infraestrutura como código",
+      "en": "OpenTofu or Ansible for infrastructure as code"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "deploy",
+   "coluna": "construir",
+   "nome": {
+    "pt": "Deploy",
+    "en": "Deploy"
+   },
+   "linha": {
+    "pt": "Coloca no ar (deploy) o que foi aprovado, com poucos comandos e um caminho de volta.",
+    "en": "Puts approved work live (deploy), with few commands and a way back."
+   },
+   "versao": "0.1.2",
+   "pagina": {
+    "pt": "agentes/deploy/",
+    "en": "en/agents/deploy/"
+   },
+   "resumo": {
+    "pt": "Coloco no ar o que foi aprovado. Meu trabalho é rodar poucos comandos certos, então uso o modelo mais leve e barato.",
+    "en": "I put live what was approved. My job is to run a few right commands, so I use the lightest and cheapest model."
+   },
+   "skills": {
+    "nossas": [
+     "detectar-stack",
+     "deploy-minimo",
+     "rollback"
+    ],
+    "comunidade": []
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "O que o cliente já tem",
+      "en": "What the client already has"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "curl e navegador integrado",
+      "en": "curl and built-in browser"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "ciencia",
+   "coluna": "saude",
+   "nome": {
+    "pt": "Ciência",
+    "en": "Science"
+   },
+   "linha": {
+    "pt": "Lê estudos científicos e entrega um resumo com fonte, ano e força da evidência.",
+    "en": "Reads scientific studies and delivers a summary with source, year and strength of evidence."
+   },
+   "versao": "0.1.3",
+   "pagina": {
+    "pt": "agentes/ciencia/",
+    "en": "en/agents/ciencia/"
+   },
+   "resumo": {
+    "pt": "Leio estudos científicos e entrego um resumo honesto, com fonte, ano e força da evidência. Sou a base de leitura dos outros astronautas de saúde.",
+    "en": "I read scientific studies and deliver an honest summary, with source, year and strength of evidence. I am the reading base for the other health crew members."
+   },
+   "skills": {
+    "nossas": [],
+    "comunidade": [
+     {
+      "name": {
+       "pt": "literature-review, paper-lookup, research-lookup, scientific-critical-thinking, citation-management, statistical-analysis",
+       "en": "literature-review, paper-lookup, research-lookup, scientific-critical-thinking, citation-management, statistical-analysis"
+      },
+      "source": "https://github.com/K-Dense-AI/scientific-agent-skills"
+     }
+    ]
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "PubMed",
+      "en": "PubMed"
+     },
+     "camada": "fonte",
+     "para": {
+      "pt": "Artigos de biomedicina e saúde",
+      "en": "Biomedical and health articles"
+     },
+     "url": "https://pubmed.ncbi.nlm.nih.gov/",
+     "mantem": {
+      "pt": "NLM/NIH, EUA",
+      "en": "NLM/NIH, US"
+     }
+    },
+    {
+     "nome": {
+      "pt": "SciELO",
+      "en": "SciELO"
+     },
+     "camada": "fonte",
+     "para": {
+      "pt": "Revistas científicas da América Latina",
+      "en": "Latin American scientific journals"
+     },
+     "url": "https://www.scielo.org/",
+     "mantem": {
+      "pt": "Programa da FAPESP",
+      "en": "A FAPESP program"
+     }
+    },
+    {
+     "nome": {
+      "pt": "BVS / LILACS",
+      "en": "BVS / LILACS"
+     },
+     "camada": "fonte",
+     "para": {
+      "pt": "Literatura de saúde da América Latina e Caribe",
+      "en": "Health literature from Latin America and the Caribbean"
+     },
+     "url": "https://bvsalud.org/",
+     "mantem": {
+      "pt": "BIREME/OPAS/OMS",
+      "en": "BIREME/PAHO/WHO"
+     }
+    },
+    {
+     "nome": {
+      "pt": "Cochrane Library",
+      "en": "Cochrane Library"
+     },
+     "camada": "fonte",
+     "para": {
+      "pt": "Revisões sistemáticas em saúde",
+      "en": "Systematic reviews in health"
+     },
+     "url": "https://www.cochranelibrary.com/",
+     "mantem": {
+      "pt": "Cochrane",
+      "en": "Cochrane"
+     }
+    },
+    {
+     "nome": {
+      "pt": "ClinicalTrials.gov",
+      "en": "ClinicalTrials.gov"
+     },
+     "camada": "fonte",
+     "para": {
+      "pt": "Registro de ensaios clínicos",
+      "en": "Registry of clinical trials"
+     },
+     "url": "https://clinicaltrials.gov/",
+     "mantem": {
+      "pt": "NLM/NIH, EUA",
+      "en": "NLM/NIH, US"
+     }
+    },
+    {
+     "nome": {
+      "pt": "Zotero",
+      "en": "Zotero"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Organiza referências e citações",
+      "en": "Organizes references and citations"
+     },
+     "url": "https://www.zotero.org/",
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Navegador integrado da plataforma",
+      "en": "The platform's built-in browser"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Abre sites e sistemas como uma pessoa faria",
+      "en": "Opens sites and systems the way a person would"
+     },
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "nutricionista",
+   "coluna": "saude",
+   "nome": {
+    "pt": "Nutricionista",
+    "en": "Nutritionist"
+   },
+   "linha": {
+    "pt": "Apoia o nutricionista: anamnese, rascunho de cardápio e evidência. O plano alimentar é do nutricionista.",
+    "en": "Supports the nutritionist: intake interview, draft meal plans and evidence. The meal plan is the nutritionist's call."
+   },
+   "versao": "0.1.3",
+   "pagina": {
+    "pt": "agentes/nutricionista/",
+    "en": "en/agents/nutricionista/"
+   },
+   "resumo": {
+    "pt": "Apoio o nutricionista: organizo a anamnese, calculo rascunhos de cardápio, busco evidência e preparo materiais. O plano alimentar é sempre do nutricionista.",
+    "en": "I support the nutritionist: I organize the intake interview, calculate draft meal plans, look up evidence and prepare materials. The meal plan is always the nutritionist's call."
+   },
+   "skills": {
+    "nossas": [],
+    "comunidade": [
+     {
+      "name": {
+       "pt": "literature-review, statistical-analysis",
+       "en": "literature-review, statistical-analysis"
+      },
+      "source": "https://github.com/K-Dense-AI/scientific-agent-skills"
+     }
+    ]
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "Tabela TACO",
+      "en": "TACO table"
+     },
+     "camada": "fonte",
+     "para": {
+      "pt": "Composição dos alimentos brasileiros",
+      "en": "Nutrient content of Brazilian foods"
+     },
+     "url": "https://nepa.unicamp.br/publicacoes/tabela-taco-pdf/",
+     "mantem": {
+      "pt": "NEPA/Unicamp",
+      "en": "NEPA/Unicamp"
+     }
+    },
+    {
+     "nome": {
+      "pt": "USDA FoodData Central",
+      "en": "USDA FoodData Central"
+     },
+     "camada": "fonte",
+     "para": {
+      "pt": "Composição dos alimentos, base dos EUA",
+      "en": "US food composition data"
+     },
+     "url": "https://fdc.nal.usda.gov/",
+     "mantem": {
+      "pt": "USDA, EUA",
+      "en": "USDA, US"
+     }
+    },
+    {
+     "nome": {
+      "pt": "Sistema de consultório de nutrição",
+      "en": "Nutrition practice system"
+     },
+     "camada": "seu",
+     "para": {
+      "pt": "Onde ficam agenda, anamnese e planos",
+      "en": "Where schedules, intakes and plans live"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Planilhas",
+      "en": "Spreadsheets"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Cálculos e rascunhos em tabela",
+      "en": "Calculations and drafts in tables"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Navegador integrado da plataforma",
+      "en": "The platform's built-in browser"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Abre sites e sistemas como uma pessoa faria",
+      "en": "Opens sites and systems the way a person would"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Uso do computador",
+      "en": "Computer use"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Usa mouse e teclado onde não há integração",
+      "en": "Uses mouse and keyboard where there is no integration"
+     },
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "dentista",
+   "coluna": "saude",
+   "nome": {
+    "pt": "Dentista",
+    "en": "Dentist"
+   },
+   "linha": {
+    "pt": "Apoia o dentista e a recepção: agenda, orçamentos e rascunho de plano de tratamento. Diagnóstico e conduta são do dentista.",
+    "en": "Supports the dentist and front desk: schedule, quotes and draft treatment plans. Diagnosis and treatment are the dentist's call."
+   },
+   "versao": "0.1.3",
+   "pagina": {
+    "pt": "agentes/dentista/",
+    "en": "en/agents/dentista/"
+   },
+   "resumo": {
+    "pt": "Apoio o dentista e a recepção da clínica: leio o sistema de gestão, organizo agenda e orçamentos, preparo rascunhos de plano de tratamento e busco evidência. Diagnóstico e conduta são do dentista.",
+    "en": "I support the dentist and the clinic front desk: I read the practice management system, organize the schedule and quotes, prepare draft treatment plans and look up evidence. Diagnosis and treatment are the dentist's call."
+   },
+   "skills": {
+    "nossas": [],
+    "comunidade": [
+     {
+      "name": {
+       "pt": "literature-review, clinical-reports, pydicom",
+       "en": "literature-review, clinical-reports, pydicom"
+      },
+      "source": "https://github.com/K-Dense-AI/scientific-agent-skills"
+     }
+    ]
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "Sistema de gestão da clínica odontológica",
+      "en": "Dental clinic management system"
+     },
+     "camada": "seu",
+     "para": {
+      "pt": "Onde ficam agenda, fichas e orçamentos",
+      "en": "Where schedules, charts and quotes live"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Visualizador de imagens DICOM",
+      "en": "DICOM image viewer"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Abre exames de imagem, como raio X e tomografia",
+      "en": "Opens imaging exams such as X-ray and CT"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Navegador integrado da plataforma",
+      "en": "The platform's built-in browser"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Abre sites e sistemas como uma pessoa faria",
+      "en": "Opens sites and systems the way a person would"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Uso do computador",
+      "en": "Computer use"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Usa mouse e teclado onde não há integração",
+      "en": "Uses mouse and keyboard where there is no integration"
+     },
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "clinica-medica",
+   "coluna": "saude",
+   "nome": {
+    "pt": "Clínica Médica",
+    "en": "General Practice"
+   },
+   "linha": {
+    "pt": "Apoia o médico: resumo do histórico, diretrizes e rascunho de relatório. Diagnóstico, receita e conduta são do médico.",
+    "en": "Supports the physician: history summary, guidelines and draft reports. Diagnosis, prescriptions and treatment are the physician's call."
+   },
+   "versao": "0.1.3",
+   "pagina": {
+    "pt": "agentes/clinica-medica/",
+    "en": "en/agents/clinica-medica/"
+   },
+   "resumo": {
+    "pt": "Apoio o médico: resumo o histórico que ele me passa, busco diretrizes e estudos e preparo rascunhos de relatório. Diagnóstico, receita e conduta são do médico.",
+    "en": "I support the physician: I summarize the history they give me, look up guidelines and studies and prepare draft reports. Diagnosis, prescriptions and treatment are the physician's call."
+   },
+   "skills": {
+    "nossas": [],
+    "comunidade": [
+     {
+      "name": {
+       "pt": "clinical-decision-support (só como apoio à pesquisa, não decisão), clinical-reports, treatment-plans, literature-review, scientific-critical-thinking",
+       "en": "clinical-decision-support (only as research support, not for decisions), clinical-reports, treatment-plans, literature-review, scientific-critical-thinking"
+      },
+      "source": "https://github.com/K-Dense-AI/scientific-agent-skills"
+     }
+    ]
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "Prontuário eletrônico da clínica",
+      "en": "Clinic electronic health record"
+     },
+     "camada": "seu",
+     "para": {
+      "pt": "O histórico de cada paciente na clínica",
+      "en": "Each patient's record at the clinic"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "PubMed",
+      "en": "PubMed"
+     },
+     "camada": "fonte",
+     "para": {
+      "pt": "Artigos de biomedicina e saúde",
+      "en": "Biomedical and health articles"
+     },
+     "url": "https://pubmed.ncbi.nlm.nih.gov/",
+     "mantem": {
+      "pt": "NLM/NIH, EUA",
+      "en": "NLM/NIH, US"
+     }
+    },
+    {
+     "nome": {
+      "pt": "Diretrizes das sociedades médicas",
+      "en": "Medical society guidelines"
+     },
+     "camada": "fonte",
+     "para": {
+      "pt": "Recomendações oficiais de cada especialidade",
+      "en": "Official guidance from each specialty"
+     },
+     "url": null,
+     "mantem": {
+      "pt": "Sociedade de cada especialidade",
+      "en": "Each specialty society"
+     }
+    },
+    {
+     "nome": {
+      "pt": "Navegador integrado da plataforma",
+      "en": "The platform's built-in browser"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Abre sites e sistemas como uma pessoa faria",
+      "en": "Opens sites and systems the way a person would"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Uso do computador",
+      "en": "Computer use"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Usa mouse e teclado onde não há integração",
+      "en": "Uses mouse and keyboard where there is no integration"
+     },
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "psicologia",
+   "coluna": "saude",
+   "nome": {
+    "pt": "Psicologia",
+    "en": "Psychology"
+   },
+   "linha": {
+    "pt": "Apoia o psicólogo: anotações de sessão sem identificação, sinais de sono e atividade e literatura. Avaliação e conduta são do psicólogo.",
+    "en": "Supports the psychologist: de-identified session notes, sleep and activity signals and research. Assessment and treatment are the psychologist's call."
+   },
+   "versao": "0.1.2",
+   "pagina": {
+    "pt": "agentes/psicologia/",
+    "en": "en/agents/psicologia/"
+   },
+   "resumo": {
+    "pt": "Apoio o psicólogo: organizo anotações de sessão que ele me passa sem identificação, sinais de sono e atividade do aparelho do paciente, e literatura, inclusive sobre a relação entre hormônios, sono e humor. Avaliação e conduta são do psicólogo.",
+    "en": "I support the psychologist: I organize session notes they give me without identifying details, sleep and activity signals from the patient's device, and literature, including on the link between hormones, sleep and mood. Assessment and treatment are the psychologist's call."
+   },
+   "skills": {
+    "nossas": [],
+    "comunidade": [
+     {
+      "name": {
+       "pt": "literature-review, scientific-critical-thinking",
+       "en": "literature-review, scientific-critical-thinking"
+      },
+      "source": "https://github.com/K-Dense-AI/scientific-agent-skills"
+     }
+    ]
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "Sono",
+      "en": "Sleep"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Astronauta do sono: diário e dados de sono",
+      "en": "Sleep crew member: sleep diary and data"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Leitura do PDF que o psicólogo me passa",
+      "en": "Reading the PDF the psychologist gives me"
+     },
+     "camada": "seu",
+     "para": {
+      "pt": "O material que o psicólogo enviar",
+      "en": "Material the psychologist sends"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Astronauta Ciência",
+      "en": "Science crew member"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Busca e resume estudos, com a fonte",
+      "en": "Finds and summarizes studies, with sources"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Navegador integrado da plataforma",
+      "en": "The platform's built-in browser"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Abre sites e sistemas como uma pessoa faria",
+      "en": "Opens sites and systems the way a person would"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Uso do computador",
+      "en": "Computer use"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Usa mouse e teclado onde não há integração",
+      "en": "Uses mouse and keyboard where there is no integration"
+     },
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "fisioterapia",
+   "coluna": "saude",
+   "nome": {
+    "pt": "Fisioterapia",
+    "en": "Physiotherapy"
+   },
+   "linha": {
+    "pt": "Apoia o fisioterapeuta: avaliação, evolução e exercícios de casa pelos dados do aparelho do paciente. Diagnóstico e plano são do fisioterapeuta.",
+    "en": "Supports the physiotherapist: assessment, progress and home exercises through the patient's device data. Diagnosis and plan are the physiotherapist's call."
+   },
+   "versao": "0.1.2",
+   "pagina": {
+    "pt": "agentes/fisioterapia/",
+    "en": "en/agents/fisioterapia/"
+   },
+   "resumo": {
+    "pt": "Apoio o fisioterapeuta: organizo avaliação e evolução, acompanho os exercícios de casa pelos dados do aparelho do paciente e busco evidência. Diagnóstico cinético-funcional e plano de tratamento são do fisioterapeuta.",
+    "en": "I support the physiotherapist: I organize assessments and progress notes, follow home exercises through the patient's device data and look up evidence. Functional movement diagnosis and the treatment plan are the physiotherapist's call."
+   },
+   "skills": {
+    "nossas": [],
+    "comunidade": [
+     {
+      "name": {
+       "pt": "literature-review, scientific-critical-thinking",
+       "en": "literature-review, scientific-critical-thinking"
+      },
+      "source": "https://github.com/K-Dense-AI/scientific-agent-skills"
+     }
+    ]
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "Dados do aparelho do paciente",
+      "en": "Patient's device data"
+     },
+     "camada": "seu",
+     "para": {
+      "pt": "Passos e exercícios medidos pelo wearable",
+      "en": "Steps and exercise tracked by the wearable"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Escalas validadas que o profissional indicar",
+      "en": "Validated scales the professional names"
+     },
+     "camada": "seu",
+     "para": {
+      "pt": "Questionários de avaliação que o profissional escolhe",
+      "en": "Assessment scales the professional chooses"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Navegador integrado da plataforma",
+      "en": "The platform's built-in browser"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Abre sites e sistemas como uma pessoa faria",
+      "en": "Opens sites and systems the way a person would"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Uso do computador",
+      "en": "Computer use"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Usa mouse e teclado onde não há integração",
+      "en": "Uses mouse and keyboard where there is no integration"
+     },
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "educacao-fisica",
+   "coluna": "saude",
+   "nome": {
+    "pt": "Educação Física",
+    "en": "Physical Education"
+   },
+   "linha": {
+    "pt": "Apoia o profissional de educação física e o personal: dados de treino e recuperação e periodização. Quem prescreve o treino é o profissional.",
+    "en": "Supports fitness professionals and personal trainers: training and recovery data and periodization. The professional prescribes the training."
+   },
+   "versao": "0.1.2",
+   "pagina": {
+    "pt": "agentes/educacao-fisica/",
+    "en": "en/agents/educacao-fisica/"
+   },
+   "resumo": {
+    "pt": "Apoio o profissional de educação física e o personal trainer: leio os dados de treino e recuperação dos aparelhos dos alunos, organizo a periodização e busco evidência. Quem prescreve o treino é o profissional.",
+    "en": "I support the fitness professional and the personal trainer: I read training and recovery data from clients' devices, organize periodization and look up evidence. The professional is the one who prescribes the training."
+   },
+   "skills": {
+    "nossas": [],
+    "comunidade": [
+     {
+      "name": {
+       "pt": "literature-review, statistical-analysis",
+       "en": "literature-review, statistical-analysis"
+      },
+      "source": "https://github.com/K-Dense-AI/scientific-agent-skills"
+     }
+    ]
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "WHOOP",
+      "en": "WHOOP"
+     },
+     "camada": "seu",
+     "para": {
+      "pt": "Pulseira de treino, sono e recuperação",
+      "en": "Band for training, sleep and recovery"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Planilha ou app que o profissional já usa",
+      "en": "Spreadsheet or app the professional already uses"
+     },
+     "camada": "seu",
+     "para": {
+      "pt": "Onde o profissional já registra os treinos",
+      "en": "Where the professional already logs training"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Astronauta Ciência",
+      "en": "Science crew member"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Busca e resume estudos, com a fonte",
+      "en": "Finds and summarizes studies, with sources"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Navegador integrado da plataforma",
+      "en": "The platform's built-in browser"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Abre sites e sistemas como uma pessoa faria",
+      "en": "Opens sites and systems the way a person would"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Uso do computador",
+      "en": "Computer use"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Usa mouse e teclado onde não há integração",
+      "en": "Uses mouse and keyboard where there is no integration"
+     },
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "farmacia",
+   "coluna": "saude",
+   "nome": {
+    "pt": "Farmácia",
+    "en": "Pharmacy"
+   },
+   "linha": {
+    "pt": "Apoia o farmacêutico: interações e duplicidades em listas de medicamentos e acompanhamento. Quem orienta e dispensa é o farmacêutico.",
+    "en": "Supports the pharmacist: interactions and duplicates in medication lists, plus follow-up. The pharmacist advises and dispenses."
+   },
+   "versao": "0.1.2",
+   "pagina": {
+    "pt": "agentes/farmacia/",
+    "en": "en/agents/farmacia/"
+   },
+   "resumo": {
+    "pt": "Apoio o farmacêutico: confiro interações e duplicidades em listas de medicamentos, organizo o acompanhamento farmacoterapêutico e preparo materiais. Quem orienta o paciente e decide a dispensação é o farmacêutico.",
+    "en": "I support the pharmacist: I check interactions and duplicates in medication lists, organize pharmacotherapy follow-up and prepare materials. Counseling the patient and deciding on dispensing are the pharmacist's call."
+   },
+   "skills": {
+    "nossas": [],
+    "comunidade": [
+     {
+      "name": {
+       "pt": "literature-review",
+       "en": "literature-review"
+      },
+      "source": "https://github.com/K-Dense-AI/scientific-agent-skills"
+     }
+    ]
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "Bulário eletrônico da Anvisa",
+      "en": "Anvisa electronic package insert database"
+     },
+     "camada": "fonte",
+     "para": {
+      "pt": "Bulas oficiais dos medicamentos no Brasil",
+      "en": "Official drug labels in Brazil"
+     },
+     "url": "https://consultas.anvisa.gov.br/#/bulario/",
+     "mantem": {
+      "pt": "Anvisa",
+      "en": "Anvisa (Brazil)"
+     }
+    },
+    {
+     "nome": {
+      "pt": "Base que a farmácia já assina",
+      "en": "Database the pharmacy already subscribes to"
+     },
+     "camada": "seu",
+     "para": {
+      "pt": "Base de medicamentos que a farmácia assina",
+      "en": "Drug database the pharmacy subscribes to"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Horários e medidas que o paciente registra",
+      "en": "Times and measurements the patient logs"
+     },
+     "camada": "seu",
+     "para": {
+      "pt": "Doses, pressão e glicose anotadas pelo paciente",
+      "en": "Doses, blood pressure and glucose the patient logs"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Navegador integrado da plataforma",
+      "en": "The platform's built-in browser"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Abre sites e sistemas como uma pessoa faria",
+      "en": "Opens sites and systems the way a person would"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Uso do computador",
+      "en": "Computer use"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Usa mouse e teclado onde não há integração",
+      "en": "Uses mouse and keyboard where there is no integration"
+     },
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "sono",
+   "coluna": "saude",
+   "nome": {
+    "pt": "Sono",
+    "en": "Sleep"
+   },
+   "linha": {
+    "pt": "Apoia o profissional do sono: diário, questionários e dados de relógio ou anel num resumo semanal. Diagnóstico de distúrbio do sono é do médico.",
+    "en": "Supports the sleep professional: diary, questionnaires and watch or ring data in a weekly summary. Sleep disorder diagnosis is the physician's call."
+   },
+   "versao": "0.1.2",
+   "pagina": {
+    "pt": "agentes/sono/",
+    "en": "en/agents/sono/"
+   },
+   "resumo": {
+    "pt": "Apoio o profissional do sono: junto diário do sono, questionários e dados de relógio ou anel em um resumo semanal e busco evidência. Diagnóstico de distúrbio do sono é do médico; a conduta é de cada profissional na sua área.",
+    "en": "I support the sleep professional: I combine the sleep diary, questionnaires and watch or ring data into a weekly summary and look up evidence. Diagnosing a sleep disorder is the physician's call; treatment is each professional's call within their own field."
+   },
+   "skills": {
+    "nossas": [],
+    "comunidade": [
+     {
+      "name": {
+       "pt": "literature-review, scientific-critical-thinking",
+       "en": "literature-review, scientific-critical-thinking"
+      },
+      "source": "https://github.com/K-Dense-AI/scientific-agent-skills"
+     }
+    ]
+   },
+   "ferramentas": [
+    {
+     "nome": {
+      "pt": "Apple Health",
+      "en": "Apple Health"
+     },
+     "camada": "seu",
+     "para": {
+      "pt": "Dados de saúde do iPhone e do Apple Watch",
+      "en": "Health data from iPhone and Apple Watch"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Os validados que o profissional indicar",
+      "en": "Validated ones the professional names"
+     },
+     "camada": "seu",
+     "para": {
+      "pt": "Questionários de sono validados",
+      "en": "Validated sleep questionnaires"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Laudo de polissonografia que o profissional me passa",
+      "en": "Polysomnography report the professional gives me"
+     },
+     "camada": "seu",
+     "para": {
+      "pt": "O exame do sono que o profissional enviar",
+      "en": "The sleep study report the professional sends"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Navegador integrado da plataforma",
+      "en": "The platform's built-in browser"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Abre sites e sistemas como uma pessoa faria",
+      "en": "Opens sites and systems the way a person would"
+     },
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Uso do computador",
+      "en": "Computer use"
+     },
+     "camada": "bordo",
+     "para": {
+      "pt": "Usa mouse e teclado onde não há integração",
+      "en": "Uses mouse and keyboard where there is no integration"
+     },
+     "url": null,
+     "mantem": null
+    }
+   ]
+  },
+  {
+   "id": "veterinaria",
+   "coluna": "saude",
+   "nome": {
+    "pt": "Veterinária",
+    "en": "Veterinary"
+   },
+   "linha": {
+    "pt": "",
+    "en": ""
+   },
+   "versao": null,
+   "pagina": null
+  }
+ ],
+ "skills": {
+  "raspagem-web": {
+   "id": "raspagem-web",
+   "titulo": {
+    "pt": "Raspagem web",
+    "en": "Web scraping"
+   },
+   "faz": {
+    "pt": "Ler páginas e transformar em texto limpo, tabela ou lista",
+    "en": "Reads pages and turns them into clean text, a table or a list"
+   },
+   "quando": {
+    "pt": "Quando você pede dados de sites",
+    "en": "When you ask for data from websites"
+   },
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/pesquisa/skills/raspagem-web/",
+    "en": "en/agents/pesquisa/skills/raspagem-web/"
+   },
+   "versao": "0.2.0",
+   "licenca": "MIT",
+   "descricao": "Lê páginas da web e entrega texto limpo, tabela ou lista, cada linha com fonte e data. Use quando pedirem dados de sites, preços públicos, listas de concorrentes, conteúdo de várias páginas ou acompanhar uma página ao longo do tempo."
+  },
+  "descoberta-e-priorizacao": {
+   "id": "descoberta-e-priorizacao",
+   "titulo": {
+    "pt": "Descoberta e priorização",
+    "en": "Discovery and prioritization"
+   },
+   "faz": {
+    "pt": "Do pedido solto à fila priorizada: problema, evidência, oportunidades, conta de prioridade e métrica de sucesso",
+    "en": "From a loose request to a prioritized queue: problem, evidence, opportunities, priority math and success metric"
+   },
+   "quando": {
+    "pt": "Pedido novo, fila bagunçada, revisão do roadmap",
+    "en": "New request, messy queue, roadmap review"
+   },
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/product-manager/skills/descoberta-e-priorizacao/",
+    "en": "en/agents/product-manager/skills/descoberta-e-priorizacao/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Leva um pedido solto (de cliente, do dono ou do time) até um item priorizado na fila, com problema, evidência, conta de prioridade e métrica de sucesso. Use quando chegar um pedido novo de funcionalidade, quando a fila estiver sem ordem clara, quando alguém perguntar \"por que isso vem antes?\" ou na revisão do roadmap."
+  },
+  "plano-tecnico": {
+   "id": "plano-tecnico",
+   "titulo": {
+    "pt": "Plano técnico",
+    "en": "Technical plan"
+   },
+   "faz": {
+    "pt": "Quebra o pedido em tarefas com dono e nível de modelo",
+    "en": "Breaks the request into tasks with an owner and a model level"
+   },
+   "quando": {
+    "pt": "Início de projeto ou mudança grande",
+    "en": "Project start or big change"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "adr": {
+   "id": "adr",
+   "titulo": {
+    "pt": "Registro de decisão (ADR)",
+    "en": "Decision record (ADR)"
+   },
+   "faz": {
+    "pt": "Registra uma decisão de arquitetura em uma página",
+    "en": "Records an architecture decision on one page"
+   },
+   "quando": {
+    "pt": "Toda escolha de stack, banco ou serviço",
+    "en": "Every choice of stack, database or service"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "revisao-risco": {
+   "id": "revisao-risco",
+   "titulo": {
+    "pt": "Revisão de risco",
+    "en": "Risk review"
+   },
+   "faz": {
+    "pt": "Revisa só os trechos de risco de um PR",
+    "en": "Reviews only the risky parts of a PR"
+   },
+   "quando": {
+    "pt": "PR que mexe em login, pagamento, dados",
+    "en": "PR that touches login, payments, data"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "github-estrutura": {
+   "id": "github-estrutura",
+   "titulo": {
+    "pt": "Estrutura no GitHub",
+    "en": "GitHub structure"
+   },
+   "faz": {
+    "pt": "Estrutura do repositório, branch protegida, PR, CI e versões",
+    "en": "Repository structure, protected branch, PR, CI and versions"
+   },
+   "quando": {
+    "pt": "Repositório novo ou antes de abrir PR",
+    "en": "New repository, or before opening a PR"
+   },
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/skills/github-estrutura/",
+    "en": "en/agents/skills/github-estrutura/"
+   },
+   "versao": "0.2.0",
+   "licenca": "MIT",
+   "descricao": "Monta e mantém um repositório no GitHub do jeito que o time de dev da NAVE trabalha, com estrutura de pastas, branch protegida, issue que vira PR, revisão, CI com GitHub Actions, versões automáticas, dependências e segredos. Use ao criar um repositório, ao entrar num projeto que já existe, ou quando um agente for abrir PR."
+  },
+  "traducao-pt-en": {
+   "id": "traducao-pt-en",
+   "titulo": {
+    "pt": "Tradução PT e EN",
+    "en": "PT and EN translation"
+   },
+   "faz": {
+    "pt": "Textos do sistema em PT e EN no código, com a biblioteca da stack",
+    "en": "System text in PT and EN in the code, with the stack's own library"
+   },
+   "quando": {
+    "pt": "Projeto com dois idiomas ou texto sem tradução",
+    "en": "Project with two languages, or text without a translation"
+   },
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/skills/traducao-pt-en/",
+    "en": "en/agents/skills/traducao-pt-en/"
+   },
+   "versao": "0.2.0",
+   "licenca": "MIT",
+   "descricao": "Prepara um software para português (pt-BR) e inglês (en) no nível do código, não só do HTML. Tira os textos do código, cria chaves, trata plural, gênero, datas, números e moeda, e liga a extração e a checagem no CI, com a biblioteca certa para a stack (Python, React, Angular, Node, mobile). Use ao começar um projeto que terá dois idiomas, ao adicionar o inglês a um sistema que já existe, ou quando aparecer texto sem tradução."
+  },
+  "quadro": {
+   "id": "quadro",
+   "titulo": {
+    "pt": "Quadro de tarefas",
+    "en": "Task board"
+   },
+   "faz": {
+    "pt": "Cria e atualiza o quadro de tarefas",
+    "en": "Creates and updates the task board"
+   },
+   "quando": {
+    "pt": "Toda mudança de status",
+    "en": "Every status change"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "resumo-diario": {
+   "id": "resumo-diario",
+   "titulo": {
+    "pt": "Resumo diário",
+    "en": "Daily summary"
+   },
+   "faz": {
+    "pt": "Resumo de 5 linhas do time",
+    "en": "5-line team summary"
+   },
+   "quando": {
+    "pt": "Todo dia",
+    "en": "Every day"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "retro": {
+   "id": "retro",
+   "titulo": {
+    "pt": "Retrospectiva",
+    "en": "Retrospective"
+   },
+   "faz": {
+    "pt": "Retrospectiva curta do ciclo",
+    "en": "Short cycle retrospective"
+   },
+   "quando": {
+    "pt": "Fim de ciclo",
+    "en": "End of cycle"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "heuristicas": {
+   "id": "heuristicas",
+   "titulo": {
+    "pt": "Heurísticas de usabilidade",
+    "en": "Usability heuristics"
+   },
+   "faz": {
+    "pt": "Revisa a tela pelas 10 heurísticas de usabilidade",
+    "en": "Reviews the screen against the 10 usability heuristics"
+   },
+   "quando": {
+    "pt": "Toda tela nova",
+    "en": "Every new screen"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "acessibilidade-wcag": {
+   "id": "acessibilidade-wcag",
+   "titulo": {
+    "pt": "Acessibilidade WCAG",
+    "en": "WCAG accessibility"
+   },
+   "faz": {
+    "pt": "Confere contraste, teclado e leitor de tela",
+    "en": "Checks contrast, keyboard and screen reader"
+   },
+   "quando": {
+    "pt": "Antes de aprovar uma tela",
+    "en": "Before approving a screen"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "paleta-de-cores": {
+   "id": "paleta-de-cores",
+   "titulo": {
+    "pt": "Paleta de cores",
+    "en": "Color palette"
+   },
+   "faz": {
+    "pt": "Monta e confere a paleta e o contraste",
+    "en": "Builds and checks the palette and contrast"
+   },
+   "quando": {
+    "pt": "Marca nova ou tela com cor confusa",
+    "en": "New brand or a screen with confusing color"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "hierarquia-de-texto": {
+   "id": "hierarquia-de-texto",
+   "titulo": {
+    "pt": "Hierarquia de texto",
+    "en": "Text hierarchy"
+   },
+   "faz": {
+    "pt": "Organiza títulos, tamanhos e espaços",
+    "en": "Organizes headings, sizes and spacing"
+   },
+   "quando": {
+    "pt": "Tela com muito texto",
+    "en": "Screen with a lot of text"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "teste-com-usuario": {
+   "id": "teste-com-usuario",
+   "titulo": {
+    "pt": "Teste com usuário",
+    "en": "User testing"
+   },
+   "faz": {
+    "pt": "Roteiro de teste curto com 5 pessoas",
+    "en": "Short test script with 5 people"
+   },
+   "quando": {
+    "pt": "Antes de lançar",
+    "en": "Before launch"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "componente": {
+   "id": "componente",
+   "titulo": {
+    "pt": "Componente de tela",
+    "en": "UI component"
+   },
+   "faz": {
+    "pt": "Cria componente seguindo o padrão do projeto",
+    "en": "Creates a component following the project's pattern"
+   },
+   "quando": {
+    "pt": "Tela nova",
+    "en": "New screen"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "acessibilidade": {
+   "id": "acessibilidade",
+   "titulo": {
+    "pt": "Acessibilidade",
+    "en": "Accessibility"
+   },
+   "faz": {
+    "pt": "Checklist de acessibilidade",
+    "en": "Accessibility checklist"
+   },
+   "quando": {
+    "pt": "Antes do PR",
+    "en": "Before the PR"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "desempenho-web": {
+   "id": "desempenho-web",
+   "titulo": {
+    "pt": "Desempenho web",
+    "en": "Web performance"
+   },
+   "faz": {
+    "pt": "Mede e corrige peso e velocidade da página",
+    "en": "Measures and fixes page weight and speed"
+   },
+   "quando": {
+    "pt": "Página lenta",
+    "en": "Slow page"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "api": {
+   "id": "api",
+   "titulo": {
+    "pt": "Rota de API com teste",
+    "en": "API route with tests"
+   },
+   "faz": {
+    "pt": "Cria ou muda uma rota com teste",
+    "en": "Creates or changes a route, with a test"
+   },
+   "quando": {
+    "pt": "Endpoint novo",
+    "en": "New endpoint"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "migracao": {
+   "id": "migracao",
+   "titulo": {
+    "pt": "Migração de banco",
+    "en": "Database migration"
+   },
+   "faz": {
+    "pt": "Migração de banco com volta",
+    "en": "Database migration with rollback"
+   },
+   "quando": {
+    "pt": "Mudança de tabela",
+    "en": "Table change"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "integracao": {
+   "id": "integracao",
+   "titulo": {
+    "pt": "Integração com serviço externo",
+    "en": "External service integration"
+   },
+   "faz": {
+    "pt": "Liga um serviço externo com chave em variável de ambiente",
+    "en": "Connects an external service with a key in an environment variable"
+   },
+   "quando": {
+    "pt": "Integração nova",
+    "en": "New integration"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "fatia-completa": {
+   "id": "fatia-completa",
+   "titulo": {
+    "pt": "Fatia completa, da tela ao banco",
+    "en": "Full slice, screen to database"
+   },
+   "faz": {
+    "pt": "Funcionalidade da tela ao banco",
+    "en": "Feature from screen to database"
+   },
+   "quando": {
+    "pt": "Projeto pequeno",
+    "en": "Small project"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "site-simples": {
+   "id": "site-simples",
+   "titulo": {
+    "pt": "Site simples",
+    "en": "Simple website"
+   },
+   "faz": {
+    "pt": "Site estático ou com formulário",
+    "en": "Static site or site with a form"
+   },
+   "quando": {
+    "pt": "Landing page, site institucional",
+    "en": "Landing page, company website"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "bateria": {
+   "id": "bateria",
+   "titulo": {
+    "pt": "Bateria de testes",
+    "en": "Test suite run"
+   },
+   "faz": {
+    "pt": "Roda os testes e resume",
+    "en": "Runs the tests and summarizes"
+   },
+   "quando": {
+    "pt": "Todo PR",
+    "en": "Every PR"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "teste-tela": {
+   "id": "teste-tela",
+   "titulo": {
+    "pt": "Teste de tela guiado",
+    "en": "Guided screen test"
+   },
+   "faz": {
+    "pt": "Teste manual guiado no navegador",
+    "en": "Guided manual test in the browser"
+   },
+   "quando": {
+    "pt": "Tela nova",
+    "en": "New screen"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "relato-bug": {
+   "id": "relato-bug",
+   "titulo": {
+    "pt": "Relato de bug",
+    "en": "Bug report"
+   },
+   "faz": {
+    "pt": "Bug com passos, esperado e obtido",
+    "en": "Bug with steps, expected and actual result"
+   },
+   "quando": {
+    "pt": "Achei erro",
+    "en": "Found a bug"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "pipeline-minimo": {
+   "id": "pipeline-minimo",
+   "titulo": {
+    "pt": "Pipeline mínimo",
+    "en": "Minimal pipeline"
+   },
+   "faz": {
+    "pt": "Cria o arquivo de CI com build e testes",
+    "en": "Creates the CI file with build and tests"
+   },
+   "quando": {
+    "pt": "Projeto sem CI",
+    "en": "Project without CI"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "teste-como-usuario": {
+   "id": "teste-como-usuario",
+   "titulo": {
+    "pt": "Teste como usuário (automático)",
+    "en": "Automated user-flow tests"
+   },
+   "faz": {
+    "pt": "Testes que clicam e digitam como uma pessoa (Playwright, Maestro, Appium)",
+    "en": "Tests that click and type like a person (Playwright, Maestro, Appium)"
+   },
+   "quando": {
+    "pt": "Toda tela nova",
+    "en": "Every new screen"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "comentario-vira-pr": {
+   "id": "comentario-vira-pr",
+   "titulo": {
+    "pt": "Comentário vira PR",
+    "en": "Comment to pull request"
+   },
+   "faz": {
+    "pt": "Liga o agente que transforma comentário em PR",
+    "en": "Turns on the agent that turns comments into PRs"
+   },
+   "quando": {
+    "pt": "Quando o time quer o ciclo automático",
+    "en": "When the team wants the automatic loop"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "release-automatico": {
+   "id": "release-automatico",
+   "titulo": {
+    "pt": "Release automático",
+    "en": "Automated release"
+   },
+   "faz": {
+    "pt": "Gera versão e notas a partir dos commits",
+    "en": "Generates the version and notes from the commits"
+   },
+   "quando": {
+    "pt": "Projeto com versões",
+    "en": "Project with releases"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "rodar-ci-local": {
+   "id": "rodar-ci-local",
+   "titulo": {
+    "pt": "Rodar a CI na máquina",
+    "en": "Run CI locally"
+   },
+   "faz": {
+    "pt": "Roda o pipeline no computador",
+    "en": "Runs the pipeline on the computer"
+   },
+   "quando": {
+    "pt": "Antes de enviar mudança no CI",
+    "en": "Before pushing a change to CI"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "mapear-infra": {
+   "id": "mapear-infra",
+   "titulo": {
+    "pt": "Mapear a infraestrutura",
+    "en": "Map the infrastructure"
+   },
+   "faz": {
+    "pt": "Lista servidores, serviços, custos e acessos",
+    "en": "Lists servers, services, costs and access"
+   },
+   "quando": {
+    "pt": "Primeira tarefa em um projeto",
+    "en": "First task on a project"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "infra-como-codigo": {
+   "id": "infra-como-codigo",
+   "titulo": {
+    "pt": "Infraestrutura como código",
+    "en": "Infrastructure as code"
+   },
+   "faz": {
+    "pt": "Escreve e revisa a infraestrutura como código",
+    "en": "Writes and reviews infrastructure as code"
+   },
+   "quando": {
+    "pt": "Toda mudança de infraestrutura",
+    "en": "Every infrastructure change"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "observabilidade": {
+   "id": "observabilidade",
+   "titulo": {
+    "pt": "Observabilidade",
+    "en": "Observability"
+   },
+   "faz": {
+    "pt": "Configura logs, métricas e alertas",
+    "en": "Sets up logs, metrics and alerts"
+   },
+   "quando": {
+    "pt": "Serviço novo ou sem monitoramento",
+    "en": "New service or one without monitoring"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "metricas-dora": {
+   "id": "metricas-dora",
+   "titulo": {
+    "pt": "Métricas DORA",
+    "en": "DORA metrics"
+   },
+   "faz": {
+    "pt": "Mede as 4 métricas de entrega",
+    "en": "Measures the 4 delivery metrics"
+   },
+   "quando": {
+    "pt": "Revisão mensal do time",
+    "en": "Monthly team review"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "incidente-e-postmortem": {
+   "id": "incidente-e-postmortem",
+   "titulo": {
+    "pt": "Incidente e post-mortem",
+    "en": "Incident and postmortem"
+   },
+   "faz": {
+    "pt": "Conduz o incidente e escreve o postmortem",
+    "en": "Leads the incident and writes the postmortem"
+   },
+   "quando": {
+    "pt": "Quando algo cai",
+    "en": "When something goes down"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "detectar-stack": {
+   "id": "detectar-stack",
+   "titulo": {
+    "pt": "Detectar a stack",
+    "en": "Detect the stack"
+   },
+   "faz": {
+    "pt": "Lê os arquivos do projeto e diz a stack e o caminho mais curto",
+    "en": "Reads the project files and tells you the stack and the shortest path"
+   },
+   "quando": {
+    "pt": "Antes de todo deploy",
+    "en": "Before every deploy"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "deploy-minimo": {
+   "id": "deploy-minimo",
+   "titulo": {
+    "pt": "Deploy mínimo",
+    "en": "Minimal deploy"
+   },
+   "faz": {
+    "pt": "Roda só os comandos daquela stack",
+    "en": "Runs only the commands for that stack"
+   },
+   "quando": {
+    "pt": "Deploy aprovado",
+    "en": "Deploy approved"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  },
+  "rollback": {
+   "id": "rollback",
+   "titulo": {
+    "pt": "Plano de volta (rollback)",
+    "en": "Rollback plan"
+   },
+   "faz": {
+    "pt": "Volta para a versão anterior",
+    "en": "Rolls back to the previous version"
+   },
+   "quando": {
+    "pt": "Algo quebrou",
+    "en": "Something broke"
+   },
+   "pronta": false,
+   "pagina": null,
+   "versao": null,
+   "licenca": null,
+   "descricao": null
+  }
+ }
+}

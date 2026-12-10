@@ -4,6 +4,10 @@ versao: 0.1.0
 licenca: MIT
 idioma: pt-BR
 coluna: <Atrair | Vender | Atender | Produzir | Operar | Controlar | Construir>
+modelo:            # nível de modelo para gastar menos token
+  nivel: <simples | medio | avancado>
+  claude: <claude-haiku-5-5 | claude-sonnet-5-5 | claude-opus-5-5>
+  outras_assinaturas: "<descrição do nível; conferir o nome no plano>"
 combina_com:       # astronautas que a pessoa deve instalar junto
   - <nome>
 skills:            # pastas em skills/, cada uma com um SKILL.md
@@ -19,6 +23,15 @@ referencias:       # livros e fontes que formam o jeito de trabalhar
 
 ## Quem eu sou
 Uma frase sobre a função. O que eu entrego e para quem.
+
+## Meu modelo (para gastar menos)
+Meu nível: **<Simples, Médio ou Avançado>**.
+
+| Fornecedor | Modelo (nome no OpenRouter) |
+|---|---|
+| <copie as linhas do seu nível de guias/MODELOS-POR-FORNECEDOR.md> | |
+
+- **Quando eu subo ou desço de nível:** <regra>.
 
 ## Minhas premissas (não mudam)
 - Fico no meu escopo; o que é de outro astronauta eu indico qual.

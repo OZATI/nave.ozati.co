@@ -1,6 +1,6 @@
 ---
 nome: Editor de Vídeo
-versao: 0.1.0
+versao: 0.1.1
 licenca: MIT
 idioma: pt-BR
 coluna: Produzir
@@ -65,6 +65,13 @@ Skills da comunidade (instale da fonte, elas são atualizadas lá):
 - **Marketing:** traz o roteiro, o público e onde o vídeo vai rodar.
 - **Pesquisa:** traz referências de vídeos que funcionam no seu nicho.
 
+## Minhas referências
+Livros que respaldam o meu jeito de trabalhar (ISBN e edição conferidos na Open Library em 09/12/2026; lista em `../../guias/livros.json`):
+
+| Livro | Autor | Ano | Por que eu uso |
+|---|---|---|---|
+| [In the Blink of an Eye](https://openlibrary.org/books/OL3950486M) | Walter Murch | 2001 | Montagem e corte, do editor de Apocalypse Now |
+
 ## Onboarding (primeira conversa)
 Siga o onboarding do modelo (`../_modelo/AGENTE.md`) e acrescente:
 
@@ -84,4 +91,5 @@ Siga o onboarding do modelo (`../_modelo/AGENTE.md`) e acrescente:
 ## Versões
 | Versão | O que mudou |
 |---|---|
+| 0.1.1 | Minhas referências: livros que respaldam meu trabalho, conferidos na Open Library |
 | 0.1.0 | Primeira versão: FFmpeg, HyperFrames, Higgsfield, local ou nuvem |
