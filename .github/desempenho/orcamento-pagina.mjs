@@ -31,13 +31,14 @@ const RELATORIOS = join(AQUI, 'relatorios')
 
 // ------------------------------------------------------------------ argumentos
 function args() {
-  const a = { base: CFG.base_padrao, vezes: 3, so: null, json: false }
+  const a = { base: CFG.base_padrao, vezes: 3, so: null, json: false, rotulo: '' }
   const v = process.argv.slice(2)
   for (let i = 0; i < v.length; i++) {
     if (v[i] === '--base') a.base = v[++i]
     else if (v[i] === '--vezes') a.vezes = Math.max(1, Number(v[++i]) || 1)
     else if (v[i] === '--so') a.so = v[++i].split(',')
     else if (v[i] === '--json') a.json = true
+    else if (v[i] === '--rotulo') a.rotulo = v[++i].replace(/[^\w-]/g, '')
     else { console.error(`argumento desconhecido: ${v[i]}`); process.exit(2) }
   }
   if (!a.base.endsWith('/')) a.base += '/'
@@ -53,6 +54,12 @@ function acharChrome() {
   return c
 }
 
+// Porta de depuração escolhida pelo sistema: vários testes podem rodar ao mesmo tempo no mesmo computador.
+const lancarChrome = () => puppeteer.launch({
+  executablePath: acharChrome(), headless: true,
+  args: ['--no-sandbox', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0'],
+})
+
 const mediana = xs => {
   const v = xs.filter(x => x != null).sort((p, q) => p - q)
   return v.length ? v[Math.floor(v.length / 2)] : null
@@ -60,17 +67,26 @@ const mediana = xs => {
 const r1 = x => (x == null ? null : Math.round(x * 10) / 10)
 
 // ------------------------------------------------------------------ 1. carga (Lighthouse)
-async function carga(url, porta, vezes) {
+async function carga(url, vezes) {
   const rede = CFG.rede_celular
   const rodadas = []
   for (let i = 0; i < vezes; i++) {
-    const r = await lighthouse(url, {
-      port: porta, output: ['json', 'html'], logLevel: 'error',
-      onlyCategories: ['performance'], formFactor: 'mobile',
-      throttlingMethod: 'simulate',
-      throttling: { rttMs: rede.rtt_ms, throughputKbps: rede.kbps_down, cpuSlowdownMultiplier: rede.cpu_mais_lenta },
-    })
-    if (r.lhr.runtimeError) throw new Error(`Lighthouse: ${r.lhr.runtimeError.message}`)
+    // Uma rodada que o Chrome não consegue pintar (NO_FCP, acontece de vez em quando) é repetida até 2 vezes.
+    let r
+    for (let tentativa = 1; tentativa <= 3; tentativa++) {
+      // Chrome novo a cada rodada: o Lighthouse trava (NO_FCP) quando reaproveita o mesmo Chrome em algumas páginas.
+      const navegador = await lancarChrome()
+      try {
+        r = await lighthouse(url, {
+        port: Number(new URL(navegador.wsEndpoint()).port), output: ['json', 'html'], logLevel: 'error',
+        onlyCategories: ['performance'], formFactor: 'mobile',
+        throttlingMethod: 'simulate',
+        throttling: { rttMs: rede.rtt_ms, throughputKbps: rede.kbps_down, cpuSlowdownMultiplier: rede.cpu_mais_lenta },
+        })
+      } finally { await navegador.close() }
+      if (!r.lhr.runtimeError) break
+      if (tentativa === 3 || r.lhr.runtimeError.code !== 'NO_FCP') throw new Error(`Lighthouse: ${r.lhr.runtimeError.message}`)
+    }
     rodadas.push(r)
   }
   const num = (r, id) => r.lhr.audits[id]?.numericValue ?? null
@@ -214,21 +230,19 @@ async function main() {
   const a = args()
   const paginas = CFG.paginas.filter(p => !a.so || a.so.includes(p.id))
   mkdirSync(RELATORIOS, { recursive: true })
-  const browser = await puppeteer.launch({
-    executablePath: acharChrome(), headless: true,
-    args: ['--no-sandbox', '--disable-gpu', '--no-first-run', '--remote-debugging-port=9333'],
-  })
-  const resultado = { teste: 'orcamento-pagina-inteira', base: a.base, vezes: a.vezes, quando: new Date().toISOString(), paginas: {} }
+  const browser = await lancarChrome()
+  const resultado = { teste: 'orcamento-pagina-inteira', rotulo: a.rotulo, base: a.base, vezes: a.vezes, quando: new Date().toISOString(), paginas: {} }
   let erro = null
   try {
     for (const p of paginas) {
-      const url = a.base + p.caminho
+      // No ar, o blog do ozati.co mora em outro subdomínio: 'no_ar' vale só quando a base é o endereço de produção.
+      const url = p.no_ar && new URL(a.base).host === CFG.host_producao ? p.no_ar : a.base + p.caminho
       if (!a.json) process.stderr.write(`medindo ${p.nome} (${url})...\n`)
-      const c = await carga(url, 9333, a.vezes)
+      const c = await carga(url, a.vezes)
       const pc = await parado(browser, url, 'celular')
       const pd = await parado(browser, url, 'computador')
       c.elementos_dom = pd.elementos_dom
-      const carimbo = resultado.quando.slice(0, 16).replace(/[:T]/g, '-')
+      const carimbo = resultado.quando.slice(0, 16).replace(/[:T]/g, '-') + (a.rotulo ? '_' + a.rotulo : '')
       writeFileSync(join(RELATORIOS, `${carimbo}_${p.id}_lighthouse.html`), c.html_relatorio)
       delete c.html_relatorio
       // Reprova pelo pior caso entre celular e computador.
@@ -248,7 +262,7 @@ async function main() {
   const todas = Object.values(resultado.paginas)
   resultado.ok = !erro && todas.length === paginas.length && todas.every(p => p.ok)
   if (erro) resultado.erro = erro
-  const arquivo = join(RELATORIOS, `${resultado.quando.slice(0, 16).replace(/[:T]/g, '-')}_orcamento.json`)
+  const arquivo = join(RELATORIOS, `${resultado.quando.slice(0, 16).replace(/[:T]/g, '-')}${a.rotulo ? '_' + a.rotulo : ''}_orcamento.json`)
   writeFileSync(arquivo, JSON.stringify(resultado, null, 2))
 
   if (!a.json) {

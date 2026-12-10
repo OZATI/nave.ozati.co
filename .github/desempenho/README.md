@@ -11,7 +11,18 @@ npm install                                   # uma vez (Lighthouse e Puppeteer)
 node orcamento-pagina.mjs                     # mockup local http://127.0.0.1:8765/pagina/, 4 páginas, 3 rodadas
 node orcamento-pagina.mjs --so home,blog      # só algumas páginas
 node orcamento-pagina.mjs --base https://nave.ozati.co/ --vezes 5   # prévia ou produção
+node orcamento-pagina.mjs --rotulo antes      # --rotulo põe um nome no relatório (antes, depois, no-ar)
 ```
+
+### Antes e depois
+
+Rode em `main` (ou no ar) com `--rotulo antes`, mude, rode de novo com `--rotulo depois` e compare:
+
+```bash
+node comparar.mjs relatorios/<data>_antes_orcamento.json relatorios/<data>_depois_orcamento.json
+```
+
+Imprime uma tabela por página (antes, depois, variação) e avisa o que piorou mais de 10%. Use o mesmo computador, parado, nos dois lados.
 
 Leva ~6 min para as 4 páginas. **Passa** quando imprime `RESULTADO: APROVADO` (código 0; 1 = reprovado, 2 = erro).
 A última linha é JSON (para o CI). Relatório completo e o Lighthouse em HTML ficam em `relatorios/` (fora do git).
@@ -47,6 +58,7 @@ Puppeteer no lugar de Playwright: é o mesmo motor que o Lighthouse usa por dent
 Reprova pelo pior caso entre celular e computador.
 
 ## Cuidados
+- **Cada rodada do Lighthouse abre um Chrome novo** e uma rodada sem pintura (`NO_FCP`) é repetida até 2 vezes. Se ainda falhar, a rede do computador estava ruim (confira com `curl -w '%{time_starttransfer}' https://www.google.com/`): meça de novo.
 - **Mockup local não comprime**: os KB são estimados com gzip; o LCP sai pior que com o CDN. A medida que vale para publicar é a da prévia.
 - **Computador ocupado** piora TBT, LCP e bloqueio. Contagens (arquivos, animações, laços) não mudam. Se só um tempo reprovar, repita.
 - **Navegador sem placa de vídeo**: canvas e animações pesam mais que num aparelho comum. A ordem das causas se mantém.
