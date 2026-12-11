@@ -138,7 +138,6 @@
   }
   @media (prefers-reduced-motion: reduce) { .ag-rolo > .ag-lista, .ag-rolo-seta { transition: none; } }
   @media (prefers-reduced-transparency: reduce) { .ag-rolo-seta { background: var(--cor-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; } }
-  [data-carga="leve"] .ag-rolo-seta { background: var(--cor-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; }
 
   
   .ag { position: relative; display: grid; align-content: start; justify-items: start; gap: var(--espaco-3); padding: var(--espaco-4); border-radius: var(--raio-cartao); transition: background-color var(--duracao-rapida) var(--curva-padrao); }
@@ -341,7 +340,6 @@
   .ag-capa-janela form { margin: 0; }
   @media (prefers-reduced-motion: reduce) { .ag-capa { transition: none; } .ag-capa:hover { transform: none; } }
   @media (prefers-reduced-transparency: reduce) { .ag-capa-janela::backdrop { background: var(--cor-fundo); backdrop-filter: none; } }
-  [data-carga="leve"] .ag-capa-janela::backdrop { background: var(--cor-fundo); backdrop-filter: none; }
   @media (forced-colors: active) { .ag-capa::after { display: none; } .ag-capa img { outline-color: CanvasText; } }
 
   

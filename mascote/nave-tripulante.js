@@ -176,10 +176,35 @@ function desenharNaFolga() {
   }
   window.requestIdleCallback ? requestIdleCallback(passo, { timeout: 4000 }) : setTimeout(passo, 120)
 }
+// Perto da tela: desenha logo, mas em lotes pequenos (desempenho, 10/12). Antes desenhava todos de uma vez no
+// aviso do observador: no topo da Home são ~80 bonecos (a pilha de janelas tem cópias) e isso dava uma tarefa de
+// ~0,7 s no celular. Agora cada lote lê as cores de todos primeiro (um cálculo de estilo só) e depois escreve,
+// parando em 8 ms; o resto vai para a próxima tarefa (nenhuma tarefa longa).
+const URGENTE = new Set()
+const LOTE = 6
+let urgenteAgendado = false
+function desenharUrgentes() {
+  if (urgenteAgendado || !URGENTE.size) return
+  urgenteAgendado = true
+  setTimeout(() => {
+    urgenteAgendado = false
+    const inicio = performance.now()
+    const lote = []
+    for (const t of URGENTE) { if (lote.length >= LOTE) break; URGENTE.delete(t); if (!t.desenhado && t.isConnected) lote.push(t) }
+    const cores = lote.map((t) => t.lerCores())
+    lote.forEach((t, i) => {
+      if (t.desenhado) return
+      if (i && performance.now() - inicio > 8) URGENTE.add(t) // passou de 8 ms: o resto fica para a próxima tarefa
+      else t.desenhar(cores[i])
+    })
+    desenharUrgentes()
+  }, 0)
+}
 const vigia = 'IntersectionObserver' in window
   ? new IntersectionObserver((itens) => itens.forEach(({ target: t, isIntersecting: perto }) => {
       t.toggleAttribute('fora', !perto)
-      if (perto && !t.desenhado) t.desenhar()
+      // as telas de trás da pilha (cópias inertes, a 45%) ficam para a folga do navegador
+      if (perto && !t.desenhado && !t.closest('[inert]')) { URGENTE.add(t); desenharUrgentes() }
     }), { rootMargin: PERTO })
   : null
 
@@ -187,6 +212,12 @@ class NaveTripulante extends HTMLElement {
   static observedAttributes = ['tipo', 'size', 'capacete']
   // Para quem desenha os mesmos tripulantes fora do componente (canvas da v2).
   static FORMATOS = { CORES, CORPO, SEMPRE_CAPACETE, partes }
+  // Desenha logo (em lotes) os bonecos ainda vazios dentro de `raiz`: a pilha de janelas chama antes de trazer
+  // uma cópia de trás para a frente, porque cópias inertes esperam a folga do navegador.
+  static desenharJa(raiz) {
+    for (const t of raiz?.querySelectorAll?.('nave-tripulante') ?? []) if (!t.desenhado) URGENTE.add(t)
+    desenharUrgentes()
+  }
 
   connectedCallback() {
     const raiz = this.shadowRoot ?? this.attachShadow({ mode: 'open' })
@@ -196,12 +227,20 @@ class NaveTripulante extends HTMLElement {
     vigia?.observe(this)
     if (!this.desenhado) { fila.add(this); desenharNaFolga() }
   }
-  disconnectedCallback() { vigia?.unobserve(this); fila.delete(this) }
+  disconnectedCallback() { vigia?.unobserve(this); fila.delete(this); URGENTE.delete(this) }
   attributeChangedCallback() { this.medir(); if (this.desenhado) this.desenhar() }
   medir() { this.style.setProperty('--trip-tam', `${Number(this.getAttribute('size')) || 96}px`) }
 
-  desenhar() {
+  // Cor final (a variável já vem resolvida pelo navegador); lida antes de escrever, para não recalcular a cada boneco
+  lerCores() {
+    const tipo = Object.hasOwn(CORES, this.getAttribute('tipo')) ? this.getAttribute('tipo') : 'astronauta'
+    const estilo = getComputedStyle(this)
+    return [corDe(estilo, '--trip-cor', CORES[tipo][0]), corDe(estilo, '--trip-escuro', CORES[tipo][1])]
+  }
+
+  desenhar(cores) {
     fila.delete(this)
+    URGENTE.delete(this)
     this.desenhado = true
     const raiz = this.shadowRoot ?? this.attachShadow({ mode: 'open' })
     const tipo = Object.hasOwn(CORES, this.getAttribute('tipo')) ? this.getAttribute('tipo') : 'astronauta'
@@ -211,9 +250,7 @@ class NaveTripulante extends HTMLElement {
     const comCapacete = SEMPRE_CAPACETE.has(tipo) || this.hasAttribute('capacete')
     const id = `t${++sequencia}`
     // Pelúcia pronta: mesma imagem para todos do mesmo formato, cor e tamanho (ver PELUCIA acima).
-    const estilo = getComputedStyle(this)
-    const corClara = corDe(estilo, '--trip-cor', claroPadrao)
-    const corEscura = corDe(estilo, '--trip-escuro', escuroPadrao)
+    const [corClara, corEscura] = cores || this.lerCores()
     const tam = Number(this.getAttribute('size')) || 96
     const px = Math.min(768, Math.ceil(tam * (window.devicePixelRatio || 1) * 1.2 / 16) * 16)
     const pronta = corClara && corEscura && TEM_CANVAS
