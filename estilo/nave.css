@@ -53,7 +53,6 @@
   .site-header.slim .nave-wordmark { font-size: 19px; }
   
   .site-footer { content-visibility: auto; contain-intrinsic-size: auto 960px; } 
-  [data-carga="leve"] :is(.nave-icone, .nave-wordmark .nave__a, .nave-wordmark .nave__e) { animation: none; }
 
   
   .topo-acoes { display: flex; align-items: center; gap: var(--espaco-2); }
@@ -136,7 +135,6 @@
     .nv-painel .nv-dq-g:hover::after { translate: 3px 0; }
     .nv-painel :is(.nv-col, .nv-ag, .nv-dq-g):focus-visible { outline: 2px solid var(--cor-foco); outline-offset: -2px; }
 
-    [data-carga="leve"] .nv-painel { background-color: var(--cor-fundo); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 1px var(--cor-linha-forte), 0 24px 60px -20px light-dark(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.7)); }
     @media (prefers-reduced-transparency: reduce) { .nv-painel { background-color: var(--cor-fundo); -webkit-backdrop-filter: none; backdrop-filter: none; } }
     @media (prefers-contrast: more) { .nv-painel { background-color: var(--cor-fundo); box-shadow: inset 0 0 0 2px currentColor; } }
     @media (prefers-reduced-motion: reduce) { .nv-painel, .nv-abre-ic, .nv-painel .nv-dq-g::after { transition: none; } .nv-tem-painel:is(:hover, .is-aberto) > .nv-painel { translate: -50% 0; } }
@@ -1133,13 +1131,33 @@
 }
 
 
-[data-carga="leve"] *,
-[data-carga="leve"] *::before,
-[data-carga="leve"] *::after,
-[data-carga="leve"] ::backdrop { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-[data-carga="leve"] :is(.button, .button-icon, .glass-bar, .filter-bar)::before { display: none; }
-[data-carga="leve"] :is(.glass, .glass-strong, .button-secondary, .button-icon, .filter-bar):not(.site-nav) { background-color: var(--cor-fundo); box-shadow: inset 0 0 0 1px var(--cor-linha-forte); }
-[data-carga="leve"] .site-bar::before { background-color: var(--cor-fundo); }
 
-[data-carga="leve"] .site-nav:popover-open { background-color: var(--cor-fundo); box-shadow: inset 0 0 0 1px var(--cor-linha-forte); }
-[data-carga="leve"] :is(.si-lista, .sc-lista) { background-color: var(--cor-superficie); box-shadow: inset 0 0 0 1px var(--cor-linha-forte); }
+
+@layer page {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .js-entrada :is(.reveal, .reveal-group > *, .lv-apoio-faixa, .lv-apoio-logos > *, .lv-apoio-txt, .lv-apoio-acoes),
+    .js-entrada .lv-apoio-faixa::before, .js-entrada .lv-apoio-faixa::after { animation: none; }
+    .js-entrada :is(.reveal, .reveal-group > *):not(.is-visto, .is-visto > *) { opacity: 0; translate: 0 2.5rem; scale: .98; }
+    .js-entrada :is(.reveal.is-entra, .reveal-group.is-entra > *) { animation: reveal-in var(--duracao-entrada) var(--curva-saida) backwards; }
+    .js-entrada .reveal-group.is-entra > :nth-child(2) { animation-delay: 80ms; }
+    .js-entrada .reveal-group.is-entra > :nth-child(3) { animation-delay: 160ms; }
+    .js-entrada .reveal-group.is-entra > :nth-child(n + 4) { animation-delay: 240ms; }
+    
+    .js-entrada .lv-apoio-faixa:not(.is-visto) { opacity: 0; scale: .97; }
+    .js-entrada .lv-apoio-faixa:not(.is-visto) :is(.lv-apoio-logos > *, .lv-apoio-txt, .lv-apoio-acoes) { opacity: 0; translate: 0 var(--espaco-4); }
+    .js-entrada .lv-apoio-faixa:not(.is-visto)::before { transform: scaleX(0); }
+    .js-entrada .lv-apoio-faixa.is-entra { animation: lv-entra var(--duracao-entrada) var(--curva-saida) backwards; }
+    .js-entrada .lv-apoio-faixa.is-entra::before { animation: lv-faixa var(--duracao-longa) var(--curva-saida) 150ms backwards; }
+    .js-entrada .lv-apoio-faixa.is-entra::after { animation: lv-brilho 1.4s var(--curva-saida) 300ms backwards; }
+    .js-entrada .lv-apoio-faixa.is-entra :is(.lv-apoio-logos > *, .lv-apoio-txt, .lv-apoio-acoes) { animation: lv-sobe var(--duracao-entrada) var(--curva-saida) 100ms backwards; }
+    .js-entrada .lv-apoio-faixa.is-entra .lv-apoio-txt { animation-delay: 200ms; }
+    .js-entrada .lv-apoio-faixa.is-entra .lv-apoio-acoes { animation-delay: 300ms; }
+    .js-entrada .lv-apoio-faixa.is-visto:is(:hover, :focus-within)::after { animation: lv-brilho 1.4s var(--curva-saida) both; }
+  }
+  .is-fora, .is-fora::before, .is-fora::after { animation-play-state: paused !important; }
+  
+  
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}

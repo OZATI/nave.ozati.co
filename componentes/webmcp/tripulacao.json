@@ -237,6 +237,15 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/pesquisa",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/pesquisa e as skills da pasta skills/, instale conforme a seção Onboarding e comece por ela."
+   },
+   "combina": [
+    "marketing",
+    "wiki",
+    "vendas"
    ]
   },
   {
@@ -449,6 +458,14 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/editor-video",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/editor-video, instale as skills da comunidade pelos links, siga a seção Onboarding e comece por ela."
+   },
+   "combina": [
+    "marketing",
+    "pesquisa"
    ]
   },
   {
@@ -583,6 +600,16 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/product-manager",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/product-manager, instale conforme o Onboarding e use o modelo indicado em Meu modelo."
+   },
+   "combina": [
+    "tech-lead",
+    "ux",
+    "scrum-master",
+    "pesquisa"
    ]
   },
   {
@@ -646,6 +673,15 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/tech-lead",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/tech-lead, instale conforme o Onboarding e use o modelo indicado em Meu modelo."
+   },
+   "combina": [
+    "scrum-master",
+    "qa",
+    "deploy"
    ]
   },
   {
@@ -697,6 +733,14 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/scrum-master",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/scrum-master, instale conforme o Onboarding e use o modelo indicado em Meu modelo."
+   },
+   "combina": [
+    "tech-lead",
+    "qa"
    ]
   },
   {
@@ -750,6 +794,16 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/ux",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/ux, instale conforme o Onboarding e use o modelo indicado em Meu modelo."
+   },
+   "combina": [
+    "frontend",
+    "qa",
+    "pesquisa",
+    "tech-lead"
    ]
   },
   {
@@ -803,6 +857,14 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/frontend",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/frontend, instale conforme o Onboarding e use o modelo indicado em Meu modelo."
+   },
+   "combina": [
+    "backend",
+    "qa"
    ]
   },
   {
@@ -856,6 +918,14 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/backend",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/backend, instale conforme o Onboarding e use o modelo indicado em Meu modelo."
+   },
+   "combina": [
+    "frontend",
+    "deploy"
    ]
   },
   {
@@ -908,6 +978,14 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/full-stack",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/full-stack, instale conforme o Onboarding e use o modelo indicado em Meu modelo."
+   },
+   "combina": [
+    "qa",
+    "deploy"
    ]
   },
   {
@@ -959,6 +1037,14 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/qa",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/qa, instale conforme o Onboarding e use o modelo indicado em Meu modelo."
+   },
+   "combina": [
+    "tech-lead",
+    "deploy"
    ]
   },
   {
@@ -1013,6 +1099,16 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/ci-cd",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/ci-cd, instale conforme o Onboarding e use o modelo indicado em Meu modelo."
+   },
+   "combina": [
+    "devops",
+    "qa",
+    "deploy",
+    "tech-lead"
    ]
   },
   {
@@ -1067,6 +1163,16 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/devops",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/devops, instale conforme o Onboarding e use o modelo indicado em Meu modelo."
+   },
+   "combina": [
+    "ci-cd",
+    "deploy",
+    "tech-lead",
+    "backend"
    ]
   },
   {
@@ -1118,6 +1224,14 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/deploy",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/deploy, instale conforme o Onboarding e use o modelo indicado em Meu modelo."
+   },
+   "combina": [
+    "qa",
+    "tech-lead"
    ]
   },
   {
@@ -1259,6 +1373,16 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/ciencia",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/ciencia e o arquivo agentes/_saude/PREMISSAS-SAUDE.md, instale as skills pelos links, siga a seção Onboarding e comece por ela."
+   },
+   "combina": [
+    "nutricionista",
+    "dentista",
+    "clinica-medica",
+    "wiki"
    ]
   },
   {
@@ -1378,6 +1502,15 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/nutricionista",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/nutricionista e o arquivo agentes/_saude/PREMISSAS-SAUDE.md, siga a seção Onboarding e comece por ela."
+   },
+   "combina": [
+    "ciencia",
+    "agenda",
+    "atendimento"
    ]
   },
   {
@@ -1465,6 +1598,15 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/dentista",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/dentista e o arquivo agentes/_saude/PREMISSAS-SAUDE.md, siga a seção Onboarding e comece por ela."
+   },
+   "combina": [
+    "ciencia",
+    "agenda",
+    "financeiro"
    ]
   },
   {
@@ -1571,6 +1713,15 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/clinica-medica",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/clinica-medica e o arquivo agentes/_saude/PREMISSAS-SAUDE.md, instale as skills pelos links, siga a seção Onboarding e comece por ela."
+   },
+   "combina": [
+    "ciencia",
+    "agenda",
+    "wiki"
    ]
   },
   {
@@ -1671,6 +1822,14 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/psicologia",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/psicologia, os arquivos agentes/_saude/PREMISSAS-SAUDE.md e INTEGRACOES-SAUDE.md, siga a seção Onboarding e comece por ela."
+   },
+   "combina": [
+    "ciencia",
+    "agenda"
    ]
   },
   {
@@ -1758,6 +1917,14 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/fisioterapia",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/fisioterapia, os arquivos agentes/_saude/PREMISSAS-SAUDE.md e INTEGRACOES-SAUDE.md, siga a seção Onboarding e comece por ela."
+   },
+   "combina": [
+    "ciencia",
+    "agenda"
    ]
   },
   {
@@ -1858,6 +2025,14 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/educacao-fisica",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/educacao-fisica, os arquivos agentes/_saude/PREMISSAS-SAUDE.md e INTEGRACOES-SAUDE.md, siga a seção Onboarding e comece por ela."
+   },
+   "combina": [
+    "ciencia",
+    "agenda"
    ]
   },
   {
@@ -1961,6 +2136,14 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/farmacia",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/farmacia, os arquivos agentes/_saude/PREMISSAS-SAUDE.md e INTEGRACOES-SAUDE.md, siga a seção Onboarding e comece por ela."
+   },
+   "combina": [
+    "ciencia",
+    "agenda"
    ]
   },
   {
@@ -2061,6 +2244,14 @@
      "url": null,
      "mantem": null
     }
+   ],
+   "instalar": {
+    "url": "https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/sono",
+    "prompt": "Leia o AGENTE.md em https://github.com/OZATI/nave-agentes/tree/HEAD/agentes/sono, os arquivos agentes/_saude/PREMISSAS-SAUDE.md e INTEGRACOES-SAUDE.md, siga a seção Onboarding e comece por ela."
+   },
+   "combina": [
+    "ciencia",
+    "agenda"
    ]
   },
   {
@@ -2871,5 +3062,748 @@
    "licenca": null,
    "descricao": null
   }
- }
+ },
+ "livros": [
+  {
+   "astronaut": "devops",
+   "title": "The Phoenix Project",
+   "author": "Gene Kim, Kevin Behr, George Spafford",
+   "isbn": "9781942788300",
+   "year": "2018",
+   "publisher": "IT Revolutions",
+   "why": "Romance sobre TI que explica o fluxo de trabalho de DevOps",
+   "openLibrary": "https://openlibrary.org/books/OL27725888M"
+  },
+  {
+   "astronaut": "devops",
+   "title": "The DevOps Handbook",
+   "author": "Gene Kim, Jez Humble, Patrick Debois, John Willis",
+   "isbn": "9781942788003",
+   "year": "2016",
+   "publisher": "IT Revolution Press",
+   "why": "As três maneiras: fluxo, feedback e aprendizado",
+   "openLibrary": "https://openlibrary.org/books/OL26943593M"
+  },
+  {
+   "astronaut": "devops",
+   "title": "Accelerate",
+   "author": "Nicole Forsgren, Jez Humble, Gene Kim",
+   "isbn": "9781942788379",
+   "year": "2018",
+   "publisher": "IT Revolution Press",
+   "why": "Pesquisa com dados: as 4 métricas DORA de entrega",
+   "openLibrary": "https://openlibrary.org/books/OL38041864M"
+  },
+  {
+   "astronaut": "devops",
+   "title": "Site Reliability Engineering",
+   "author": "Betsy Beyer, Chris Jones, Jennifer Petoff, Niall Richard Murphy",
+   "isbn": "9781491929124",
+   "year": "2016",
+   "publisher": "O'Reilly Media, Inc.",
+   "why": "Como o Google opera sistemas; leitura gratuita em sre.google",
+   "openLibrary": "https://openlibrary.org/books/OL27208603M"
+  },
+  {
+   "astronaut": "ci-cd",
+   "title": "Continuous Delivery",
+   "author": "Jez Humble, David Farley",
+   "isbn": "9780321601919",
+   "year": "2010",
+   "publisher": "Addison-Wesley Professional",
+   "why": "O pipeline de entrega: tudo versionado, testado e pronto para ir ao ar",
+   "openLibrary": "https://openlibrary.org/books/OL25154801M"
+  },
+  {
+   "astronaut": "ci-cd",
+   "title": "Continuous Integration",
+   "author": "Paul M. Duvall, Steve Matyas, Andrew Glover",
+   "isbn": "9780321336385",
+   "year": "2007",
+   "publisher": "Addison-Wesley Professional",
+   "why": "Integrar várias vezes ao dia com build e teste automáticos",
+   "openLibrary": "https://openlibrary.org/books/OL9519873M"
+  },
+  {
+   "astronaut": "ci-cd",
+   "title": "Modern Software Engineering",
+   "author": "David Farley",
+   "isbn": "9780137314911",
+   "year": "2021",
+   "publisher": "Pearson Education, Limited",
+   "why": "Engenharia como aprendizado: passos pequenos e feedback rápido",
+   "openLibrary": "https://openlibrary.org/books/OL34779880M"
+  },
+  {
+   "astronaut": "ux",
+   "title": "The Design of Everyday Things",
+   "author": "Don Norman",
+   "isbn": "9780465050659",
+   "year": "2013",
+   "publisher": "Basic Books",
+   "why": "Affordance, sinais e erro humano: a base da usabilidade",
+   "openLibrary": "https://openlibrary.org/books/OL25726927M"
+  },
+  {
+   "astronaut": "ux",
+   "title": "Don't Make Me Think, Revisited",
+   "author": "Steve Krug",
+   "isbn": "9780321965516",
+   "year": "2013",
+   "publisher": "New Riders",
+   "why": "Usabilidade na web e teste com usuário barato",
+   "openLibrary": "https://openlibrary.org/books/OL28651286M"
+  },
+  {
+   "astronaut": "ux",
+   "title": "About Face",
+   "author": "Alan Cooper, Robert Reimann, David Cronin, Christopher Noessel",
+   "isbn": "9781118766576",
+   "year": "2014",
+   "publisher": "Wiley",
+   "why": "Design de interação guiado por objetivos e personas",
+   "openLibrary": "https://openlibrary.org/books/OL26790816M"
+  },
+  {
+   "astronaut": "ux",
+   "title": "Laws of UX",
+   "author": "Jon Yablonski",
+   "isbn": "9781492055310",
+   "year": "2020",
+   "publisher": "O'Reilly Media, Incorporated",
+   "why": "Leis da psicologia aplicadas à interface (Fitts, Hick, Jakob)",
+   "openLibrary": "https://openlibrary.org/books/OL29465373M"
+  },
+  {
+   "astronaut": "ux",
+   "title": "Thinking with Type",
+   "author": "Ellen Lupton",
+   "isbn": "9781616890223",
+   "year": "2010",
+   "publisher": "Princeton Architectural Press",
+   "why": "Hierarquia de texto, grade e tipografia",
+   "openLibrary": "https://openlibrary.org/books/OL38831824M"
+  },
+  {
+   "astronaut": "ux",
+   "title": "Interaction of Color",
+   "author": "Josef Albers",
+   "isbn": "9780300179354",
+   "year": "2013",
+   "publisher": "Yale University Press",
+   "why": "Como as cores mudam umas às outras: base para paletas",
+   "openLibrary": "https://openlibrary.org/books/OL26888074M"
+  },
+  {
+   "astronaut": "frontend",
+   "title": "Eloquent JavaScript",
+   "author": "Marijn Haverbeke",
+   "isbn": "9781593279509",
+   "year": "2018",
+   "publisher": "No Starch Press",
+   "why": "JavaScript do zero ao avançado; leitura gratuita em eloquentjavascript.net",
+   "openLibrary": "https://openlibrary.org/books/OL26832992M"
+  },
+  {
+   "astronaut": "frontend",
+   "title": "CSS: The Definitive Guide",
+   "author": "Eric A. Meyer, Estelle Weyl",
+   "isbn": "9781098117610",
+   "year": "2023",
+   "publisher": "O'Reilly Media, Incorporated",
+   "why": "Referência completa de CSS",
+   "openLibrary": "https://openlibrary.org/books/OL46063566M"
+  },
+  {
+   "astronaut": "frontend",
+   "title": "Inclusive Design Patterns",
+   "author": "Heydon Pickering",
+   "isbn": "9783945749432",
+   "year": "2016",
+   "publisher": "Smashing Magazine",
+   "why": "Componentes acessíveis desde o HTML",
+   "openLibrary": "https://openlibrary.org/books/OL51673878M"
+  },
+  {
+   "astronaut": "scrum-master",
+   "title": "Scrum: The Art of Doing Twice the Work in Half the Time",
+   "author": "Jeff Sutherland",
+   "isbn": "9781847941107",
+   "year": "2015",
+   "publisher": "Penguin Random House",
+   "why": "O cocriador do Scrum explica o porquê do método",
+   "openLibrary": "https://openlibrary.org/books/OL28563470M"
+  },
+  {
+   "astronaut": "scrum-master",
+   "title": "Agile Estimating and Planning",
+   "author": "Mike Cohn",
+   "isbn": "9780131479418",
+   "year": "2005",
+   "publisher": "Prentice Hall Professional Technical Reference",
+   "why": "Estimar e planejar em sprints",
+   "openLibrary": "https://openlibrary.org/books/OL3407465M"
+  },
+  {
+   "astronaut": "scrum-master",
+   "title": "User Stories Applied",
+   "author": "Mike Cohn",
+   "isbn": "9780321205681",
+   "year": "2004",
+   "publisher": "Addison-Wesley Professional",
+   "why": "Escrever histórias de usuário que viram tarefa",
+   "openLibrary": "https://openlibrary.org/books/OL9343869M"
+  },
+  {
+   "astronaut": "tech-lead",
+   "title": "A Philosophy of Software Design",
+   "author": "John Ousterhout",
+   "isbn": "9781732102217",
+   "year": "2021",
+   "publisher": "Yaknyam Press",
+   "why": "Módulos profundos e menos complexidade",
+   "openLibrary": "https://openlibrary.org/books/OL39808159M"
+  },
+  {
+   "astronaut": "tech-lead",
+   "title": "The Staff Engineer's Path",
+   "author": "Tanya Reilly",
+   "isbn": "9781098118730",
+   "year": "2022",
+   "publisher": "O'Reilly Media, Incorporated",
+   "why": "O papel técnico de liderança sem virar gerente",
+   "openLibrary": "https://openlibrary.org/books/OL38407145M"
+  },
+  {
+   "astronaut": "tech-lead",
+   "title": "Designing Data-Intensive Applications",
+   "author": "Martin Kleppmann",
+   "isbn": "9781449373320",
+   "year": "2017",
+   "publisher": "O'Reilly Media",
+   "why": "Dados, escala e confiabilidade",
+   "openLibrary": "https://openlibrary.org/books/OL26780701M"
+  },
+  {
+   "astronaut": "backend",
+   "title": "Designing Data-Intensive Applications",
+   "author": "Martin Kleppmann",
+   "isbn": "9781449373320",
+   "year": "2017",
+   "publisher": "O'Reilly Media",
+   "why": "Bancos, filas, réplicas e consistência",
+   "openLibrary": "https://openlibrary.org/books/OL26780701M"
+  },
+  {
+   "astronaut": "backend",
+   "title": "Release It!",
+   "author": "Michael T. Nygard",
+   "isbn": "9781680502398",
+   "year": "2018",
+   "publisher": "Pragmatic Bookshelf",
+   "why": "Padrões de estabilidade em produção",
+   "openLibrary": "https://openlibrary.org/books/OL26833660M"
+  },
+  {
+   "astronaut": "full-stack",
+   "title": "The Pragmatic Programmer",
+   "author": "Andrew Hunt, David Thomas",
+   "isbn": "9780201616224",
+   "year": "1999",
+   "publisher": "Addison-Wesley",
+   "why": "Hábitos do programador; citado por Matt Pocock nas skills",
+   "openLibrary": "https://openlibrary.org/books/OL7408140M"
+  },
+  {
+   "astronaut": "full-stack",
+   "title": "Refactoring",
+   "author": "Martin Fowler",
+   "isbn": "9780134757599",
+   "year": "2018",
+   "publisher": "Addision-Wesley",
+   "why": "Melhorar o código em passos pequenos e seguros",
+   "openLibrary": "https://openlibrary.org/books/OL26629721M"
+  },
+  {
+   "astronaut": "qa",
+   "title": "Lessons Learned in Software Testing",
+   "author": "Cem Kaner, James Bach, Bret Pettichord",
+   "isbn": "9780471081128",
+   "year": "2001",
+   "publisher": "Wiley",
+   "why": "Lições práticas de teste",
+   "openLibrary": "https://openlibrary.org/books/OL7611827M"
+  },
+  {
+   "astronaut": "qa",
+   "title": "Agile Testing",
+   "author": "Lisa Crispin, Janet Gregory",
+   "isbn": "9780321534460",
+   "year": "2009",
+   "publisher": "Addison-Wesley",
+   "why": "Teste dentro do time ágil, os quadrantes de teste",
+   "openLibrary": "https://openlibrary.org/books/OL22552744M"
+  },
+  {
+   "astronaut": "deploy",
+   "title": "Release It!",
+   "author": "Michael T. Nygard",
+   "isbn": "9781680502398",
+   "year": "2018",
+   "publisher": "Pragmatic Bookshelf",
+   "why": "Deploy, estabilidade e volta segura",
+   "openLibrary": "https://openlibrary.org/books/OL26833660M"
+  },
+  {
+   "astronaut": "ciencia",
+   "title": "How to Read a Paper",
+   "author": "Trisha Greenhalgh",
+   "isbn": "9781119484745",
+   "year": "2019",
+   "publisher": "Wiley-Interscience",
+   "why": "Ler e avaliar artigo científico e medicina baseada em evidência",
+   "openLibrary": "https://openlibrary.org/books/OL28004289M"
+  },
+  {
+   "astronaut": "ciencia",
+   "title": "The Craft of Research",
+   "author": "Wayne C. Booth, Gregory G. Colomb, Joseph M. Williams, Joseph Bizup",
+   "isbn": "9780226239569",
+   "year": "2016",
+   "publisher": "University of Chicago Press",
+   "why": "Da pergunta ao argumento com fontes",
+   "openLibrary": "https://openlibrary.org/books/OL26957730M"
+  },
+  {
+   "astronaut": "nutricionista",
+   "title": "Krause's Food & the Nutrition Care Process",
+   "author": "L. Kathleen Mahan, Janice L. Raymond",
+   "isbn": "9780323340755",
+   "year": "2017",
+   "publisher": "Elsevier",
+   "why": "Referência clássica do cuidado nutricional",
+   "openLibrary": "https://openlibrary.org/books/OL27477023M"
+  },
+  {
+   "astronaut": "nutricionista",
+   "title": "Modern Nutrition in Health and Disease",
+   "author": "A. Catharine Ross e outros",
+   "isbn": "9781605474618",
+   "year": "2014",
+   "publisher": "Wolters Kluwer Health/Lippincott Williams & Wilkins",
+   "why": "Base científica da nutrição",
+   "openLibrary": "https://openlibrary.org/books/OL25621055M"
+  },
+  {
+   "astronaut": "dentista",
+   "title": "Sturdevant's Art and Science of Operative Dentistry",
+   "author": "André V. Ritter, Lee W. Boushell, Ricardo Walter",
+   "isbn": "9780323478335",
+   "year": "2018",
+   "publisher": "Elsevier - Health Sciences Division",
+   "why": "Dentística operatória",
+   "openLibrary": "https://openlibrary.org/books/OL30586932M"
+  },
+  {
+   "astronaut": "dentista",
+   "title": "Newman and Carranza's Clinical Periodontology",
+   "author": "Michael G. Newman, Henry Takei, Perry Klokkevold, Fermin Carranza",
+   "isbn": "9780323523004",
+   "year": "2018",
+   "publisher": "Saunders",
+   "why": "Periodontia clínica",
+   "openLibrary": "https://openlibrary.org/books/OL27847815M"
+  },
+  {
+   "astronaut": "clinica-medica",
+   "title": "Harrison's Principles of Internal Medicine",
+   "author": "Joseph Loscalzo e outros (ed.)",
+   "isbn": "9781264268504",
+   "year": "2022",
+   "publisher": "McGraw-Hill Education",
+   "why": "Referência de clínica médica, 21ª edição",
+   "openLibrary": "https://openlibrary.org/books/OL36486521M"
+  },
+  {
+   "astronaut": "clinica-medica",
+   "title": "Evidence-Based Medicine: How to Practice and Teach EBM",
+   "author": "Sharon E. Straus e outros",
+   "isbn": "9780702062964",
+   "year": "2018",
+   "publisher": "Elsevier - Health Sciences Division",
+   "why": "Praticar medicina baseada em evidência",
+   "openLibrary": "https://openlibrary.org/books/OL30596126M"
+  },
+  {
+   "astronaut": "psicologia",
+   "title": "Cognitive Behavior Therapy: Basics and Beyond",
+   "author": "Judith S. Beck",
+   "isbn": "9781462544233",
+   "year": "2020",
+   "publisher": "Guilford Publications",
+   "why": "Terapia cognitivo-comportamental, 3ª edição",
+   "openLibrary": "https://openlibrary.org/books/OL30206846M"
+  },
+  {
+   "astronaut": "fisioterapia",
+   "title": "Therapeutic Exercise: Foundations and Techniques",
+   "author": "Carolyn Kisner, Lynn Allen Colby, John Borstad",
+   "isbn": "9781719640473",
+   "year": "2022",
+   "publisher": "Davis Company, F. A.",
+   "why": "Exercício terapêutico",
+   "openLibrary": "https://openlibrary.org/books/OL38518523M"
+  },
+  {
+   "astronaut": "farmacia",
+   "title": "Goodman & Gilman's The Pharmacological Basis of Therapeutics",
+   "author": "Laurence Brunton, Björn Knollmann (ed.)",
+   "isbn": "9781264258079",
+   "year": "2022",
+   "publisher": "McGraw-Hill Medical Publishing Division",
+   "why": "Farmacologia, 14ª edição",
+   "openLibrary": "https://openlibrary.org/books/OL38391864M"
+  },
+  {
+   "astronaut": "educacao-fisica",
+   "title": "ACSM's Guidelines for Exercise Testing and Prescription",
+   "author": "American College of Sports Medicine",
+   "isbn": "9781975150198",
+   "year": "2021",
+   "publisher": "Lippincott Williams & Wilkins",
+   "why": "Avaliação e prescrição de exercício",
+   "openLibrary": "https://openlibrary.org/books/OL36747489M"
+  },
+  {
+   "astronaut": "educacao-fisica",
+   "title": "Essentials of Strength Training and Conditioning",
+   "author": "NSCA, G. Gregory Haff, N. Travis Triplett (ed.)",
+   "isbn": "9781492501626",
+   "year": "2015",
+   "publisher": "Human Kinetics",
+   "why": "Treino de força e condicionamento",
+   "openLibrary": "https://openlibrary.org/books/OL28565879M"
+  },
+  {
+   "astronaut": "sono",
+   "title": "Principles and Practice of Sleep Medicine",
+   "author": "Meir H. Kryger, Thomas Roth, William C. Dement (ed.)",
+   "isbn": "9780323242882",
+   "year": "2016",
+   "publisher": "Elsevier - Health Sciences Division",
+   "why": "Referência da medicina do sono",
+   "openLibrary": "https://openlibrary.org/books/OL28585089M"
+  },
+  {
+   "astronaut": "editor-video",
+   "title": "In the Blink of an Eye",
+   "author": "Walter Murch",
+   "isbn": "9781879505629",
+   "year": "2001",
+   "publisher": "Silman-James Press",
+   "why": "Montagem e corte, do editor de Apocalypse Now",
+   "openLibrary": "https://openlibrary.org/books/OL3950486M"
+  },
+  {
+   "astronaut": "pesquisa",
+   "title": "Web Scraping with Python",
+   "author": "Ryan Mitchell",
+   "isbn": "9781491985571",
+   "year": "2018",
+   "publisher": "O’Reilly Media",
+   "why": "Coleta de dados na web com Python",
+   "openLibrary": "https://openlibrary.org/books/OL26833486M"
+  },
+  {
+   "astronaut": "product-manager",
+   "title": "Inspired",
+   "author": "Marty Cagan",
+   "isbn": "9781119387503",
+   "year": "2017",
+   "publisher": "Wiley",
+   "why": "O papel do PM: valor, usabilidade, viabilidade e negócio",
+   "openLibrary": "https://openlibrary.org/books/OL28110327M"
+  },
+  {
+   "astronaut": "product-manager",
+   "title": "Continuous Discovery Habits",
+   "author": "Teresa Torres",
+   "isbn": "9781736633304",
+   "year": "2021",
+   "publisher": "Product Talk LLC",
+   "why": "Descoberta toda semana e árvore de oportunidades",
+   "openLibrary": "https://openlibrary.org/books/OL32480798M"
+  },
+  {
+   "astronaut": "product-manager",
+   "title": "The Mom Test",
+   "author": "Rob Fitzpatrick",
+   "isbn": "9781492180746",
+   "year": "2014",
+   "publisher": "CreateSpace",
+   "why": "Perguntar ao cliente sem ouvir só elogio",
+   "openLibrary": "https://openlibrary.org/books/OL31683609M"
+  },
+  {
+   "astronaut": "product-manager",
+   "title": "Escaping the Build Trap",
+   "author": "Melissa Perri",
+   "isbn": "9781491973790",
+   "year": "2019",
+   "publisher": "O'Reilly",
+   "why": "Medir resultado, não quantidade de entrega",
+   "openLibrary": "https://openlibrary.org/books/OL28421513M"
+  }
+ ],
+ "artigos": [
+  {
+   "id": "agente-sempre-ligado",
+   "title": {
+    "pt": "Agente \"sempre ligado\" não fica ligado: como seus astronautas acordam",
+    "en": "\"Always-on\" agents aren't always on: how your AI crew wakes up"
+   },
+   "summary": {
+    "pt": "Como funcionam os agentes de IA \"sempre ligados\": eventos, fila, memória e a decisão de avisar só quando importa.",
+    "en": "How \"always-on\" AI agents really work: events, a queue, memory, and the decision to speak up only when it matters."
+   },
+   "page": {
+    "pt": "blog/agente-sempre-ligado/",
+    "en": "en/blog/always-on-agents/"
+   }
+  },
+  {
+   "id": "implantacao-agentes-de-ia",
+   "title": {
+    "pt": "Por que a implantação vale mais que a ferramenta de IA",
+    "en": "Why the setup matters more than the AI tool"
+   },
+   "summary": {
+    "pt": "O que fica invisível num agente de IA que funciona: fila, memória, permissões e aprovação. E por que isso é o trabalho da implantação.",
+    "en": "What stays invisible in an AI agent that works: queues, memory, permissions and approval, and why that's the real work of a setup."
+   },
+   "page": {
+    "pt": "blog/implantacao-agentes-de-ia/",
+    "en": "en/blog/ai-agent-setup/"
+   }
+  },
+  {
+   "id": "livros-abertos-open-library",
+   "title": {
+    "pt": "Livros abertos: onde ler os livros que os nossos astronautas usam",
+    "en": "Open books: where to read the books our crew works from"
+   },
+   "summary": {
+    "pt": "Open Library, NCBI Bookshelf, DOAB e Project Gutenberg: o que é livro aberto, onde ler sem pagar e como os astronautas da NAVE citam essas fontes.",
+    "en": "Open Library, NCBI Bookshelf, DOAB and Project Gutenberg: what an open book is, where to read without paying, and how NAVE's crew cites them."
+   },
+   "page": {
+    "pt": "blog/livros-abertos-open-library/",
+    "en": "en/blog/open-books-open-library/"
+   }
+  },
+  {
+   "id": "mapa-de-skills-agentes",
+   "title": {
+    "pt": "O mapa de skills de um time de agentes: como organizar uma tripulação pelo resultado",
+    "en": "Mapping the skills of an agent team: organizing a crew around results"
+   },
+   "summary": {
+    "pt": "Como organizar agentes de IA num mapa por etapa do resultado (atrair, vender, atender, operar, controlar), inspirado na super-board do Pstack.",
+    "en": "How to organize AI agents on a map by business stage (attract, sell, serve, operate, control), inspired by the Pstack super-board."
+   },
+   "page": {
+    "pt": "blog/mapa-de-skills-agentes/",
+    "en": "en/blog/agent-skill-map/"
+   }
+  },
+  {
+   "id": "pubmed-referencias-de-saude",
+   "title": {
+    "pt": "PubMed: quem mantém, quem paga e por que nossos astronautas de saúde citam essa base",
+    "en": "PubMed: who runs it, who pays for it, and why our health crew cites it"
+   },
+   "summary": {
+    "pt": "O que é o PubMed, quem mantém e financia, o que tem dentro, os artigos que explicam a plataforma e por que os agentes de saúde da NAVE citam essa base.",
+    "en": "What PubMed is, who runs and funds it, what's inside, the papers that explain the platform, and why NAVE's health agents cite it."
+   },
+   "page": {
+    "pt": "blog/pubmed-referencias-de-saude/",
+    "en": "en/blog/pubmed-health-references/"
+   }
+  },
+  {
+   "id": "skill-agente-tripulacao",
+   "title": {
+    "pt": "Skill, agente e tripulação: a diferença explicada para quem é dono de empresa",
+    "en": "Skills, agents and crews: the difference, explained for business owners"
+   },
+   "summary": {
+    "pt": "O que é skill, o que é agente de IA e o que é uma tripulação de agentes, sem jargão, com exemplos do dia a dia de uma empresa.",
+    "en": "What a skill is, what an AI agent is, and what a crew of agents is. No jargon, just examples from everyday business."
+   },
+   "page": {
+    "pt": "blog/skill-agente-tripulacao/",
+    "en": "en/blog/skills-agents-crews/"
+   }
+  }
+ ],
+ "contato": {
+  "whatsapp": {
+   "url": "https://wa.me/558186544577",
+   "number": "(81) 98654-4577"
+  },
+  "email": "contato@ozati.co",
+  "hours": {
+   "pt": "Segunda a sexta, das 8h às 18h",
+   "en": "Monday to Friday, 8 am to 6 pm (Brasília time)"
+  },
+  "page": {
+   "pt": "contato/",
+   "en": "en/contato/"
+  }
+ },
+ "plano": [
+  {
+   "step": "T-5",
+   "name": {
+    "pt": "Plano de voo",
+    "en": "Getting started"
+   },
+   "we": {
+    "pt": "A gente conversa com você, entende a operação e escolhe o primeiro processo e como medir o resultado.",
+    "en": "We talk with you, learn how you operate, and pick the first process and how to measure results."
+   },
+   "you": {
+    "pt": "Você conta qual tarefa mais come o tempo da equipe.",
+    "en": "You tell us which task eats up most of your team's time."
+   }
+  },
+  {
+   "step": "T-4",
+   "name": {
+    "pt": "Montagem da nave",
+    "en": "Building the ship"
+   },
+   "we": {
+    "pt": "A gente prepara o servidor só da sua empresa e a IA, tudo em contas no nome da empresa.",
+    "en": "We set up your private server and the AI, all on accounts in your company's name."
+   },
+   "you": {
+    "pt": "Você cria ou libera as contas e separa o número de WhatsApp da nave.",
+    "en": "You create or grant access to the accounts and set aside a WhatsApp number for the ship."
+   }
+  },
+  {
+   "step": "T-3",
+   "name": {
+    "pt": "Escolha da tripulação",
+    "en": "Choosing the crew"
+   },
+   "we": {
+    "pt": "A gente define de 1 a 3 astronautas, cada um com uma função escrita, e monta o manual de bordo.",
+    "en": "We define 1 to 3 crew members, each with a written job description, and build the company handbook."
+   },
+   "you": {
+    "pt": "Você passa produtos, regras e o jeito como a empresa fala.",
+    "en": "You share your products, policies and the way your company talks."
+   }
+  },
+  {
+   "step": "T-2",
+   "name": {
+    "pt": "Ferramentas a bordo",
+    "en": "Tools on board"
+   },
+   "we": {
+    "pt": "A gente liga os sistemas que você já usa. Cada astronauta só acessa o que a função pede.",
+    "en": "We connect the systems you already use. Each crew member only accesses what the job requires."
+   },
+   "you": {
+    "pt": "Você libera os acessos. Senhas ficam guardadas no cofre da nave, nunca no chat.",
+    "en": "You grant access. Passwords are kept in the ship's vault, never in the chat."
+   }
+  },
+  {
+   "step": "T-1",
+   "name": {
+    "pt": "Voo de teste",
+    "en": "Test flight"
+   },
+   "we": {
+    "pt": "A gente liga os grupos do WhatsApp por setor, com tudo em modo rascunho, e acompanha os testes.",
+    "en": "We set up the WhatsApp groups for each team, with everything in draft mode, and monitor the tests."
+   },
+   "you": {
+    "pt": "Você e sua equipe usam de verdade, e você confere a lista de verificação antes de liberar.",
+    "en": "You and your team use it for real, and you review the checklist before going live."
+   }
+  },
+  {
+   "step": "T-0",
+   "name": {
+    "pt": "Decolagem e entrega",
+    "en": "Liftoff and handover"
+   },
+   "we": {
+    "pt": "A gente entrega a nave configurada e passa o comando. A nave é sua.",
+    "en": "We hand over the configured ship and pass you the controls. The ship is yours."
+   },
+   "you": {
+    "pt": "Você assume como capitão e aprova o que sai para fora.",
+    "en": "You take over as captain and approve anything external."
+   }
+  }
+ ],
+ "perguntas": [
+  {
+   "q": {
+    "pt": "Preciso entender de tecnologia?",
+    "en": "Do I need to be technical?"
+   },
+   "a": {
+    "pt": "Não para usar. Sua equipe fala com os astronautas pelo WhatsApp.",
+    "en": "Not to use it. Your team talks to the crew on WhatsApp."
+   }
+  },
+  {
+   "q": {
+    "pt": "Substitui minha equipe?",
+    "en": "Will it replace my team?"
+   },
+   "a": {
+    "pt": "Tira o repetitivo das pessoas, para elas cuidarem do que precisa de gente.",
+    "en": "It takes repetitive work off their plate, so they can focus on what needs a person."
+   }
+  },
+  {
+   "q": {
+    "pt": "Vai falar com meus clientes sozinho?",
+    "en": "Will it talk to my customers on its own?"
+   },
+   "a": {
+    "pt": "Não sem regra. O que sai para fora espera o seu ok.",
+    "en": "Not without rules. Anything external waits for your OK."
+   }
+  },
+  {
+   "q": {
+    "pt": "Tem custo além da montagem?",
+    "en": "Are there costs beyond the setup?"
+   },
+   "a": {
+    "pt": "Sim: servidor, IA e licença de software, nas contas da sua empresa. Tudo aparece na proposta.",
+    "en": "Yes: server, AI and software licenses, billed to your company's accounts. Everything is listed in the proposal."
+   }
+  },
+  {
+   "q": {
+    "pt": "Em quanto tempo fica pronto?",
+    "en": "How long does it take?"
+   },
+   "a": {
+    "pt": "O prazo sai do plano de voo, porque depende do processo escolhido.",
+    "en": "The timeline comes out of the first step, because it depends on the process you choose."
+   }
+  }
+ ]
 }

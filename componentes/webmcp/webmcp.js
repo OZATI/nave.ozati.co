@@ -1,308 +1,38 @@
-/* WebMCP da NAVE (09/12/2026).
- *
- * WebMCP é um padrão em teste no Chrome: o site entrega ferramentas ao agente de IA do navegador.
- * Guia: https://developer.chrome.com/docs/ai/webmcp · proposta: https://github.com/webmachinelearning/webmcp
- *
- * Este arquivo só é baixado quando o navegador tem document.modelContext (veja o carregador no fim do index.html).
- * Nos outros navegadores nada muda e nada baixa.
- *
- * O que faz:
- *  1. Ferramentas só de leitura (annotations.readOnlyHint): listCrew, getAstronautSummary, listSkills e getSkill, com os dados de
- *     componentes/webmcp/tripulacao.json (gerado por ferramentas/gerar-webmcp.py a partir do gerar-agentes.py).
- *  2. Formulário de contato (ferramenta declarativa toolname="requestContact", sem toolautosubmit):
- *     quando o agente preenche, mostra um aviso para a pessoa conferir; quando a pessoa envia, devolve ao agente
- *     só o resultado (recebido, campos a corrigir, não enviado), nunca o que foi digitado.
- *
- * Regras de segurança: nenhuma ferramenta envia, paga ou apaga; nada de dado pessoal nas respostas; o que o agente
- * manda é tratado como texto não confiável (lista fechada de valores, nada vira HTML, nada é repetido de volta).
- */
-const mc = document.modelContext;
-const DADOS = new URL("tripulacao.json?v=2", import.meta.url);
-let dados = null;
-
-function idioma() {
-  // dados em PT e EN; as outras línguas recebem EN (o agente traduz para a pessoa)
-  return (document.documentElement.lang || "").toLowerCase().startsWith("pt") ? "pt" : "en";
-}
-
-async function carregar() {
-  if (!dados) {
-    dados = fetch(DADOS, { credentials: "omit" }).then((r) => {
-      if (!r.ok) throw new Error("dados");
-      return r.json();
-    });
-    dados.catch(() => { dados = null; });
-  }
-  return dados;
-}
-
-// entrada do agente: só texto curto de uma lista fechada; qualquer outra coisa vira null
-function escolha(valor, lista) {
-  if (typeof valor !== "string") return null;
-  const v = valor.trim().toLowerCase().slice(0, 60);
-  return lista.includes(v) ? v : null;
-}
-
-function texto(obj) {
-  return JSON.stringify(obj);
-}
-
-function astronauta(a, l, base) {
-  return {
-    id: a.id,
-    name: a.nome[l],
-    whatItDoes: a.linha[l] || null,
-    status: a.versao ? (l === "pt" ? "Pronto" : "Ready") : (l === "pt" ? "Em preparo" : "In the works"),
-    version: a.versao || null,
-    page: a.pagina ? new URL(a.pagina[l], base).href : null,
-  };
-}
-
-async function listCrew(entrada) {
-  const d = await carregar();
-  const l = idioma();
-  const ids = d.colunas.map((c) => c.id);
-  const pedida = entrada && entrada.column != null ? escolha(entrada.column, ids) : null;
-  if (entrada && entrada.column != null && !pedida) {
-    return texto({ error: "Unknown column.", validColumns: ids });
-  }
-  const base = new URL("../../", import.meta.url);
-  return texto({
-    site: "NAVE",
-    note: l === "pt" ? "Astronautas são agentes de IA. Cada um tem uma função." : "Astronauts are AI agents. Each one has one job.",
-    columns: d.colunas.filter((c) => !pedida || c.id === pedida).map((c) => ({
-      id: c.id,
-      name: c.nome[l],
-      about: c.sobre[l],
-      astronauts: d.astronautas.filter((a) => a.coluna === c.id).map((a) => astronauta(a, l, base)),
-    })),
-  });
-}
-
-async function getAstronautSummary(entrada) {
-  const d = await carregar();
-  const l = idioma();
-  const id = escolha(entrada && entrada.astronaut, d.astronautas.map((a) => a.id));
-  if (!id) return texto({ error: "Unknown astronaut. Call listCrew to see the valid ids." });
-  const a = d.astronautas.find((x) => x.id === id);
-  const c = d.colunas.find((x) => x.id === a.coluna);
-  const base = new URL("../../", import.meta.url);
-  return texto(Object.assign(astronauta(a, l, base), {
-    column: c ? c.nome[l] : null,
-    summary: a.resumo ? a.resumo[l] : null,
-    // ferramentas em camadas: "bordo" (a NAVE opera), "seu" (sistema da clínica ou dado do paciente, só consulta), "fonte" (base oficial)
-    tools: (a.ferramentas || []).map((f) => ({ name: f.nome[l], layer: { bordo: "on-board", seu: "your-system-read-only", fonte: "official-source" }[f.camada],
-      purpose: f.para ? f.para[l] : null, url: f.url, maintainer: f.mantem ? f.mantem[l] : null })),
-    getStarted: new URL(l === "pt" ? "contato/" : "en/contato/", base).href,
-  }));
-}
-
-// ---- skills: o mesmo conteúdo da seção Skills da página de cada astronauta e das páginas de skill
-function skill(s, l, base, detalhe) {
-  const o = {
-    id: s.id,
-    title: s.titulo[l],
-    whatItDoes: s.faz[l] || null,
-    whenToUse: s.quando ? s.quando[l] || null : null,
-    origin: "NAVE",
-    ready: s.pronta,
-    status: s.pronta ? (l === "pt" ? "Pronta" : "Ready") : (l === "pt" ? "Em preparo" : "In the works"),
-    page: s.pagina ? new URL(s.pagina[l], base).href : null,
-  };
-  if (detalhe) {
-    Object.assign(o, {
-      description: s.descricao,
-      version: s.versao,
-      license: s.licenca,
-      skillFile: s.pagina ? new URL(s.pagina.pt + "SKILL.md", base).href : null,
-    });
-  }
-  return o;
-}
-
-async function listSkills(entrada) {
-  const d = await carregar();
-  const l = idioma();
-  const base = new URL("../../", import.meta.url);
-  const prontos = d.astronautas.filter((a) => a.skills);
-  const pedido = entrada && entrada.astronaut != null ? escolha(entrada.astronaut, prontos.map((a) => a.id)) : null;
-  if (entrada && entrada.astronaut != null && !pedido) {
-    return texto({ error: "Unknown astronaut, or it has no file yet. Call listCrew to see the ids.", validAstronauts: prontos.map((a) => a.id) });
-  }
-  const so = entrada && entrada.status != null ? escolha(entrada.status, ["ready", "in_the_works"]) : null;
-  const passa = (s) => !so || (so === "ready") === s.pronta;
-  return texto({
-    site: "NAVE",
-    note: l === "pt"
-      ? "Skill é um arquivo de instruções que o agente segue numa tarefa. \"Em preparo\" ainda não tem arquivo para instalar."
-      : "A skill is an instruction file the agent follows for one kind of task. \"In the works\" has no file to install yet.",
-    astronauts: prontos.filter((a) => !pedido || a.id === pedido).map((a) => ({
-      id: a.id,
-      name: a.nome[l],
-      skills: a.skills.nossas.map((id) => d.skills[id]).filter(Boolean).filter(passa).map((s) => skill(s, l, base, false)),
-      communitySkills: so === "in_the_works" ? [] : a.skills.comunidade.map((c) => ({ name: c.name[l], origin: "community", source: c.source })),
-    })),
-  });
-}
-
-async function getSkill(entrada) {
-  const d = await carregar();
-  const l = idioma();
-  const id = escolha(entrada && entrada.skill, Object.keys(d.skills));
-  if (!id) return texto({ error: "Unknown skill. Call listSkills to see the valid ids." });
-  const s = d.skills[id];
-  const base = new URL("../../", import.meta.url);
-  return texto(Object.assign(skill(s, l, base, true), {
-    usedBy: d.astronautas.filter((a) => a.skills && a.skills.nossas.includes(id)).map((a) => ({ id: a.id, name: a.nome[l] })),
-  }));
-}
-
-async function registrar() {
-  let d;
-  try { d = await carregar(); } catch (e) { return; }
-  const ferramentas = [
-    {
-      name: "listCrew",
-      title: "List the NAVE crew",
-      description: "Lists NAVE's AI astronauts (AI agents a business can put to work), grouped by area. Read-only: it only returns public information from this site. Optionally filter by one area.",
-      inputSchema: {
-        type: "object",
-        properties: {
-          column: { type: "string", enum: d.colunas.map((c) => c.id), description: "Optional area id to show only that area: " + d.colunas.map((c) => c.id + " (" + c.nome.en + ")").join(", ") + "." },
-        },
-        additionalProperties: false,
-      },
-      annotations: { readOnlyHint: true },
-      execute: listCrew,
-    },
-    {
-      name: "getAstronautSummary",
-      title: "Read an astronaut's summary",
-      description: "Returns the public summary of one NAVE astronaut: what it does, its area, whether it is ready, its tools (on board, the client's own systems it only reads, and official sources) and the link to its page. Read-only.",
-      inputSchema: {
-        type: "object",
-        properties: {
-          astronaut: { type: "string", enum: d.astronautas.map((a) => a.id), description: "Astronaut id, as returned by listCrew." },
-        },
-        required: ["astronaut"],
-        additionalProperties: false,
-      },
-      annotations: { readOnlyHint: true },
-      execute: getAstronautSummary,
-    },
-    {
-      name: "listSkills",
-      title: "List the skills of the NAVE crew",
-      description: "Lists the skills (instruction files an AI agent follows for one kind of task) of each NAVE astronaut: title, what it does, when to use it, whether it is ready or still in the works, and the link to its page. Community skills come with their source repository. Read-only. Optionally filter by astronaut or by status.",
-      inputSchema: {
-        type: "object",
-        properties: {
-          astronaut: { type: "string", enum: d.astronautas.filter((a) => a.skills).map((a) => a.id), description: "Optional astronaut id, as returned by listCrew." },
-          status: { type: "string", enum: ["ready", "in_the_works"], description: "Optional: only skills that are ready, or only those still in the works." },
-        },
-        additionalProperties: false,
-      },
-      annotations: { readOnlyHint: true },
-      execute: listSkills,
-    },
-    {
-      name: "getSkill",
-      title: "Read one skill",
-      description: "Returns one NAVE skill: title, description, when to use it, status, version, license, which astronauts use it, and the links to its page and its SKILL.md file. Read-only.",
-      inputSchema: {
-        type: "object",
-        properties: {
-          skill: { type: "string", enum: Object.keys(d.skills || {}), description: "Skill id, as returned by listSkills." },
-        },
-        required: ["skill"],
-        additionalProperties: false,
-      },
-      annotations: { readOnlyHint: true },
-      execute: getSkill,
-    },
-  ];
-  for (const f of ferramentas) {
-    try { await mc.registerTool(f); } catch (e) { /* versão do Chrome sem o recurso: segue sem a ferramenta */ }
-  }
-}
-
-// ---- formulário declarativo: aviso quando o agente preenche, e resultado sem dados pessoais
-function formulariosDe(nome) {
-  return Array.prototype.filter.call(document.querySelectorAll("form[toolname]"), (f) => f.getAttribute("toolname") === nome);
-}
-
-function aviso(form, mostrar) {
-  const caixa = form.querySelector("[data-captura-agente]");
-  if (!caixa) return;
-  if (mostrar) {
-    const raiz = form.closest("[data-captura-raiz]") || document;
-    const m = raiz.querySelector('[data-captura-msgs] [data-msg="agente"]');
-    caixa.textContent = m ? m.textContent : "";
-    caixa.hidden = !caixa.textContent;
-  } else {
-    caixa.hidden = true;
-    caixa.textContent = "";
-  }
-}
-
-function avisarCampos(form) {
-  // o navegador preenche sem eventos: avisa o contador de letras, o seletor desenhado e a validação
-  Array.prototype.forEach.call(form.elements, (c) => {
-    if (!c.name || c.type === "submit") return;
-    c.dispatchEvent(new Event(c.type === "checkbox" || c.tagName === "SELECT" ? "change" : "input", { bubbles: true }));
-  });
-}
-
-function resultado(form) {
-  const raiz = form.closest("[data-captura-raiz]") || form.parentNode;
-  const erros = form.querySelector("[data-captura-erros]");
-  const aviso = form.querySelector("[data-captura-aviso]");
-  const obrigado = raiz.querySelector("[data-captura-obrigado]");
-  const R = {
-    ok: "Request received. The team will reply on the WhatsApp number the person gave.",
-    campos: "Not sent: some fields need fixing. The person can see them marked on the page.",
-    rascunho: "Not sent: sending is not turned on yet on this preview of the site. What was typed stays in the form.",
-    erro: "Not sent: the site could not deliver the request right now. What was typed stays in the form; the person can try again.",
-    espera: "Still sending. The result will show on the page.",
-  };
-  return new Promise((fim) => {
-    let feito = false;
-    const ver = () => {
-      if (feito) return;
-      let r = null;
-      if (obrigado && !obrigado.hidden) r = R.ok;
-      else if (erros && !erros.hidden) r = R.campos;
-      else if (aviso && !aviso.hidden) {
-        const t = aviso.getAttribute("data-tipo");
-        r = t === "rascunho" ? R.rascunho : (t === "enviando" ? null : R.erro);
-      }
-      if (r) { feito = true; obs.disconnect(); clearTimeout(prazo); fim(r); }
-    };
-    const obs = new MutationObserver(ver);
-    [erros, aviso, obrigado].forEach((n) => { if (n) obs.observe(n, { attributes: true, attributeFilter: ["hidden", "data-tipo"] }); });
-    const prazo = setTimeout(() => { if (!feito) { feito = true; obs.disconnect(); fim(R.espera); } }, 20000);
-    setTimeout(ver, 0);   // a validação do captura.js roda antes, no mesmo envio
-  });
-}
-
-function ligarFormularios() {
-  mc.addEventListener("toolactivated", (e) => {
-    formulariosDe(e.toolName).forEach((f) => { avisarCampos(f); aviso(f, true); });
-  });
-  mc.addEventListener("toolcancel", (e) => {
-    formulariosDe(e.toolName).forEach((f) => aviso(f, false));
-  });
-  document.querySelectorAll("form[toolname]").forEach((f) => {
-    f.addEventListener("submit", (e) => {
-      if (!e.agentInvoked || typeof e.respondWith !== "function") return;
-      e.preventDefault();   // o captura.js já impede o envio normal; o respondWith pede de novo
-      try { e.respondWith(resultado(f)); } catch (x) { /* sem resposta ao agente; o envio da pessoa segue */ }
-    });
-    f.addEventListener("reset", () => aviso(f, false));
-  });
-}
-
-if (mc) {
-  ligarFormularios();
-  registrar();
-}
+const mc=document.modelContext;const DADOS=new URL("tripulacao.json?v=4",import.meta.url);let dados=null;function idioma(){return(document.documentElement.lang||"").toLowerCase().startsWith("pt")?"pt":"en";}
+async function carregar(){if(!dados){dados=fetch(DADOS,{credentials:"omit"}).then((r)=>{if(!r.ok)throw new Error("dados");return r.json();});dados.catch(()=>{dados=null;});}
+return dados;}
+function escolha(valor,lista){if(typeof valor!=="string")return null;const v=valor.trim().toLowerCase().slice(0,60);return lista.includes(v)?v:null;}
+function texto(obj){return JSON.stringify(obj);}
+function astronauta(a,l,base){return{id:a.id,name:a.nome[l],whatItDoes:a.linha[l]||null,status:a.versao?(l==="pt"?"Pronto":"Ready"):(l==="pt"?"Em preparo":"In the works"),version:a.versao||null,page:a.pagina?new URL(a.pagina[l],base).href:null,};}
+async function listCrew(entrada){const d=await carregar();const l=idioma();const ids=d.colunas.map((c)=>c.id);const pedida=entrada&&entrada.column!=null?escolha(entrada.column,ids):null;if(entrada&&entrada.column!=null&&!pedida){return texto({error:"Unknown column.",validColumns:ids});}
+const base=new URL("../../",import.meta.url);return texto({site:"NAVE",note:l==="pt"?"Astronautas são agentes de IA. Cada um tem uma função.":"Astronauts are AI agents. Each one has one job.",columns:d.colunas.filter((c)=>!pedida||c.id===pedida).map((c)=>({id:c.id,name:c.nome[l],about:c.sobre[l],astronauts:d.astronautas.filter((a)=>a.coluna===c.id).map((a)=>astronauta(a,l,base)),})),});}
+async function getAstronautSummary(entrada){const d=await carregar();const l=idioma();const id=escolha(entrada&&entrada.astronaut,d.astronautas.map((a)=>a.id));if(!id)return texto({error:"Unknown astronaut. Call listCrew to see the valid ids."});const a=d.astronautas.find((x)=>x.id===id);const c=d.colunas.find((x)=>x.id===a.coluna);const base=new URL("../../",import.meta.url);return texto(Object.assign(astronauta(a,l,base),{column:c?c.nome[l]:null,summary:a.resumo?a.resumo[l]:null,tools:(a.ferramentas||[]).map((f)=>({name:f.nome[l],layer:{bordo:"on-board",seu:"your-system-read-only",fonte:"official-source"}[f.camada],purpose:f.para?f.para[l]:null,url:f.url,maintainer:f.mantem?f.mantem[l]:null})),getStarted:new URL(l==="pt"?"contato/":"en/contato/",base).href,}));}
+async function getInstallInstructions(entrada){const d=await carregar();const l=idioma();const id=escolha(entrada&&entrada.astronaut,d.astronautas.map((a)=>a.id));if(!id)return texto({error:"Unknown astronaut. Call listCrew to see the valid ids."});const a=d.astronautas.find((x)=>x.id===id);const base=new URL("../../",import.meta.url);const nome=(x)=>({id:x.id,name:x.nome[l],ready:Boolean(x.versao)});if(!a.instalar){return texto(Object.assign(nome(a),{installable:false,note:l==="pt"?"Ainda em preparo: sem arquivo para instalar. Fale com a NAVE.":"Still in the works: no file to install yet. Talk to NAVE.",getStarted:new URL(l==="pt"?"contato/":"en/contato/",base).href,}));}
+return texto(Object.assign(nome(a),{installable:true,version:a.versao,page:a.pagina?new URL(a.pagina[l],base).href:null,agentFolder:a.instalar.url,installPrompt:a.instalar.prompt,promptLanguage:"pt-BR",worksWith:(a.combina||[]).map((c)=>d.astronautas.find((x)=>x.id===c)).filter(Boolean).map(nome),beforeInstalling:l==="pt"?"Peça o ok da pessoa antes de instalar. Depois, passe ao novo astronauta o contexto que o time já tem (perfis da marca, onboarding feito), para ele não começar do zero.":"Ask the person before installing. Then hand the new crew member the context the team already has (brand profiles, finished onboarding) so it does not start from scratch.",}));}
+function skill(s,l,base,detalhe){const o={id:s.id,title:s.titulo[l],whatItDoes:s.faz[l]||null,whenToUse:s.quando?s.quando[l]||null:null,origin:"NAVE",ready:s.pronta,status:s.pronta?(l==="pt"?"Pronta":"Ready"):(l==="pt"?"Em preparo":"In the works"),page:s.pagina?new URL(s.pagina[l],base).href:null,};if(detalhe){Object.assign(o,{description:s.descricao,version:s.versao,license:s.licenca,skillFile:s.pagina?new URL(s.pagina.pt+"SKILL.md",base).href:null,});}
+return o;}
+async function listSkills(entrada){const d=await carregar();const l=idioma();const base=new URL("../../",import.meta.url);const prontos=d.astronautas.filter((a)=>a.skills);const pedido=entrada&&entrada.astronaut!=null?escolha(entrada.astronaut,prontos.map((a)=>a.id)):null;if(entrada&&entrada.astronaut!=null&&!pedido){return texto({error:"Unknown astronaut, or it has no file yet. Call listCrew to see the ids.",validAstronauts:prontos.map((a)=>a.id)});}
+const so=entrada&&entrada.status!=null?escolha(entrada.status,["ready","in_the_works"]):null;const passa=(s)=>!so||(so==="ready")===s.pronta;return texto({site:"NAVE",note:l==="pt"?"Skill é um arquivo de instruções que o agente segue numa tarefa. \"Em preparo\" ainda não tem arquivo para instalar.":"A skill is an instruction file the agent follows for one kind of task. \"In the works\" has no file to install yet.",astronauts:prontos.filter((a)=>!pedido||a.id===pedido).map((a)=>({id:a.id,name:a.nome[l],skills:a.skills.nossas.map((id)=>d.skills[id]).filter(Boolean).filter(passa).map((s)=>skill(s,l,base,false)),communitySkills:so==="in_the_works"?[]:a.skills.comunidade.map((c)=>({name:c.name[l],origin:"community",source:c.source})),})),});}
+async function getSkill(entrada){const d=await carregar();const l=idioma();const id=escolha(entrada&&entrada.skill,Object.keys(d.skills));if(!id)return texto({error:"Unknown skill. Call listSkills to see the valid ids."});const s=d.skills[id];const base=new URL("../../",import.meta.url);return texto(Object.assign(skill(s,l,base,true),{usedBy:d.astronautas.filter((a)=>a.skills&&a.skills.nossas.includes(id)).map((a)=>({id:a.id,name:a.nome[l]})),}));}
+function sem(t){return(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");}
+function termo(valor){return typeof valor==="string"?sem(valor.trim().slice(0,80)):"";}
+async function searchSite(entrada){const d=await carregar();const l=idioma();const q=termo(entrada&&entrada.query);if(q.length<2)return texto({error:"Give a search term with at least 2 letters."});const palavras=q.split(/\s+/).filter(Boolean);const acha=(...campos)=>{const t=sem(campos.filter(Boolean).join(" "));return palavras.every((p)=>t.includes(p));};const base=new URL("../../",import.meta.url);const astronauts=d.astronautas.filter((a)=>acha(a.id,a.nome.pt,a.nome.en,a.linha.pt,a.linha.en,a.resumo&&a.resumo[l])).map((a)=>astronauta(a,l,base));const skills=Object.values(d.skills).filter((s)=>acha(s.id,s.titulo.pt,s.titulo.en,s.faz.pt,s.faz.en,s.descricao)).map((s)=>skill(s,l,base,false));const books=(d.livros||[]).filter((b)=>acha(b.title,b.author,b.why,b.isbn)).map((b)=>({title:b.title,author:b.author,astronaut:b.astronaut,isbn:b.isbn}));const articles=(d.artigos||[]).filter((a)=>acha(a.title.pt,a.title.en,a.summary.pt,a.summary.en)).map((a)=>({title:a.title[l]||a.title.pt,page:new URL(a.page[l]||a.page.pt,base).href}));return texto({astronauts:astronauts.slice(0,15),skills:skills.slice(0,15),books:books.slice(0,15),articles,note:astronauts.length+skills.length+books.length+articles.length?undefined:"Nothing found. Try a shorter word, or call listCrew."});}
+async function listBooks(entrada){const d=await carregar();const comLivro=Array.from(new Set((d.livros||[]).map((b)=>b.astronaut)));const pedido=entrada&&entrada.astronaut!=null?escolha(entrada.astronaut,comLivro):null;if(entrada&&entrada.astronaut!=null&&!pedido)return texto({error:"Unknown astronaut, or it has no books listed.",validAstronauts:comLivro});const l=idioma();const base=new URL("../../",import.meta.url);return texto({note:l==="pt"?"Livros de referência que cada astronauta usa. Os livros não substituem um profissional.":"Reference books each astronaut works from. Books never replace a professional. The reason is in Portuguese.",booksPage:new URL(l==="pt"?"livros/":"en/books/",base).href,books:(d.livros||[]).filter((b)=>!pedido||b.astronaut===pedido),});}
+async function listBlogPosts(){const d=await carregar();const l=idioma();const base=new URL("../../",import.meta.url);return texto({articles:(d.artigos||[]).map((a)=>({id:a.id,title:a.title[l]||a.title.pt,summary:a.summary[l]||a.summary.pt,page:new URL(a.page[l]||a.page.pt,base).href}))});}
+async function getFlightPlan(){const d=await carregar();const l=idioma();const base=new URL("../../",import.meta.url);return texto({note:l==="pt"?"Como a NAVE implanta: seis etapas, do plano de voo à entrega. Prazo e preço saem do plano de voo de cada empresa.":"How NAVE sets it up: six steps, from planning to handover. Timing and price come from each company's flight plan.",steps:(d.plano||[]).map((e)=>({step:e.step,name:e.name[l],weDo:e.we[l],youDo:e.you[l]})),getStarted:new URL(l==="pt"?"contato/":"en/contato/",base).href,});}
+async function getFAQ(){const d=await carregar();const l=idioma();return texto({questions:(d.perguntas||[]).map((p)=>({question:p.q[l],answer:p.a[l]}))});}
+async function getContactOptions(){const d=await carregar();const l=idioma();const c=d.contato||{};const base=new URL("../../",import.meta.url);return texto({note:l==="pt"?"A pessoa escolhe o canal e fala ela mesma. Este site não envia mensagens por ela.":"The person picks a channel and reaches out themselves. This site never sends messages on their behalf.",whatsapp:c.whatsapp||null,email:c.email||null,hours:c.hours?c.hours[l]:null,contactForm:c.page?new URL(c.page[l],base).href:null,});}
+const PAGINAS={home:{pt:"",en:"en/"},agents:{pt:"agentes/",en:"en/agents/"},books:{pt:"livros/",en:"en/books/"},blog:{pt:"blog/",en:"en/blog/"},contact:{pt:"contato/",en:"en/contato/"}};const SECOES=["como","plano","perguntas","contato","tripulacao"];async function openPage(entrada){const d=await carregar();const l=idioma();const base=new URL("../../",import.meta.url);const sec=entrada&&entrada.section!=null?escolha(entrada.section,SECOES):null;if(sec){const alvo=document.getElementById(sec);if(alvo){alvo.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});return texto({done:"Scrolled to the section on this page.",section:sec});}
+location.assign(new URL((l==="pt"?"":"en/")+"#"+sec,base).href);return texto({done:"Opening the home page at that section.",section:sec});}
+const ast=entrada&&entrada.astronaut!=null?escolha(entrada.astronaut,d.astronautas.filter((a)=>a.pagina).map((a)=>a.id)):null;if(entrada&&entrada.astronaut!=null&&!ast)return texto({error:"Unknown astronaut, or it has no page yet. Call listCrew."});let destino;if(ast)destino=d.astronautas.find((a)=>a.id===ast).pagina[l];else{const p=escolha(entrada&&entrada.page,Object.keys(PAGINAS));if(!p)return texto({error:"Say which page, section or astronaut to open.",validPages:Object.keys(PAGINAS),validSections:SECOES});destino=PAGINAS[p][l];}
+const url=new URL(destino,base).href;location.assign(url);return texto({done:"Opening the page in this tab.",page:url});}
+async function setTheme(entrada){const quer=escolha(entrada&&entrada.theme,["dark","light"]);if(!quer)return texto({error:"Use theme dark or light."});const botao=document.querySelector("button[data-tema-botao]");if(!botao)return texto({error:"This page has no theme switch."});const escuroAgora=botao.getAttribute("aria-pressed")==="true";if((quer==="dark")!==escuroAgora)botao.click();return texto({done:"Theme is now "+quer+"."});}
+async function registrar(){let d;try{d=await carregar();}catch(e){return;}
+const ferramentas=[{name:"listCrew",title:"List the NAVE crew",description:"Lists NAVE's AI astronauts (AI agents a business can put to work), grouped by area. Read-only: it only returns public information from this site. Optionally filter by one area.",inputSchema:{type:"object",properties:{column:{type:"string",enum:d.colunas.map((c)=>c.id),description:"Optional area id to show only that area: "+d.colunas.map((c)=>c.id+" ("+c.nome.en+")").join(", ")+"."},},additionalProperties:false,},annotations:{readOnlyHint:true},execute:listCrew,},{name:"getAstronautSummary",title:"Read an astronaut's summary",description:"Returns the public summary of one NAVE astronaut: what it does, its area, whether it is ready, its tools (on board, the client's own systems it only reads, and official sources) and the link to its page. Read-only.",inputSchema:{type:"object",properties:{astronaut:{type:"string",enum:d.astronautas.map((a)=>a.id),description:"Astronaut id, as returned by listCrew."},},required:["astronaut"],additionalProperties:false,},annotations:{readOnlyHint:true},execute:getAstronautSummary,},{name:"getInstallInstructions",title:"How to install an astronaut",description:"Returns how to install one NAVE astronaut in the person's own agent platform: the copy-paste install prompt, the folder with its AGENTE.md, its version and which astronauts it works with. Use it when an agent the person already runs needs a teammate (for example, a video editor that needs Motion). Ask the person before installing. Read-only.",inputSchema:{type:"object",properties:{astronaut:{type:"string",enum:d.astronautas.map((a)=>a.id),description:"Astronaut id, as returned by listCrew."},},required:["astronaut"],additionalProperties:false,},annotations:{readOnlyHint:true},execute:getInstallInstructions,},{name:"listSkills",title:"List the skills of the NAVE crew",description:"Lists the skills (instruction files an AI agent follows for one kind of task) of each NAVE astronaut: title, what it does, when to use it, whether it is ready or still in the works, and the link to its page. Community skills come with their source repository. Read-only. Optionally filter by astronaut or by status.",inputSchema:{type:"object",properties:{astronaut:{type:"string",enum:d.astronautas.filter((a)=>a.skills).map((a)=>a.id),description:"Optional astronaut id, as returned by listCrew."},status:{type:"string",enum:["ready","in_the_works"],description:"Optional: only skills that are ready, or only those still in the works."},},additionalProperties:false,},annotations:{readOnlyHint:true},execute:listSkills,},{name:"getSkill",title:"Read one skill",description:"Returns one NAVE skill: title, description, when to use it, status, version, license, which astronauts use it, and the links to its page and its SKILL.md file. Read-only.",inputSchema:{type:"object",properties:{skill:{type:"string",enum:Object.keys(d.skills||{}),description:"Skill id, as returned by listSkills."},},required:["skill"],additionalProperties:false,},annotations:{readOnlyHint:true},execute:getSkill,},{name:"searchSite",title:"Search NAVE",description:"Searches this site's public content by keyword: astronauts (AI agents), skills, reference books and blog articles. Use it when the person describes a need (for example 'dentist', 'invoices', 'Instagram') instead of an id. Read-only.",inputSchema:{type:"object",properties:{query:{type:"string",maxLength:80,description:"One or a few words, in Portuguese or English."}},required:["query"],additionalProperties:false},annotations:{readOnlyHint:true},execute:searchSite,},{name:"listBooks",title:"List the crew's reference books",description:"Lists the reference books each NAVE astronaut works from: title, author, ISBN, year, publisher, why it is used, and the Open Library record. No prices or store links. Read-only. Optionally filter by astronaut.",inputSchema:{type:"object",properties:{astronaut:{type:"string",enum:Array.from(new Set((d.livros||[]).map((b)=>b.astronaut))),description:"Optional astronaut id."}},additionalProperties:false},annotations:{readOnlyHint:true},execute:listBooks,},{name:"listBlogPosts",title:"List NAVE blog articles",description:"Lists the NAVE blog articles with title, one-line summary and link, in the page language. Read-only.",inputSchema:{type:"object",properties:{},additionalProperties:false},annotations:{readOnlyHint:true},execute:listBlogPosts,},{name:"getFlightPlan",title:"How NAVE sets up a crew",description:"Returns the six setup steps (T-5 to T-0): what the NAVE team does and what the client does at each one, plus the link to get started. No prices or deadlines: those come from each company's plan. Read-only.",inputSchema:{type:"object",properties:{},additionalProperties:false},annotations:{readOnlyHint:true},execute:getFlightPlan,},{name:"getFAQ",title:"Frequently asked questions",description:"Returns NAVE's frequently asked questions and their answers, as shown on the home page. Read-only.",inputSchema:{type:"object",properties:{},additionalProperties:false},annotations:{readOnlyHint:true},execute:getFAQ,},{name:"getContactOptions",title:"How to talk to the NAVE team",description:"Returns the public contact channels (WhatsApp, e-mail, opening hours) and the contact form link. It never sends anything: the person reaches out themselves. Read-only.",inputSchema:{type:"object",properties:{},additionalProperties:false},annotations:{readOnlyHint:true},execute:getContactOptions,},{name:"openPage",title:"Open a NAVE page",description:"Takes the person to a page of this site in the same tab: a main page, a section of the home page, or an astronaut's page. It only navigates; it sends and changes nothing.",inputSchema:{type:"object",properties:{page:{type:"string",enum:Object.keys(PAGINAS),description:"Main page to open."},section:{type:"string",enum:SECOES,description:"Home page section: como (how it works), plano (flight plan), perguntas (FAQ), contato (contact), tripulacao (crew)."},astronaut:{type:"string",enum:d.astronautas.filter((a)=>a.pagina).map((a)=>a.id),description:"Astronaut id with its own page."},},additionalProperties:false,},execute:openPage,},{name:"setTheme",title:"Switch dark or light theme",description:"Switches this site between the dark and the light theme, like the theme button in the top bar. Changes only how the page looks for this person.",inputSchema:{type:"object",properties:{theme:{type:"string",enum:["dark","light"]}},required:["theme"],additionalProperties:false},execute:setTheme,},];for(const f of ferramentas){try{await mc.registerTool(f);}catch(e){}}}
+function formulariosDe(nome){return Array.prototype.filter.call(document.querySelectorAll("form[toolname]"),(f)=>f.getAttribute("toolname")===nome);}
+function aviso(form,mostrar){const caixa=form.querySelector("[data-captura-agente]");if(!caixa)return;if(mostrar){const raiz=form.closest("[data-captura-raiz]")||document;const m=raiz.querySelector('[data-captura-msgs] [data-msg="agente"]');caixa.textContent=m?m.textContent:"";caixa.hidden=!caixa.textContent;}else{caixa.hidden=true;caixa.textContent="";}}
+function avisarCampos(form){Array.prototype.forEach.call(form.elements,(c)=>{if(!c.name||c.type==="submit")return;c.dispatchEvent(new Event(c.type==="checkbox"||c.tagName==="SELECT"?"change":"input",{bubbles:true}));});}
+function resultado(form){const raiz=form.closest("[data-captura-raiz]")||form.parentNode;const erros=form.querySelector("[data-captura-erros]");const aviso=form.querySelector("[data-captura-aviso]");const obrigado=raiz.querySelector("[data-captura-obrigado]");const R={ok:"Request received. The team will reply on the WhatsApp number the person gave.",campos:"Not sent: some fields need fixing. The person can see them marked on the page.",rascunho:"Not sent: sending is not turned on yet on this preview of the site. What was typed stays in the form.",erro:"Not sent: the site could not deliver the request right now. What was typed stays in the form; the person can try again.",espera:"Still sending. The result will show on the page.",};return new Promise((fim)=>{let feito=false;const ver=()=>{if(feito)return;let r=null;if(obrigado&&!obrigado.hidden)r=R.ok;else if(erros&&!erros.hidden)r=R.campos;else if(aviso&&!aviso.hidden){const t=aviso.getAttribute("data-tipo");r=t==="rascunho"?R.rascunho:(t==="enviando"?null:R.erro);}
+if(r){feito=true;obs.disconnect();clearTimeout(prazo);fim(r);}};const obs=new MutationObserver(ver);[erros,aviso,obrigado].forEach((n)=>{if(n)obs.observe(n,{attributes:true,attributeFilter:["hidden","data-tipo"]});});const prazo=setTimeout(()=>{if(!feito){feito=true;obs.disconnect();fim(R.espera);}},20000);setTimeout(ver,0);});}
+function ligarFormularios(){mc.addEventListener("toolactivated",(e)=>{formulariosDe(e.toolName).forEach((f)=>{avisarCampos(f);aviso(f,true);});});mc.addEventListener("toolcancel",(e)=>{formulariosDe(e.toolName).forEach((f)=>aviso(f,false));});document.querySelectorAll("form[toolname]").forEach((f)=>{f.addEventListener("submit",(e)=>{if(!e.agentInvoked||typeof e.respondWith!=="function")return;e.preventDefault();try{e.respondWith(resultado(f));}catch(x){}});f.addEventListener("reset",()=>aviso(f,false));});}
+if(mc){ligarFormularios();registrar();}

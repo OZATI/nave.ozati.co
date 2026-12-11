@@ -43,6 +43,9 @@
   pilha.slice(1).forEach((c) => baralho.append(c));
   const posicionar = () => pilha.forEach((el, i) => { el.dataset.pos = i; });
   posicionar();
+  // Pose da última posição: lida na primeira troca e guardada (ler a cada troca obrigava a recalcular o estilo da
+  // pilha no meio dela; desempenho, 10/12)
+  let poseFundo = null;
 
   // Idioma trocado: refaz as cópias a partir da janela original (que o i18n já traduziu)
   let ocupado = false, refazer = false;
@@ -75,6 +78,7 @@
     }
     return saltar;
   }
+  // pausar fora da tela pode; parar o que a pessoa vê, não)
   new IntersectionObserver(([e]) => { visivel = e.isIntersecting; mexeu(); }, { threshold: 0.15 }).observe(baralho);
   document.addEventListener("visibilitychange", mexeu);
 
@@ -131,7 +135,11 @@
     return falas.find((f) => f.querySelector(".pm-cartao")) || falas.at(-1);
   }
   const estado = (el, nome) => { el.dataset.estado = nome; };
+  // Bonecos da tela que vem para a frente: nas cópias de trás eles só são desenhados na folga do navegador
+  // (desempenho, 10/12); esta tela precisa deles já, em lotes pequenos
+  const bonecos = (el) => customElements.get("nave-tripulante")?.desenharJa?.(el);
   function preparar(el) {
+    bonecos(el);
     const cena = cenaDe(el);
     if (!cena) return;
     estado(el, "digitando");
@@ -142,6 +150,7 @@
     cena.querySelector(".pm-digitando")?.classList.remove("oculto");
   }
   function completar(el) {
+    bonecos(el);
     const cena = cenaDe(el);
     if (!cena) return;
     estado(el, cena.classList.contains("aprovado") ? "pronto" : "espera");
@@ -197,8 +206,9 @@
     const lado = raiz.dir === "rtl" ? 1 : -1; // sai para a esquerda (para a direita em árabe e hebraico)
     sai.style.transition = "none";
     sai.style.zIndex = 5; // segue por cima enquanto passa para o lado
+    // a que estava no fundo ainda tem a pose da última posição (pilha já girou: ela é a penúltima da lista)
+    const fundo = (poseFundo ??= getComputedStyle(pilha.at(-2)).transform);
     sai.dataset.pos = pilha.length - 1;
-    const fundo = getComputedStyle(sai).transform; // pose da última posição
     pilha.forEach((el, i) => { if (el !== sai) el.dataset.pos = i; });
     // (normalmente já preparada no fim da troca anterior, para não mexer no DOM no primeiro quadro).
     const inteira = pausado;
@@ -223,6 +233,7 @@
 
   async function rodar() {
     baralho.classList.add("ponte-viva");
+    bonecos(pilha[1]);
     let primeira = true;
     for (;;) {
       await quandoPuder();

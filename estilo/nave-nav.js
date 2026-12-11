@@ -63,3 +63,52 @@
     col.addEventListener("focusin", marcar);
   }
 })();
+
+
+(() => {
+  if (!("IntersectionObserver" in window)) return;
+  const html = document.documentElement;
+  const ENTRADA = ".reveal, .reveal-group, .lv-apoio-faixa";
+
+  // 2. contínuas: alvo fora da tela (ou sem tamanho) pausa; voltou, anda
+  const vistos = new WeakSet();
+  const fora = new IntersectionObserver((itens) => {
+    for (const e of itens) {
+      const r = e.boundingClientRect;
+      e.target.classList.toggle("is-fora", !e.isIntersecting || (!r.width && !r.height));
+    }
+  });
+  const vigiar = (el) => {
+    if (!el || el.nodeType !== 1 || vistos.has(el)) return;
+    vistos.add(el);
+    fora.observe(el);
+  };
+  const continua = (a) => a.effect?.getTiming?.().iterations === Infinity;
+  // as que já rodam: varridas quando o navegador folga (na hora, getAnimations recalculava o estilo da página inteira)
+  const varrer = () => { for (const a of document.getAnimations?.() || []) if (continua(a)) vigiar(a.effect.target); };
+  window.requestIdleCallback ? requestIdleCallback(varrer, { timeout: 3000 }) : setTimeout(varrer, 1500);
+  // as que começam depois entram na vigia sem ler estilo (ler forçava o navegador a recalcular a página no meio da
+  // carga). Uma animação curta vigiada não faz mal: fora da tela ela só pausaria. As entradas ficam de fora.
+  document.addEventListener("animationstart", (e) => {
+    const el = e.target;
+    if (!vistos.has(el) && !el.closest(ENTRADA)) vigiar(el);
+  });
+
+  // 1. entrada uma vez
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const blocos = [...document.querySelectorAll(ENTRADA)];
+  if (!blocos.length) return;
+  // Sem medir na mão: o primeiro aviso da vigia (depois do primeiro desenho) diz o que já está na tela; isso aparece
+  // pronto e só então a página passa a esconder o resto até ele chegar (nada pisca, nada força layout).
+  let primeiro = true;
+  const entrar = new IntersectionObserver((itens) => {
+    for (const e of itens) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add("is-visto");
+      if (!primeiro) e.target.classList.add("is-entra");
+      entrar.unobserve(e.target);
+    }
+    if (primeiro) { primeiro = false; html.classList.add("js-entrada"); }
+  }, { rootMargin: "0px 0px -8% 0px" });
+  for (const el of blocos) entrar.observe(el);
+})();

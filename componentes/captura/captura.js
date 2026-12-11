@@ -38,6 +38,32 @@
     return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
   }
 
+  var CHAVE = "nave_captura_rascunho";
+  var VALIDADE = 2 * 60 * 60 * 1000; // 2 h
+  var CAMPOS_RASCUNHO = ["nome", "empresa", "whatsapp", "email", "tarefa", "tamanho_equipe"];
+  function lerRascunho() {
+    try {
+      var d = JSON.parse(sessionStorage.getItem(CHAVE) || "null");
+      if (!d || typeof d !== "object" || !d.v || typeof d.t !== "number" || Date.now() - d.t > VALIDADE) {
+        sessionStorage.removeItem(CHAVE);
+        return null;
+      }
+      return d.v;
+    } catch (e) { return null; }
+  }
+  function gravarRascunho(form) {
+    try {
+      var v = {}, algum = false;
+      CAMPOS_RASCUNHO.forEach(function (n) {
+        var c = form.elements[n];
+        if (c && c.value) { v[n] = c.value; algum = true; }
+      });
+      if (algum) sessionStorage.setItem(CHAVE, JSON.stringify({ t: Date.now(), v: v }));
+      else sessionStorage.removeItem(CHAVE);
+    } catch (e) {  }
+  }
+  function apagarRascunho() { try { sessionStorage.removeItem(CHAVE); } catch (e) {} }
+
   forms.forEach(function (form) {
     var raiz = form.closest("[data-captura-raiz]") || form.parentNode;
     var botao = form.querySelector("[data-captura-enviar]");
@@ -48,6 +74,7 @@
     var conta = form.querySelector("[data-captura-conta]");
     var tarefa = form.elements.tarefa;
     var enviando = false;
+    var enviado = false;
     var textoBotao = botao.textContent;
 
     var origem = form.getAttribute("data-origem") || "secao-captura";
@@ -72,7 +99,23 @@
       conta.classList.toggle("perto", n > 900);
     }
     tarefa.addEventListener("input", contar);
+
+    var rasc = lerRascunho();
+    if (rasc) {
+      CAMPOS_RASCUNHO.forEach(function (n) {
+        var c = form.elements[n];
+        if (!c || c.value || typeof rasc[n] !== "string") return;
+        c.value = rasc[n].slice(0, c.maxLength > 0 ? c.maxLength : 1000);
+        if (c.tagName === "SELECT") c.dispatchEvent(new Event("change", { bubbles: true })); // redesenha o seletor
+      });
+    }
     contar();
+    var adia = null, pendente = false;
+    function guardar() { pendente = true; clearTimeout(adia); adia = setTimeout(function () { pendente = false; gravarRascunho(form); }, 300); }
+    form.addEventListener("input", guardar);
+    form.addEventListener("change", guardar);
+    addEventListener("pagehide", function () { clearTimeout(adia); if (pendente && !enviado) gravarRascunho(form); });
+    form.addEventListener("reset", function () { setTimeout(function () { gravarRascunho(form); contar(); }, 0); });
 
     // ---- erros por campo
     function campoErro(campo) { return form.querySelector("#" + campo.id + "-erro"); }
@@ -179,6 +222,9 @@
     }
 
     function pronto() {
+      enviado = true;
+      clearTimeout(adia);
+      apagarRascunho();
       form.hidden = true;
       obrigado.hidden = false;
       obrigado.focus();
