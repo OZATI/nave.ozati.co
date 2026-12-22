@@ -137,3 +137,25 @@
   addEventListener("scroll", acerta, { passive: true });
   new MutationObserver(acerta).observe(header, { attributes: true, attributeFilter: ["class"] });
 })();
+
+/* Sacolinha no topo (22/12): conta os itens guardados em nave_sacolinha (localStorage, formato em nave-sacolinha.js)
+   e mostra o botão quando há algo nela ou quando a página tem o que adicionar. Sem JS o botão fica escondido.
+   O número vai no atributo data-n, nunca como texto: a troca de idioma compara os textos do topo. */
+(() => {
+  const botoes = document.querySelectorAll("[data-sac-topo]");
+  if (!botoes.length) return;
+  const mostrar = () => {
+    let n = 0;
+    try { n = JSON.parse(localStorage.getItem("nave_sacolinha") || "null")?.itens?.length || 0; } catch (_) {}
+    if (window.naveSacolinha) n = window.naveSacolinha.itens().length;
+    const aqui = !!document.querySelector("[data-sac-item]");
+    for (const b of botoes) {
+      b.querySelector("[data-n]").dataset.n = n;
+      b.hidden = !n && !aqui;
+    }
+  };
+  mostrar();
+  document.addEventListener("nave:sacolinha", mostrar);
+  addEventListener("storage", (e) => { if (!e.key || e.key === "nave_sacolinha") mostrar(); });
+  addEventListener("pageshow", (e) => { if (e.persisted) mostrar(); });
+})();

@@ -16,7 +16,7 @@ Este arquivo é a versão de rascunho da maquete (09/12/2026): endereços e text
 ## Páginas principais
 
 - [Início](https://nave.ozati.co/): o que é a NAVE, a tripulação, como a nave funciona, plano de voo e perguntas frequentes.
-- [Mapa da tripulação](https://nave.ozati.co/agentes/): astronautas organizados por área (atrair, vender, atender, produzir, operar, controlar, construir, ciência e saúde), com a página de cada um.
+- [Mapa da tripulação](https://nave.ozati.co/agentes/): astronautas organizados por área (atrair, vender, atender, produzir, operar, controlar, engenharia, comando, ciência e saúde), com a página de cada um.
 - [Contato](https://nave.ozati.co/contato/): formulário para contar a tarefa que mais toma tempo da equipe.
 - [English version](https://nave.ozati.co/en/): home in English. Crew map: https://nave.ozati.co/en/agents/
 

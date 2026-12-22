@@ -141,7 +141,7 @@
     janela.addEventListener("close", () => a.focus());
   }
 
-  // Aviso de copiado: o da caixa do botão (data-copiar-zona, ex.: "Adicionar o time todo" no mapa) ou, sem caixa,
+  // Aviso de copiado: o da caixa do botão (data-copiar-zona, ex.: "Instalar o time todo" no mapa) ou, sem caixa,
   // o da página (caixa Instalar do astronauta). Esvazia antes de escrever para o leitor de tela falar de novo a cada clique.
   const avisoPagina = $("[data-copiar-aviso]");
   for (const b of $$("[data-copiar]")) {

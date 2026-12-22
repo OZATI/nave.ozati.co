@@ -22,7 +22,7 @@
   .ag-orbita ul { margin: 0; padding: 0; list-style: none; }
   .ag-orb-centro { margin: 0 0 var(--espaco-4); color: var(--cor-texto-suave); font-size: var(--texto-apoio); text-align: center; }
   .ag-orb-centro strong { color: var(--cor-texto); font-weight: var(--peso-semi); }
-  .ag-orbita ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--espaco-4) var(--espaco-2); }
+  .ag-orbita ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--espaco-4) var(--espaco-2); }
   .ag-orbita a { display: grid; justify-items: center; align-content: start; gap: var(--espaco-2); min-height: var(--alvo-toque); color: var(--cor-texto); font-size: var(--texto-legenda); font-weight: var(--peso-medio); line-height: 1.25; text-align: center; text-decoration: none; border-radius: var(--raio-cartao); }
   .ag-orb-av { display: grid; place-items: center; width: 4rem; height: 4rem; border: 2px solid var(--cor); border-radius: 50%; background: var(--cor-superficie); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
   .ag-orbita a:hover .ag-orb-av { transform: scale(1.08); }
