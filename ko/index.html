@@ -32,9 +32,9 @@
 <script src="../estilo/pacote/nave.92de987365.js" defer></script>
 <script>/* idioma da primeira visita: vai para a página pronta do idioma; nunca esconde a página */(function(){try{var d=document.documentElement,L=["pt-BR","en","es","fr","de","it","nl","pl","ru","tr","ar","he","ja","ko","th","zh-CN"];if(!/\/(index\.html)?$/.test(location.pathname))return;var q=new URLSearchParams(location.search),a=q.get("idioma");if(a){try{localStorage.setItem("nave_idioma",a)}catch(e){}}else if(d.lang==="pt-BR")try{a=localStorage.getItem("nave_idioma")}catch(e){}if(!a&&d.lang==="pt-BR"&&!/bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent)){var n=navigator.languages||[navigator.language];for(var i=0;i<n.length&&!a;i++){var b=String(n[i]).toLowerCase().split("-")[0];a=b==="zh"?"zh-CN":b==="iw"?"he":b==="pt"?"pt-BR":L.indexOf(b)>0?b:null}}if(!a||a===d.lang||L.indexOf(a)<0)return;var l=document.querySelector('link[rel="alternate"][hreflang="'+a+'"]');if(!l)return;q.delete("idioma");var s=q.toString();location.replace(l.href+(s?"?"+s:"")+location.hash)}catch(e){}})()</script>
 <style data-i18n-estilo>
-@font-face { font-family:"Nave Idioma"; src:url("../marca/fontes/nave-ko.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
-html:root { --fonte-texto: -apple-system, BlinkMacSystemFont, "Inter", "Nave Idioma", "Segoe UI", Roboto, sans-serif; }
-:where(h1, h2, h3, p, li, a, button) { word-break:keep-all; }
+  @font-face { font-family:"Nave Idioma"; src:url("../marca/fontes/nave-ko.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
+  html:root { --fonte-texto: -apple-system, BlinkMacSystemFont, "Inter", "Nave Idioma", "Segoe UI", Roboto, sans-serif; }
+  :where(h1, h2, h3, p, li, a, button) { word-break:keep-all; }
 </style>
 </head>
 <body>
