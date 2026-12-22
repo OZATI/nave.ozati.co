@@ -141,15 +141,22 @@
     janela.addEventListener("close", () => a.focus());
   }
 
-  const aviso = $("[data-copiar-aviso]");
+  // Aviso de copiado: o da caixa do botão (data-copiar-zona, ex.: "Adicionar o time todo" no mapa) ou, sem caixa,
+  // o da página (caixa Instalar do astronauta). Esvazia antes de escrever para o leitor de tela falar de novo a cada clique.
+  const avisoPagina = $("[data-copiar-aviso]");
   for (const b of $$("[data-copiar]")) {
     if (!navigator.clipboard) continue;
     b.hidden = false;
+    const zona = b.closest("[data-copiar-zona]");
+    const aviso = (zona && zona.querySelector("[data-copiar-aviso]")) || avisoPagina;
     b.addEventListener("click", async () => {
       const alvo = document.getElementById(b.dataset.copiar);
       try {
         await navigator.clipboard.writeText(alvo.textContent.trim());
-        if (aviso) aviso.textContent = b.dataset.copiado;
+        if (aviso) {
+          aviso.textContent = "";
+          setTimeout(() => { aviso.textContent = b.dataset.copiado; }, 60);
+        }
       } catch {
         // sem permissão: seleciona o texto para a pessoa copiar à mão
         const sel = getSelection();

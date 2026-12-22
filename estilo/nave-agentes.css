@@ -82,9 +82,26 @@
   .ag-col-guias a:hover { text-decoration-color: currentColor; }
   .ag-col-guias a:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 2px; border-radius: 4px; }
   .ag-col-guias .i { flex: none; width: 1.25rem; height: 1.25rem; }
+  
+  .ag-time { grid-column: 2; display: grid; justify-items: start; gap: var(--espaco-2); margin: var(--espaco-3) 0 0; }
+  .ag-time-b { display: inline-flex; align-items: center; gap: var(--espaco-2); min-height: var(--alvo-toque); text-align: start; }
+  .ag-time-b[hidden] { display: none; }
+  .ag-time-b .i { flex: none; }
+  .ag-time-l { margin: 0; color: var(--cor-texto-suave); font-size: var(--texto-legenda); line-height: 1.45; }
+  .ag-time-aviso { color: var(--cor-texto); font-weight: var(--peso-medio); }
+  .ag-time-det { justify-self: stretch; }
+  .ag-time-det summary { display: inline-flex; align-items: center; gap: var(--espaco-2); min-height: var(--alvo-toque); color: var(--cor-texto-suave); font-size: var(--texto-apoio); font-weight: var(--peso-medio); list-style: none; cursor: pointer; }
+  .ag-time-det summary::-webkit-details-marker { display: none; }
+  .ag-time-det summary:hover, .ag-time-det[open] summary { color: var(--cor-texto); }
+  .ag-time-det summary:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 2px; border-radius: 4px; }
+  .ag-time-det summary .i { flex: none; width: 1.25rem; height: 1.25rem; transition: transform var(--duracao-rapida) var(--curva-saida); }
+  .ag-time-det[open] summary .i { transform: rotate(45deg); }
+  .ag-time-prompt { max-height: min(24rem, 60vh); overflow: auto; padding: var(--espaco-3) var(--espaco-4); font-size: var(--texto-legenda); }
+  @media (prefers-reduced-motion: reduce) { .ag-time-det summary .i { transition: none; } }
   @media (min-width: 64rem) {
     .ag-col { grid-template-columns: 14rem minmax(0, 1fr); gap: var(--espaco-7); padding-block: var(--espaco-7); }
     .ag-col-topo { position: sticky; top: calc(var(--altura-barra) + var(--espaco-5)); padding-top: var(--espaco-4); }
+    .ag-col-topo:has(.ag-time-det[open]) { position: static; }
   }
   .ag-lista { display: grid; gap: var(--espaco-2); margin: 0; padding: 0; list-style: none; }
   @media (min-width: 40rem) { .ag-lista { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--espaco-3); } }
