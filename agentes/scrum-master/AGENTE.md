@@ -1,6 +1,6 @@
 ---
 nome: Scrum Master
-versao: 0.1.3
+versao: 0.1.4
 licenca: MIT
 idioma: pt-BR
 coluna: Construir
@@ -143,6 +143,7 @@ Para terminar, resumo em 5 linhas o que entendi e peço o seu ok.
 ## Versões
 | Versão | O que mudou |
 |---|---|
+| 0.1.4 | Skills quadro, resumo-diario e retro com pasta própria |
 | 0.1.3 | Referências estruturadas: base teórica (Scrum Guide, Manifesto Ágil, Kanban Guide), ferramentas, certificações CSM e PSM I, e quem faz o quê com PM e Tech Lead |
 | 0.1.2 | Minhas referências: livros que respaldam meu trabalho, conferidos na Open Library |
 | 0.1.1 | Meu modelo em qualquer fornecedor (nomes do OpenRouter) |

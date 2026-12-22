@@ -46,6 +46,10 @@ AddType image/svg+xml .svg
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # ---------- admin.ozati.co/nave/ é a oferta NAVE dentro do painel, não esta página
+  RewriteCond %{HTTP_HOST} ^admin\.ozati\.co$ [NC]
+  RewriteRule ^ /admin/index.php [L]
+
   # ---------- Mantidas do site antigo (repo OZATI/nave.ozati.co, .htaccess de 21/09)
   RewriteCond %{HTTP_HOST} ^nav\.ozati\.co$ [NC]
   RewriteRule ^(.*)$ https://nave.ozati.co/$1 [R=301,L]

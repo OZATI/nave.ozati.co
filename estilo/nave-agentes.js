@@ -3,6 +3,7 @@
    iniciar(raiz) roda de novo quando a troca de idioma (nave-idioma-vivo.js) põe um <main> novo na página. */
 (() => {
   let ioAnterior = null;
+  let largoAnterior = null;
   let atualizarRolos = () => {};
   addEventListener("load", () => atualizarRolos());
 
@@ -80,6 +81,30 @@
       if (conta) conta.textContent = termos.length ? conta.dataset.modelo.replace("{n}", achados).replace("{t}", cards.length) : contaInicial;
     };
     campo.addEventListener("input", filtrar);
+  }
+
+  // título do mapa, para o resultado do filtro aparecer colado nela. Em tela larga (96rem) volta ao trilho lateral.
+  if (largoAnterior) largoAnterior.mq.removeEventListener("change", largoAnterior.fn);
+  largoAnterior = null;
+  const topoMapa = $(".ag-mapa-topo");
+  const miolo = $(".ag-trilho-miolo");
+  if (campo && topoMapa && miolo) {
+    const bloco = document.createElement("div");
+    bloco.className = "ag-busca-bloco";
+    busca.before(bloco);
+    bloco.append(busca);
+    if (conta) bloco.append(conta);
+    const largo = matchMedia("(min-width: 96rem)");
+    const posicionar = () => {
+      const alvo = largo.matches ? miolo : topoMapa;
+      if (bloco.parentElement === alvo) return;
+      const comFoco = document.activeElement === campo;
+      if (largo.matches) miolo.prepend(bloco); else topoMapa.append(bloco);
+      if (comFoco) campo.focus({ preventScroll: true });
+    };
+    posicionar();
+    largo.addEventListener("change", posicionar);
+    largoAnterior = { mq: largo, fn: posicionar };
   }
 
   // Índice do trilho lateral (só aparece em tela larga): marca a parte da página que está na tela.

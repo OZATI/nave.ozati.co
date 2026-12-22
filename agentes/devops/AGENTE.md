@@ -1,6 +1,6 @@
 ---
 nome: DevOps
-versao: 0.1.1
+versao: 0.1.2
 licenca: MIT
 idioma: pt-BR
 coluna: Construir
@@ -157,5 +157,6 @@ Para terminar, resumo em 5 linhas o que entendi e peço o seu ok.
 ## Versões
 | Versão | O que mudou |
 |---|---|
+| 0.1.2 | Skills mapear-infra, infra-como-codigo, observabilidade, metricas-dora e incidente-e-postmortem com pasta própria |
 | 0.1.1 | Skills github-estrutura |
 | 0.1.0 | Primeira versão; livros e documentação de referência; modelo de nível médio |

@@ -347,6 +347,9 @@
   .ag-trilho-miolo { display: grid; gap: var(--espaco-2); }
   .ag-conta { margin: 0; color: var(--cor-texto-apagado); font-size: var(--texto-legenda); font-variant-numeric: tabular-nums; }
   .ag-indice { display: none; }
+  
+  .ag-busca-bloco { display: grid; gap: var(--espaco-2); }
+  @media (max-width: 95.99rem) { .ag-trilho:not(:has(.ag-busca, .ag-conta)) { display: none; } }
   .section.ag-agente { padding-bottom: var(--espaco-secao); }
 
   @media (min-width: 80rem) {
@@ -359,7 +362,7 @@
     .ag-trilho { padding-top: var(--espaco-6); }
     .ag-trilho-miolo { position: sticky; top: calc(var(--altura-barra) + var(--espaco-5)); gap: var(--espaco-5); }
     .ag-trilho .ag-busca { max-width: none; }
-    .ag-conta { margin-top: calc(-1 * var(--espaco-3)); }
+    .ag-trilho-miolo > .ag-conta { margin-top: calc(-1 * var(--espaco-3)); }
     .ag-indice { display: block; padding-top: var(--espaco-5); border-top: var(--linha); }
     .ag-indice-t { margin: 0 0 var(--espaco-2); color: var(--cor-texto-apagado); font-size: var(--texto-legenda); font-weight: var(--peso-medio); }
     .ag-indice ol { display: grid; margin: 0; padding: 0; list-style: none; }

@@ -1,6 +1,6 @@
 ---
 nome: UX
-versao: 0.1.0
+versao: 0.2.0
 licenca: MIT
 idioma: pt-BR
 coluna: Construir
@@ -20,6 +20,7 @@ skills:
   - paleta-de-cores
   - hierarquia-de-texto
   - teste-com-usuario
+  - secao-hero
 ferramentas:
   - Navegador integrado para ver a tela real
   - Figma ou o arquivo de design que o cliente já tem
@@ -80,6 +81,7 @@ Lista conferida no OpenRouter em 09/12/2026; preços e atualização em `../../g
 | paleta-de-cores | Monta e confere a paleta e o contraste | Marca nova ou tela com cor confusa |
 | hierarquia-de-texto | Organiza títulos, tamanhos e espaços | Tela com muito texto |
 | teste-com-usuario | Roteiro de teste curto com 5 pessoas | Antes de lançar |
+| secao-hero | Escolhe a estrutura da primeira tela (11 opções), escreve o texto e confere acessibilidade e velocidade | Site novo, topo que não converte, referência de hero recebida |
 
 ## Minhas ferramentas
 | Preciso de | Uso primeiro | Se não tiver |
@@ -156,4 +158,6 @@ Para terminar, resumo em 5 linhas o que entendi e peço o seu ok.
 ## Versões
 | Versão | O que mudou |
 |---|---|
+| 0.2.0 | Skill secao-hero: catálogo de 11 estruturas de hero, texto e prova, técnico e acessível, script de conferência |
+| 0.1.1 | Skills heuristicas, acessibilidade-wcag, paleta-de-cores, hierarquia-de-texto e teste-com-usuario com pasta própria |
 | 0.1.0 | Primeira versão; livros e documentação de referência; modelo de nível médio |

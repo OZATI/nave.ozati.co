@@ -77,6 +77,8 @@ A economia de tokens é a última de uma família pequena. Cada parte pode virar
 | economia-de-tokens (esta) | Escolhe o mais barato da lista, aplica ferramentas e hábitos | `ECONOMIA-RELATORIO.md` |
 | medir-e-reverter | Compara antes e depois e desfaz troca que piorou | linha "mantido" ou "revertido" no relatório |
 
+Para escolher o modelo de uma **tarefa** (não de um agente) e rodar em lote pela metade do preço, use a skill `modelos-assincronos`.
+
 Hoje as cinco partes rodam juntas dentro desta skill, nos passos acima. Separe só quando uma delas ficar grande.
 
 ## Tabela de níveis por fornecedor

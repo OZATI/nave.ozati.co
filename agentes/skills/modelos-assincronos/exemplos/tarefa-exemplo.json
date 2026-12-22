@@ -1,0 +1,15 @@
+{
+  "nome": "Classificar comentários do último mês (exemplo fictício)",
+  "nivel": "simples",
+  "categoria": "texto",
+  "pedidos": 3000,
+  "tokens_entrada_por_pedido": 400,
+  "tokens_saida_por_pedido": 60,
+  "alguem_espera": false,
+  "prazo_horas": 48,
+  "entrada": ["texto"],
+  "sem_retencao": false,
+  "busca_web": false,
+  "limite_usd": 5,
+  "observacoes": "Números de exemplo; tamanho médio por comentário falta confirmar no piloto."
+}
