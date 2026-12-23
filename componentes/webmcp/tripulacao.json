@@ -20,7 +20,7 @@
    },
    "sobre": {
     "pt": "Do interesse ao pedido fechado.",
-    "en": "From interest to a closed order."
+    "en": "From interest to a closed sale."
    }
   },
   {
@@ -42,7 +42,7 @@
    },
    "sobre": {
     "pt": "Vídeo, imagem e peças prontas para postar.",
-    "en": "Video, images and assets ready to post."
+    "en": "Videos, images and graphics ready to post."
    }
   },
   {
@@ -75,7 +75,7 @@
    },
    "sobre": {
     "pt": "Um time de dev completo: do plano ao ar, cada um no modelo certo para gastar menos.",
-    "en": "A full dev team: from plan to launch, each on the right model to spend less."
+    "en": "A full dev team: from plan to launch, each on the right AI model to keep costs down."
    }
   },
   {
@@ -85,8 +85,8 @@
     "en": "Command (C-Level)"
    },
    "sobre": {
-    "pt": "A diretoria da empresa: números, cenários e regras em ordem.",
-    "en": "Your leadership: numbers, scenarios and rules in order."
+    "pt": "Apoio à diretoria: números, cenários e regras em ordem.",
+    "en": "Support for your leadership: numbers, scenarios and rules in order."
    }
   },
   {
@@ -296,7 +296,7 @@
    },
    "linha": {
     "pt": "Recebe o lead novo e faz as perguntas de sempre. Depois marca a reunião ou passa para Vendas.",
-    "en": "Welcomes new leads and asks the usual questions. Then books the meeting or hands over to Sales."
+    "en": "Welcomes new leads and asks the qualifying questions. Then books the meeting or hands over to Sales."
    },
    "versao": null,
    "pagina": null
@@ -338,7 +338,7 @@
    },
    "linha": {
     "pt": "Volta a falar com quem não comprou. Só manda mensagem com permissão e com o seu ok.",
-    "en": "Gets back to people who didn't buy. Only sends messages with permission and your OK."
+    "en": "Follows up with people who didn't buy. Only sends messages with permission and your OK."
    },
    "versao": null,
    "pagina": null
@@ -365,8 +365,8 @@
     "en": "Support"
    },
    "linha": {
-    "pt": "Atende no WhatsApp e no site: dúvidas, pedidos e status. Passa para uma pessoa quando precisa.",
-    "en": "Helps customers on WhatsApp and your site: questions, orders and status. Hands off to a person when needed."
+    "pt": "Prepara respostas para os clientes: dúvidas, pedidos e status. Passa para uma pessoa quando precisa.",
+    "en": "Drafts replies to customers: questions, orders and status. Hands off to a person when needed."
    },
    "versao": null,
    "pagina": null
@@ -553,7 +553,7 @@
    },
    "linha": {
     "pt": "Cria peças, identidade visual e telas, no kit de marca do time de vídeo.",
-    "en": "Creates assets, visual identity and screens, on the same brand kit the video team uses."
+    "en": "Creates graphics, visual identity and screens, using the same brand kit as the video team."
    },
    "versao": null,
    "pagina": null
@@ -580,8 +580,8 @@
     "en": "Wiki"
    },
    "linha": {
-    "pt": "A base de conhecimento da empresa em grafo, sobre Notion, Obsidian, nuvem ou servidor local.",
-    "en": "Your company's knowledge base as a graph, on Notion, Obsidian, the cloud or a local server."
+    "pt": "A base de conhecimento da empresa com notas ligadas entre si, no Notion, no Obsidian, na nuvem ou em servidor local.",
+    "en": "Your company's knowledge base, with linked notes, on Notion, Obsidian, the cloud or a local server."
    },
    "versao": null,
    "pagina": null
@@ -1979,8 +1979,8 @@
     "en": "Physiotherapy"
    },
    "linha": {
-    "pt": "Apoia o fisioterapeuta: avaliação, evolução e exercícios de casa pelos dados do aparelho do paciente. Diagnóstico e plano são do fisioterapeuta.",
-    "en": "Supports the physiotherapist: assessment, progress and home exercises through the patient's device data. Diagnosis and plan are the physiotherapist's call."
+    "pt": "Apoia o fisioterapeuta: avaliação, evolução e exercícios de casa com os dados do aparelho do paciente. Diagnóstico e plano são do fisioterapeuta.",
+    "en": "Supports the physiotherapist: assessment, progress and home exercises, using data from the patient's device. Diagnosis and plan are the physiotherapist's call."
    },
    "versao": "0.1.2",
    "pagina": {
@@ -1989,7 +1989,7 @@
    },
    "resumo": {
     "pt": "Apoio o fisioterapeuta: organizo avaliação e evolução, acompanho os exercícios de casa pelos dados do aparelho do paciente e busco evidência. Diagnóstico cinético-funcional e plano de tratamento são do fisioterapeuta.",
-    "en": "I support the physiotherapist: I organize assessments and progress notes, follow home exercises through the patient's device data and look up evidence. Functional movement diagnosis and the treatment plan are the physiotherapist's call."
+    "en": "I support the physiotherapist: I organize assessments and progress notes, follow home exercises, using data from the patient's device and look up evidence. Functional movement diagnosis and the treatment plan are the physiotherapist's call."
    },
    "skills": {
     "nossas": [],
@@ -2071,7 +2071,7 @@
    "coluna": "saude",
    "nome": {
     "pt": "Educação Física",
-    "en": "Physical Education"
+    "en": "Fitness"
    },
    "linha": {
     "pt": "Apoia o profissional de educação física e o personal: dados de treino e recuperação e periodização. Quem prescreve o treino é o profissional.",

@@ -92,12 +92,16 @@
     return true;
   }
 
+  // com 2 equipes ou mais o Orquestrador entra junto: vai na lista, no resumo, no WhatsApp e no pedido, mas não é guardado
+  const comOrq = (l, d) => (l.filter((i) => i.startsWith("equipe:")).length > 1 && d.itens[ORQ] && !dentro(l, d).has(ORQ) ? [...l, ORQ] : l);
+
   function linha(item, d, acao) {
     const x = d.itens[item];
     const li = cria("li", "sac-item");
     li.style.setProperty("--cor", x.c);
     const txt = cria("div", "sac-item-t");
-    txt.append(cria("span", "sac-item-n", x.n), cria("span", "sac-item-l", item.startsWith("equipe:") ? d.t.tipo_e : d.t.tipo_a));
+    txt.append(cria("span", "sac-item-n", x.n), cria("span", "sac-item-l", (item.startsWith("equipe:") ? d.t.tipo_e : d.t.tipo_a) + (acao ? "" : ` · ${d.t.junto}`)));
+    if (!acao) { li.append(txt); return li; } // entrou junto: não tem o que tirar
     const b = cria("button", acao === "por" ? "button button-secondary button-compact" : "button-icon");
     b.type = "button";
     b.dataset[acao === "por" ? "sacPor" : "sacTirar"] = item;
@@ -129,21 +133,22 @@
     if (l.length < ler().length) return gravar(l); // slug que saiu do mapa: some da lista e do contador (e redesenha)
     $("[data-sac-vazio]", p).hidden = l.length > 0;
     $("[data-sac-cheio]", p).hidden = !l.length;
-    $("[data-sac-lista]", p).replaceChildren(...l.map((i) => linha(i, d, "tirar")));
+    const todos = comOrq(l, d);
+    $("[data-sac-lista]", p).replaceChildren(...todos.map((i) => linha(i, d, l.includes(i) && "tirar")));
     const notas = [];
     for (const i of l) {
       const e = l.find((q) => d.itens[q].m?.includes(i));
       if (e) notas.push(troca(d.t.ja, { n: d.itens[i].n, e: d.itens[e].n }));
     }
-    if (l.filter((i) => i.startsWith("equipe:")).length > 1 && !l.includes(ORQ)) notas.push(d.t.orq);
+    if (todos !== l) notas.push(d.t.orq);
     const nota = $("[data-sac-nota]", p);
     nota.hidden = !notas.length;
     nota.textContent = notas.join(" ");
     const s = sugestoes(l, d);
     $("[data-sac-comb]", p).hidden = !s.length;
     $("[data-sac-comb-lista]", p).replaceChildren(...s.map((i) => linha(i, d, "por")));
-    for (const ul of $$("[data-sac-resumo]", p)) ul.replaceChildren(...l.map((i) => cria("li", "", d.itens[i].n)));
-    const nomes = l.map((i) => `- ${i.startsWith("equipe:") ? d.t.tipo_e : d.t.tipo_a}: ${d.itens[i].n}`);
+    for (const ul of $$("[data-sac-resumo]", p)) ul.replaceChildren(...todos.map((i) => cria("li", "", d.itens[i].n)));
+    const nomes = todos.map((i) => `- ${i.startsWith("equipe:") ? d.t.tipo_e : d.t.tipo_a}: ${d.itens[i].n}`);
     const wa = $("[data-sac-wa]", p);
     wa.href = wa.href.split("?")[0] + "?text=" + encodeURIComponent([d.t.wa, ...nomes].join("\n"));
   }
@@ -222,7 +227,7 @@
 
     const corpo = {
       nome: valor(f, "nome"), email: valor(f, "email"), empresa: valor(f, "empresa"),
-      itens: itens.map((i) => { const [tipo, slug] = i.split(":"); return { tipo, slug }; }),
+      itens: comOrq(itens, d).slice(0, MAX).map((i) => { const [tipo, slug] = i.split(":"); return { tipo, slug }; }),
       idioma: document.documentElement.lang === "en" ? "en" : "pt-BR", origem: "agentes", site: f.elements.site.value,
     };
     if (valor(f, "whatsapp")) corpo.whatsapp = valor(f, "whatsapp");

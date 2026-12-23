@@ -1307,6 +1307,11 @@
     .topo-acoes:has(.sac-topo-b:not([hidden])) { gap: var(--espaco-1); }
     .topo-acoes:has(.sac-topo-b:not([hidden])) .seletor-idioma > summary > span:not(.si-oculto) { display: none; }
   }
+  @media (max-width: 340px) {   
+    .topo-acoes:has(.sac-topo-b:not([hidden])) { gap: 0; }
+    .site-header:not(.slim) .site-bar { padding-inline: 0; }
+    .site-header.slim .site-bar.site-bar { padding-inline: 4px; }
+  }
   @media (width < 48rem) {
     .site-header.slim { padding-top: 0; }
     .site-header.slim .site-bar {
