@@ -1,14 +1,11 @@
-/* Mural "Você não está sozinho nisso" (seção #vozes): as frases sobem devagar, em laço.
-   Duplica a lista para o laço não ter emenda; a cópia fica escondida do leitor de tela e fora do Tab (inert).
-   Não anda: sem JS, com "menos movimento" no sistema ou com carga leve. Aí o mural fica parado e inteiro.
-   Liga só depois que a pessoa mexe na página e a seção chega perto da vista. Para: com o botão Pausar, no hover, no foco do teclado e quando a seção sai da tela. */
+
 (() => {
   const sec = document.getElementById("vozes");
   const janela = sec?.querySelector(".vozes-janela");
   const trilho = janela?.querySelector(".vozes-trilho");
   const lista = trilho?.querySelector(".vozes-mural");
   const botao = sec?.querySelector(".vozes-pausa");
-  if (!lista || !botao) return;
+  if (!lista) return;
   const menos = matchMedia("(prefers-reduced-motion: reduce)");
   if (menos.matches || document.documentElement.dataset.carga === "leve") return;
 
@@ -36,7 +33,7 @@
     copiar();
     medir.observe(lista);
     sec.classList.add("anda");
-    botao.hidden = false;
+    if (botao) botao.hidden = false;
     new IntersectionObserver(([v]) => sec.classList.toggle("fora", !v.isIntersecting)).observe(janela);
     // o i18n troca os textos só da lista original: refaz a cópia no idioma novo
     document.addEventListener("nave:idioma", copiar);
@@ -46,7 +43,7 @@
   const GATILHOS = ["scroll", "pointerdown", "keydown", "wheel", "touchstart"];
   for (const t of GATILHOS) addEventListener(t, mexeu, { passive: true });
 
-  botao.addEventListener("click", () => {
+  botao?.addEventListener("click", () => {
     const parado = sec.classList.toggle("parado");
     botao.querySelector("use")?.setAttribute("href", parado ? "#i-tocar" : "#i-pausa");
   });
@@ -65,6 +62,6 @@
     ligar.disconnect();
     sec.classList.remove("anda");
     copia?.remove();
-    botao.hidden = true;
+    if (botao) botao.hidden = true;
   });
 })();

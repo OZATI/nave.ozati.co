@@ -1,0 +1,35 @@
+
+@layer page {
+  
+  .sk-capa {
+    flex: none; display: grid; place-items: center; inline-size: 5.5rem; aspect-ratio: 1;
+    border: var(--linha); border-radius: var(--raio-cartao);
+    background:
+      radial-gradient(90% 90% at 30% 20%, color-mix(in oklab, var(--cor, var(--cor-acao)) 28%, transparent), transparent 70%),
+      color-mix(in oklab, var(--cor, var(--cor-acao)) 10%, var(--cor-superficie));
+  }
+  .sk-capa--comum { --cor: var(--cor-acao); color: var(--cor-acao); }
+  .sk-capa--comum .i { inline-size: 2rem; block-size: 2rem; }
+  @media (max-width: 26rem) { .sk-capa { inline-size: 4.5rem; } }
+
+  .sk-meta { font-variant-numeric: tabular-nums; }
+  .lv-txt .sk-st { justify-self: start; margin: var(--espaco-1) 0 0; }
+  .sk-faz { margin: 0; color: var(--cor-texto); font-size: var(--texto-apoio); line-height: 1.5; }
+  .sk-area-l { margin: calc(-1 * var(--espaco-2)) 0 var(--espaco-4); }
+  
+  .ct-quem { margin-top: auto; }
+  .ct-quem-t { display: block; margin-bottom: var(--espaco-1); color: var(--cor-texto-apagado); font-size: var(--texto-legenda); font-weight: var(--peso-medio); }
+  .ct-quem ul { display: flex; flex-wrap: wrap; gap: var(--espaco-1) var(--espaco-2); margin: 0; padding: 0; list-style: none; }
+  .ct-quem a { display: inline-flex; align-items: center; min-height: var(--alvo-toque); padding: 0 var(--espaco-3); border: var(--linha); border-radius: var(--raio-controle); color: var(--cor-texto); font-size: var(--texto-legenda); text-decoration: none; }
+  .ct-quem a:hover { border-color: var(--cor-linha-forte); }
+  .ct-quem + .lv-links { margin-top: 0; }
+  .visually-hidden + .i { margin-inline-start: 0; }
+  .lv-tit a { color: var(--cor-texto); text-decoration: none; }
+  .lv-tit a:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+  
+  @media (min-width: 64rem) { .sk-com-faixa { grid-template-columns: minmax(0, 1fr) auto; } }
+  .sk-com-grade { margin-top: var(--espaco-5); }
+  .sk-com .lv-fonte-t a { color: var(--cor-texto); }
+  .sk-com .ct-fora { margin-inline-start: var(--espaco-1); color: var(--cor-texto-apagado); }
+}

@@ -6,8 +6,8 @@
     background: var(--cor-superficie);
     color: var(--cor-texto-suave);
     border-top: var(--linha);
-    border-bottom-left-radius: var(--raio-cartao, 28px);
-    border-bottom-right-radius: var(--raio-cartao, 28px);
+    border-top-left-radius: var(--raio-cartao, 28px);
+    border-top-right-radius: var(--raio-cartao, 28px);
     padding-block: clamp(4rem, 7vw, 6.5rem) clamp(2rem, 4vw, 3.5rem);
     font-size: var(--texto-apoio, 0.875rem);
     z-index: 3;

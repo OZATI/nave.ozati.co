@@ -1,6 +1,6 @@
 ---
 nome: QA
-versao: 0.1.2
+versao: 0.1.3
 licenca: MIT
 idioma: pt-BR
 coluna: Construir
@@ -128,6 +128,7 @@ Para terminar, resumo em 5 linhas o que entendi e peço o seu ok.
 ## Versões
 | Versão | O que mudou |
 |---|---|
+| 0.1.3 | Skills bateria, teste-tela e relato-bug com pasta própria |
 | 0.1.2 | Minhas referências: livros que respaldam meu trabalho, conferidos na Open Library |
 | 0.1.1 | Meu modelo em qualquer fornecedor (nomes do OpenRouter) |
 | 0.1.0 | Primeira versão; time de dev dividido em astronautas; preset de modelo por nível |

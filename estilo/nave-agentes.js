@@ -3,6 +3,7 @@
    iniciar(raiz) roda de novo quando a troca de idioma (nave-idioma-vivo.js) põe um <main> novo na página. */
 (() => {
   let ioAnterior = null;
+  let largoAnterior = null;
   let atualizarRolos = () => {};
   addEventListener("load", () => atualizarRolos());
 
@@ -82,6 +83,30 @@
     campo.addEventListener("input", filtrar);
   }
 
+  // título do mapa, para o resultado do filtro aparecer colado nela. Em tela larga (96rem) volta ao trilho lateral.
+  if (largoAnterior) largoAnterior.mq.removeEventListener("change", largoAnterior.fn);
+  largoAnterior = null;
+  const topoMapa = $(".ag-mapa-topo");
+  const miolo = $(".ag-trilho-miolo");
+  if (campo && topoMapa && miolo) {
+    const bloco = document.createElement("div");
+    bloco.className = "ag-busca-bloco";
+    busca.before(bloco);
+    bloco.append(busca);
+    if (conta) bloco.append(conta);
+    const largo = matchMedia("(min-width: 96rem)");
+    const posicionar = () => {
+      const alvo = largo.matches ? miolo : topoMapa;
+      if (bloco.parentElement === alvo) return;
+      const comFoco = document.activeElement === campo;
+      if (largo.matches) miolo.prepend(bloco); else topoMapa.append(bloco);
+      if (comFoco) campo.focus({ preventScroll: true });
+    };
+    posicionar();
+    largo.addEventListener("change", posicionar);
+    largoAnterior = { mq: largo, fn: posicionar };
+  }
+
   // Índice do trilho lateral (só aparece em tela larga): marca a parte da página que está na tela.
   if (ioAnterior) ioAnterior.disconnect();
   const links = $$(".ag-indice a[href^='#']");
@@ -116,15 +141,22 @@
     janela.addEventListener("close", () => a.focus());
   }
 
-  const aviso = $("[data-copiar-aviso]");
+  // Aviso de copiado: o da caixa do botão (data-copiar-zona, ex.: "Instalar o time todo" no mapa) ou, sem caixa,
+  // o da página (caixa Instalar do astronauta). Esvazia antes de escrever para o leitor de tela falar de novo a cada clique.
+  const avisoPagina = $("[data-copiar-aviso]");
   for (const b of $$("[data-copiar]")) {
     if (!navigator.clipboard) continue;
     b.hidden = false;
+    const zona = b.closest("[data-copiar-zona]");
+    const aviso = (zona && zona.querySelector("[data-copiar-aviso]")) || avisoPagina;
     b.addEventListener("click", async () => {
       const alvo = document.getElementById(b.dataset.copiar);
       try {
         await navigator.clipboard.writeText(alvo.textContent.trim());
-        if (aviso) aviso.textContent = b.dataset.copiado;
+        if (aviso) {
+          aviso.textContent = "";
+          setTimeout(() => { aviso.textContent = b.dataset.copiado; }, 60);
+        }
       } catch {
         // sem permissão: seleciona o texto para a pessoa copiar à mão
         const sel = getSelection();

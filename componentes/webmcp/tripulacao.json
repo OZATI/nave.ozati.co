@@ -20,7 +20,7 @@
    },
    "sobre": {
     "pt": "Do interesse ao pedido fechado.",
-    "en": "From interest to a closed order."
+    "en": "From interest to a closed sale."
    }
   },
   {
@@ -42,7 +42,7 @@
    },
    "sobre": {
     "pt": "Vídeo, imagem e peças prontas para postar.",
-    "en": "Video, images and assets ready to post."
+    "en": "Videos, images and graphics ready to post."
    }
   },
   {
@@ -68,14 +68,25 @@
    }
   },
   {
-   "id": "construir",
+   "id": "engenharia",
    "nome": {
-    "pt": "Construir",
-    "en": "Build"
+    "pt": "Engenharia",
+    "en": "Engineering"
    },
    "sobre": {
     "pt": "Um time de dev completo: do plano ao ar, cada um no modelo certo para gastar menos.",
-    "en": "A full dev team: from plan to launch, each on the right model to spend less."
+    "en": "A full dev team: from plan to launch, each on the right AI model to keep costs down."
+   }
+  },
+  {
+   "id": "comando",
+   "nome": {
+    "pt": "Comando (C-Level)",
+    "en": "Command (C-Level)"
+   },
+   "sobre": {
+    "pt": "Apoio à diretoria: números, cenários e regras em ordem.",
+    "en": "Support for your leadership: numbers, scenarios and rules in order."
    }
   },
   {
@@ -277,6 +288,20 @@
    "pagina": null
   },
   {
+   "id": "sdr",
+   "coluna": "vender",
+   "nome": {
+    "pt": "SDR",
+    "en": "SDR"
+   },
+   "linha": {
+    "pt": "Recebe o lead novo e faz as perguntas de sempre. Depois marca a reunião ou passa para Vendas.",
+    "en": "Welcomes new leads and asks the qualifying questions. Then books the meeting or hands over to Sales."
+   },
+   "versao": null,
+   "pagina": null
+  },
+  {
    "id": "vendas",
    "coluna": "vender",
    "nome": {
@@ -305,6 +330,20 @@
    "pagina": null
   },
   {
+   "id": "remarketing",
+   "coluna": "vender",
+   "nome": {
+    "pt": "Remarketing",
+    "en": "Remarketing"
+   },
+   "linha": {
+    "pt": "Volta a falar com quem não comprou. Só manda mensagem com permissão e com o seu ok.",
+    "en": "Follows up with people who didn't buy. Only sends messages with permission and your OK."
+   },
+   "versao": null,
+   "pagina": null
+  },
+  {
    "id": "marketplace",
    "coluna": "vender",
    "nome": {
@@ -326,8 +365,8 @@
     "en": "Support"
    },
    "linha": {
-    "pt": "Responde as dúvidas da equipe sobre produtos e regras. Prepara respostas para clientes. Passa para uma pessoa quando precisa.",
-    "en": "Answers team questions about products and policies. Drafts replies to customers. Hands off to a person when needed."
+    "pt": "Prepara respostas para os clientes: dúvidas, pedidos e status. Passa para uma pessoa quando precisa.",
+    "en": "Drafts replies to customers: questions, orders and status. Hands off to a person when needed."
    },
    "versao": null,
    "pagina": null
@@ -357,7 +396,7 @@
     "pt": "Transforma material bruto, roteiro ou página em vídeo pronto para postar: Reels, TikTok, Shorts e anúncio.",
     "en": "Turns raw footage, a script or a web page into a video ready to post: Reels, TikTok, Shorts and ads."
    },
-   "versao": "0.1.1",
+   "versao": "0.4.0",
    "pagina": {
     "pt": "agentes/editor-video/",
     "en": "en/agents/editor-video/"
@@ -367,7 +406,12 @@
     "en": "I turn raw footage, a script or a web page into a video ready to post (Reels, TikTok, Shorts, ads), on your computer or in the cloud."
    },
    "skills": {
-    "nossas": [],
+    "nossas": [
+     "organizar-projeto-video",
+     "espacos-na-nuvem",
+     "padroes-referencia",
+     "legendas-sincronizadas"
+    ],
     "comunidade": [
      {
       "name": {
@@ -421,6 +465,26 @@
     },
     {
      "nome": {
+      "pt": "faster-whisper (MIT), para legenda com tempo por palavra",
+      "en": "faster-whisper (MIT), para legenda com tempo por palavra"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "rembg com BiRefNet (MIT), para recortar a pessoa",
+      "en": "rembg com BiRefNet (MIT), para recortar a pessoa"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
+    },
+    {
+     "nome": {
       "pt": "Higgsfield",
       "en": "Higgsfield"
      },
@@ -457,6 +521,16 @@
      },
      "url": null,
      "mantem": null
+    },
+    {
+     "nome": {
+      "pt": "Google Drive e OneDrive",
+      "en": "Google Drive e OneDrive"
+     },
+     "camada": "bordo",
+     "para": null,
+     "url": null,
+     "mantem": null
     }
    ],
    "instalar": {
@@ -465,7 +539,9 @@
    },
    "combina": [
     "marketing",
-    "pesquisa"
+    "pesquisa",
+    "ux",
+    "ciencia"
    ]
   },
   {
@@ -476,22 +552,22 @@
     "en": "Designer"
    },
    "linha": {
-    "pt": "",
-    "en": ""
+    "pt": "Cria peças, identidade visual e telas, no kit de marca do time de vídeo.",
+    "en": "Creates graphics, visual identity and screens, using the same brand kit as the video team."
    },
    "versao": null,
    "pagina": null
   },
   {
-   "id": "erp",
+   "id": "operador",
    "coluna": "operar",
    "nome": {
-    "pt": "Operador de ERP",
-    "en": "ERP Operator"
+    "pt": "Operador de Sistemas",
+    "en": "Systems Operator"
    },
    "linha": {
-    "pt": "ERP sem API, como Bling e Tiny, pelo navegador e por mouse e teclado.",
-    "en": "ERPs without an API, such as Bling and Tiny, through the browser and mouse and keyboard."
+    "pt": "Opera os sistemas que a empresa já usa. Trabalha por conector, navegador ou mouse e teclado. Começa por ERP e estoque.",
+    "en": "Runs the systems your business already uses. Works through a connector, the browser or mouse and keyboard. Starts with ERP and inventory."
    },
    "versao": null,
    "pagina": null
@@ -504,8 +580,8 @@
     "en": "Wiki"
    },
    "linha": {
-    "pt": "A base de conhecimento da empresa em grafo, sobre Notion, Obsidian, nuvem ou servidor local.",
-    "en": "Your company's knowledge base as a graph, on Notion, Obsidian, the cloud or a local server."
+    "pt": "A base de conhecimento da empresa com notas ligadas entre si, no Notion, no Obsidian, na nuvem ou em servidor local.",
+    "en": "Your company's knowledge base, with linked notes, on Notion, Obsidian, the cloud or a local server."
    },
    "versao": null,
    "pagina": null
@@ -525,8 +601,36 @@
    "pagina": null
   },
   {
+   "id": "fiscal-brasil",
+   "coluna": "controlar",
+   "nome": {
+    "pt": "Fiscal Brasil",
+    "en": "Brazil Tax"
+   },
+   "linha": {
+    "pt": "Organiza tributos, notas e a mudança da Reforma Tributária. Quem assina é o seu contador.",
+    "en": "Organizes taxes, invoices and the Brazilian tax reform changes. Your accountant signs off."
+   },
+   "versao": null,
+   "pagina": null
+  },
+  {
+   "id": "fiscal-eua",
+   "coluna": "controlar",
+   "nome": {
+    "pt": "Fiscal EUA",
+    "en": "US Tax"
+   },
+   "linha": {
+    "pt": "Organiza o imposto federal e o de cada estado. Quem assina é o seu CPA, o contador de lá.",
+    "en": "Organizes federal tax and each state's tax. Your CPA signs off."
+   },
+   "versao": null,
+   "pagina": null
+  },
+  {
    "id": "product-manager",
-   "coluna": "construir",
+   "coluna": "engenharia",
    "nome": {
     "pt": "Product Manager",
     "en": "Product Manager"
@@ -614,7 +718,7 @@
   },
   {
    "id": "tech-lead",
-   "coluna": "construir",
+   "coluna": "engenharia",
    "nome": {
     "pt": "Tech Lead",
     "en": "Tech Lead"
@@ -623,7 +727,7 @@
     "pt": "Decide a arquitetura, quebra o projeto em tarefas pequenas e revisa o que é difícil.",
     "en": "Decides the architecture, breaks the project into small tasks and reviews the hard parts."
    },
-   "versao": "0.1.3",
+   "versao": "0.1.5",
    "pagina": {
     "pt": "agentes/tech-lead/",
     "en": "en/agents/tech-lead/"
@@ -638,7 +742,8 @@
      "adr",
      "revisao-risco",
      "github-estrutura",
-     "traducao-pt-en"
+     "traducao-pt-en",
+     "modelos-assincronos"
     ],
     "comunidade": []
    },
@@ -686,7 +791,7 @@
   },
   {
    "id": "scrum-master",
-   "coluna": "construir",
+   "coluna": "engenharia",
    "nome": {
     "pt": "Scrum Master",
     "en": "Scrum Master"
@@ -695,7 +800,7 @@
     "pt": "Cuida do quadro de tarefas, do ritmo e do que trava o time.",
     "en": "Looks after the task board, the pace and whatever is blocking the team."
    },
-   "versao": "0.1.3",
+   "versao": "0.1.4",
    "pagina": {
     "pt": "agentes/scrum-master/",
     "en": "en/agents/scrum-master/"
@@ -745,7 +850,7 @@
   },
   {
    "id": "ux",
-   "coluna": "construir",
+   "coluna": "engenharia",
    "nome": {
     "pt": "UX",
     "en": "UX"
@@ -754,7 +859,7 @@
     "pt": "Cuida de como a pessoa usa o produto: revisa telas, acessibilidade, cor e texto, e testa com gente de verdade.",
     "en": "Looks after how people use the product: reviews screens, accessibility, color and text, and tests with real people."
    },
-   "versao": "0.1.0",
+   "versao": "0.2.0",
    "pagina": {
     "pt": "agentes/ux/",
     "en": "en/agents/ux/"
@@ -769,7 +874,8 @@
      "acessibilidade-wcag",
      "paleta-de-cores",
      "hierarquia-de-texto",
-     "teste-com-usuario"
+     "teste-com-usuario",
+     "secao-hero"
     ],
     "comunidade": []
    },
@@ -808,7 +914,7 @@
   },
   {
    "id": "frontend",
-   "coluna": "construir",
+   "coluna": "engenharia",
    "nome": {
     "pt": "Frontend",
     "en": "Frontend"
@@ -817,7 +923,7 @@
     "pt": "Constrói as telas: páginas, formulários e componentes.",
     "en": "Builds the screens: pages, forms and components."
    },
-   "versao": "0.1.3",
+   "versao": "0.1.4",
    "pagina": {
     "pt": "agentes/frontend/",
     "en": "en/agents/frontend/"
@@ -869,7 +975,7 @@
   },
   {
    "id": "backend",
-   "coluna": "construir",
+   "coluna": "engenharia",
    "nome": {
     "pt": "Backend",
     "en": "Backend"
@@ -878,7 +984,7 @@
     "pt": "Constrói a parte de trás: conexões entre sistemas (APIs), banco de dados e regras de negócio.",
     "en": "Builds the back end: connections between systems (APIs), databases and business rules."
    },
-   "versao": "0.1.3",
+   "versao": "0.1.4",
    "pagina": {
     "pt": "agentes/backend/",
     "en": "en/agents/backend/"
@@ -930,7 +1036,7 @@
   },
   {
    "id": "full-stack",
-   "coluna": "construir",
+   "coluna": "engenharia",
    "nome": {
     "pt": "Full stack",
     "en": "Full stack"
@@ -939,7 +1045,7 @@
     "pt": "Faz a tarefa inteira, da tela ao banco, quando o projeto é pequeno.",
     "en": "Does the whole task, from screen to database, when the project is small."
    },
-   "versao": "0.1.3",
+   "versao": "0.1.4",
    "pagina": {
     "pt": "agentes/full-stack/",
     "en": "en/agents/full-stack/"
@@ -990,7 +1096,7 @@
   },
   {
    "id": "qa",
-   "coluna": "construir",
+   "coluna": "engenharia",
    "nome": {
     "pt": "QA",
     "en": "QA"
@@ -999,7 +1105,7 @@
     "pt": "Confere a qualidade: testes, teste de tela e checklist antes de entregar.",
     "en": "Checks quality: tests, screen checks and a checklist before delivery."
    },
-   "versao": "0.1.2",
+   "versao": "0.1.3",
    "pagina": {
     "pt": "agentes/qa/",
     "en": "en/agents/qa/"
@@ -1049,7 +1155,7 @@
   },
   {
    "id": "ci-cd",
-   "coluna": "construir",
+   "coluna": "engenharia",
    "nome": {
     "pt": "CI/CD",
     "en": "CI/CD"
@@ -1058,7 +1164,7 @@
     "pt": "Monta a esteira que testa e entrega cada mudança sozinha, com testes que simulam um usuário de verdade.",
     "en": "Builds the pipeline that tests and ships every change on its own, with tests that act like a real user."
    },
-   "versao": "0.1.1",
+   "versao": "0.1.2",
    "pagina": {
     "pt": "agentes/ci-cd/",
     "en": "en/agents/ci-cd/"
@@ -1113,7 +1219,7 @@
   },
   {
    "id": "devops",
-   "coluna": "construir",
+   "coluna": "engenharia",
    "nome": {
     "pt": "DevOps",
     "en": "DevOps"
@@ -1122,7 +1228,7 @@
     "pt": "Cuida do caminho entre o código e o usuário: servidores, contêineres, monitoramento e o plano para quando algo cai.",
     "en": "Looks after the path from code to user: servers, containers, monitoring and the plan for when something goes down."
    },
-   "versao": "0.1.1",
+   "versao": "0.1.2",
    "pagina": {
     "pt": "agentes/devops/",
     "en": "en/agents/devops/"
@@ -1177,7 +1283,7 @@
   },
   {
    "id": "deploy",
-   "coluna": "construir",
+   "coluna": "engenharia",
    "nome": {
     "pt": "Deploy",
     "en": "Deploy"
@@ -1186,7 +1292,7 @@
     "pt": "Coloca no ar (deploy) o que foi aprovado, com poucos comandos e um caminho de volta.",
     "en": "Puts approved work live (deploy), with few commands and a way back."
    },
-   "versao": "0.1.2",
+   "versao": "0.1.3",
    "pagina": {
     "pt": "agentes/deploy/",
     "en": "en/agents/deploy/"
@@ -1235,6 +1341,34 @@
    ]
   },
   {
+   "id": "cfo",
+   "coluna": "comando",
+   "nome": {
+    "pt": "CFO",
+    "en": "CFO"
+   },
+   "linha": {
+    "pt": "Planejamento financeiro, resultado do mês (DRE), caixa projetado e cenários para decidir.",
+    "en": "Financial planning, monthly results (P&L), cash forecast and scenarios to help you decide."
+   },
+   "versao": null,
+   "pagina": null
+  },
+  {
+   "id": "compliance",
+   "coluna": "comando",
+   "nome": {
+    "pt": "Compliance",
+    "en": "Compliance"
+   },
+   "linha": {
+    "pt": "Cuida de LGPD, políticas internas, prazos legais e fiscais e do registro de quem fez o quê.",
+    "en": "Looks after data privacy, internal policies, legal and tax deadlines, and the record of who did what."
+   },
+   "versao": null,
+   "pagina": null
+  },
+  {
    "id": "ciencia",
    "coluna": "saude",
    "nome": {
@@ -1245,17 +1379,19 @@
     "pt": "Lê estudos científicos e entrega um resumo com fonte, ano e força da evidência.",
     "en": "Reads scientific studies and delivers a summary with source, year and strength of evidence."
    },
-   "versao": "0.1.3",
+   "versao": "0.2.0",
    "pagina": {
     "pt": "agentes/ciencia/",
     "en": "en/agents/ciencia/"
    },
    "resumo": {
-    "pt": "Leio estudos científicos e entrego um resumo honesto, com fonte, ano e força da evidência. Sou a base de leitura dos outros astronautas de saúde.",
-    "en": "I read scientific studies and deliver an honest summary, with source, year and strength of evidence. I am the reading base for the other health crew members."
+    "pt": "Leio estudos científicos e entrego um resumo honesto, com fonte, ano e força da evidência. Sou a base de leitura dos outros astronautas de saúde e guardo o acervo de referências de saúde (vídeos, perfis e estudos) que a equipe estuda.",
+    "en": "Leio estudos científicos e entrego um resumo honesto, com fonte, ano e força da evidência. Sou a base de leitura dos outros astronautas de saúde e guardo o acervo de referências de saúde (vídeos, perfis e estudos) que a equipe estuda."
    },
    "skills": {
-    "nossas": [],
+    "nossas": [
+     "conteudo-de-saude-para-redes"
+    ],
     "comunidade": [
      {
       "name": {
@@ -1382,7 +1518,10 @@
     "nutricionista",
     "dentista",
     "clinica-medica",
-    "wiki"
+    "wiki",
+    "fisioterapia",
+    "educacao-fisica",
+    "editor-video"
    ]
   },
   {
@@ -1840,8 +1979,8 @@
     "en": "Physiotherapy"
    },
    "linha": {
-    "pt": "Apoia o fisioterapeuta: avaliação, evolução e exercícios de casa pelos dados do aparelho do paciente. Diagnóstico e plano são do fisioterapeuta.",
-    "en": "Supports the physiotherapist: assessment, progress and home exercises through the patient's device data. Diagnosis and plan are the physiotherapist's call."
+    "pt": "Apoia o fisioterapeuta: avaliação, evolução e exercícios de casa com os dados do aparelho do paciente. Diagnóstico e plano são do fisioterapeuta.",
+    "en": "Supports the physiotherapist: assessment, progress and home exercises, using data from the patient's device. Diagnosis and plan are the physiotherapist's call."
    },
    "versao": "0.1.2",
    "pagina": {
@@ -1850,7 +1989,7 @@
    },
    "resumo": {
     "pt": "Apoio o fisioterapeuta: organizo avaliação e evolução, acompanho os exercícios de casa pelos dados do aparelho do paciente e busco evidência. Diagnóstico cinético-funcional e plano de tratamento são do fisioterapeuta.",
-    "en": "I support the physiotherapist: I organize assessments and progress notes, follow home exercises through the patient's device data and look up evidence. Functional movement diagnosis and the treatment plan are the physiotherapist's call."
+    "en": "I support the physiotherapist: I organize assessments and progress notes, follow home exercises, using data from the patient's device and look up evidence. Functional movement diagnosis and the treatment plan are the physiotherapist's call."
    },
    "skills": {
     "nossas": [],
@@ -1932,7 +2071,7 @@
    "coluna": "saude",
    "nome": {
     "pt": "Educação Física",
-    "en": "Physical Education"
+    "en": "Fitness"
    },
    "linha": {
     "pt": "Apoia o profissional de educação física e o personal: dados de treino e recuperação e periodização. Quem prescreve o treino é o profissional.",
@@ -2293,6 +2432,98 @@
    "licenca": "MIT",
    "descricao": "Lê páginas da web e entrega texto limpo, tabela ou lista, cada linha com fonte e data. Use quando pedirem dados de sites, preços públicos, listas de concorrentes, conteúdo de várias páginas ou acompanhar uma página ao longo do tempo."
   },
+  "organizar-projeto-video": {
+   "id": "organizar-projeto-video",
+   "titulo": {
+    "pt": "Organizar projeto video",
+    "en": "Organizar projeto video"
+   },
+   "faz": {
+    "pt": "Onboarding da edição, pasta padrão do vídeo, versões e descrição por plataforma",
+    "en": "Onboarding da edição, pasta padrão do vídeo, versões e descrição por plataforma"
+   },
+   "quando": {
+    "pt": "Todo vídeo novo, saída extra ou versão nova",
+    "en": "Todo vídeo novo, saída extra ou versão nova"
+   },
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/editor-video/skills/organizar-projeto-video/",
+    "en": "en/agents/editor-video/skills/organizar-projeto-video/"
+   },
+   "versao": "0.2.0",
+   "licenca": "MIT",
+   "descricao": "Faz o onboarding de cada edição e cria a pasta padrão do vídeo (arquivo bruto, referências, motion, vídeos editados por plataforma com versões v1, v2, v3 e descrição para as redes), só com as plataformas que a pessoa pediu. Use quando chegar um vídeo novo para editar, quando a pessoa pedir uma saída extra do mesmo bruto para outra plataforma, quando for salvar uma versão nova ou quando a pasta de um vídeo estiver bagunçada."
+  },
+  "espacos-na-nuvem": {
+   "id": "espacos-na-nuvem",
+   "titulo": {
+    "pt": "Espacos na nuvem",
+    "en": "Espacos na nuvem"
+   },
+   "faz": {
+    "pt": "Liga o Google Drive, o OneDrive ou a pasta local; sobe e baixa sem apagar",
+    "en": "Liga o Google Drive, o OneDrive ou a pasta local; sobe e baixa sem apagar"
+   },
+   "quando": {
+    "pt": "Onboarding do agente, bruto por link, entrega",
+    "en": "Onboarding do agente, bruto por link, entrega"
+   },
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/editor-video/skills/espacos-na-nuvem/",
+    "en": "en/agents/editor-video/skills/espacos-na-nuvem/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Liga o Editor de Vídeo ao espaço onde o cliente guarda os arquivos (Google Drive, OneDrive ou pasta no computador), cria a pasta raiz da edição e sobe ou baixa projetos de vídeo sem apagar nada. Use no onboarding do agente, quando o material bruto chegar por link do Drive ou do OneDrive, quando for entregar os vídeos editados na nuvem ou quando a pessoa pedir um link para compartilhar."
+  },
+  "padroes-referencia": {
+   "id": "padroes-referencia",
+   "titulo": {
+    "pt": "Estudar vídeo de referência",
+    "en": "Study a reference video"
+   },
+   "faz": {
+    "pt": "Decupa um vídeo de referência (cortes, zonas da tela, legenda, ritmo) e guarda o formato num catálogo",
+    "en": "Decupa um vídeo de referência (cortes, zonas da tela, legenda, ritmo) e guarda o formato num catálogo"
+   },
+   "quando": {
+    "pt": "Quando você manda um vídeo \"quero assim\"",
+    "en": "Quando você manda um vídeo \"quero assim\""
+   },
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/editor-video/skills/padroes-referencia/",
+    "en": "en/agents/editor-video/skills/padroes-referencia/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Destrincha um vídeo de referência (reel, TikTok, Shorts) em dados técnicos, cortes, zonas da tela, legenda, ritmo e final, e guarda o padrão num catálogo de formatos para reaproveitar em vídeos nossos, copiando a estrutura e nunca a arte. Use quando alguém mandar um link ou arquivo dizendo \"quero um vídeo assim\", ao montar o roteiro de edição a partir de uma referência ou ao escolher um formato do catálogo para um vídeo novo."
+  },
+  "legendas-sincronizadas": {
+   "id": "legendas-sincronizadas",
+   "titulo": {
+    "pt": "Legenda palavra por palavra",
+    "en": "Word-by-word captions"
+   },
+   "faz": {
+    "pt": "Legenda palavra por palavra no tempo da voz, com cor de destaque, .srt e efeito da palavra atrás da cabeça",
+    "en": "Legenda palavra por palavra no tempo da voz, com cor de destaque, .srt e efeito da palavra atrás da cabeça"
+   },
+   "quando": {
+    "pt": "Todo vídeo com fala",
+    "en": "Todo vídeo com fala"
+   },
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/editor-video/skills/legendas-sincronizadas/",
+    "en": "en/agents/editor-video/skills/legendas-sincronizadas/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Faz a legenda palavra a palavra de um vídeo falado, cada palavra entrando no quadro exato em que é dita, com até 3 palavras por vez, cor de destaque na palavra que importa e posição dentro da faixa segura das redes. Gera .ass (com estilo), .srt (legenda nativa) e o vídeo com a legenda gravada. Use quando o vídeo tiver fala, quando pedirem \"legenda estilo Reels\", ao montar o estilo de legenda de um cliente ou ao fazer o efeito da palavra atrás da cabeça."
+  },
   "descoberta-e-priorizacao": {
    "id": "descoberta-e-priorizacao",
    "titulo": {
@@ -2330,11 +2561,14 @@
     "pt": "Início de projeto ou mudança grande",
     "en": "Project start or big change"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/tech-lead/skills/plano-tecnico/",
+    "en": "en/agents/tech-lead/skills/plano-tecnico/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Quebra um pedido em tarefas pequenas, cada uma com dono, nível de modelo e um jeito de conferir que ficou pronta. Use quando um projeto começa, quando chega uma mudança grande, quando ninguém sabe por onde começar ou quando uma tarefa passou de meio dia."
   },
   "adr": {
    "id": "adr",
@@ -2350,11 +2584,14 @@
     "pt": "Toda escolha de stack, banco ou serviço",
     "en": "Every choice of stack, database or service"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/tech-lead/skills/adr/",
+    "en": "en/agents/tech-lead/skills/adr/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Registra uma decisão de arquitetura em uma página (o problema, a escolha, as alternativas e o porquê) dentro do repositório. Use quando o time escolher stack, banco, serviço externo ou formato de dado, quando alguém perguntar \"por que fizemos assim?\" ou quando uma decisão antiga for trocada."
   },
   "revisao-risco": {
    "id": "revisao-risco",
@@ -2370,11 +2607,14 @@
     "pt": "PR que mexe em login, pagamento, dados",
     "en": "PR that touches login, payments, data"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/tech-lead/skills/revisao-risco/",
+    "en": "en/agents/tech-lead/skills/revisao-risco/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Revisa só os trechos de um PR onde um erro custa caro (login, pagamento, dados pessoais, banco, segredos e desempenho) e devolve achados com arquivo, linha e prova. Use quando um PR mexer em login, permissão, pagamento, dados de pessoas, migração de banco ou dependências, ou quando o plano técnico marcar uma tarefa com \"revisão de risco\"."
   },
   "github-estrutura": {
    "id": "github-estrutura",
@@ -2422,6 +2662,29 @@
    "licenca": "MIT",
    "descricao": "Prepara um software para português (pt-BR) e inglês (en) no nível do código, não só do HTML. Tira os textos do código, cria chaves, trata plural, gênero, datas, números e moeda, e liga a extração e a checagem no CI, com a biblioteca certa para a stack (Python, React, Angular, Node, mobile). Use ao começar um projeto que terá dois idiomas, ao adicionar o inglês a um sistema que já existe, ou quando aparecer texto sem tradução."
   },
+  "modelos-assincronos": {
+   "id": "modelos-assincronos",
+   "titulo": {
+    "pt": "Modelos em lote (assíncrono)",
+    "en": "Batch (async) models"
+   },
+   "faz": {
+    "pt": "Analisa a tarefa, escolhe modelo e modo (agora ou em lote, pela metade do preço) e monta o lote para enviar com ok",
+    "en": "Analisa a tarefa, escolhe modelo e modo (agora ou em lote, pela metade do preço) e monta o lote para enviar com ok"
+   },
+   "quando": {
+    "pt": "Tarefa com muitos pedidos parecidos, ou pergunta \"que modelo essa tarefa precisa?\"",
+    "en": "Tarefa com muitos pedidos parecidos, ou pergunta \"que modelo essa tarefa precisa?\""
+   },
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/skills/modelos-assincronos/",
+    "en": "en/agents/skills/modelos-assincronos/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Analisa uma tarefa antes de chamar a IA e decide o modo (agora ou em lote, sem ninguém esperando), o nível e o modelo do dia, estima o custo dos dois modos e monta o lote para enviar com ok. Use quando uma tarefa tiver muitos pedidos parecidos (classificar, resumir, traduzir, revisar, legendar, avaliar), quando ninguém precisar da resposta na hora, quando o custo de IA importar mais que a velocidade, ou quando alguém perguntar \"o que essa tarefa precisa de modelo?\"."
+  },
   "quadro": {
    "id": "quadro",
    "titulo": {
@@ -2436,11 +2699,14 @@
     "pt": "Toda mudança de status",
     "en": "Every status change"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/scrum-master/skills/quadro/",
+    "en": "en/agents/scrum-master/skills/quadro/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Cria e mantém o quadro de tarefas do time (a fazer, fazendo, revisão, feito), mudando cada cartão de lugar só com prova e apontando o que está parado, bloqueado ou sem dono. Use quando começar um projeto, quando chegar um plano novo do Tech Lead, quando uma tarefa mudar de status ou quando alguém perguntar \"como está o andamento?\"."
   },
   "resumo-diario": {
    "id": "resumo-diario",
@@ -2456,11 +2722,14 @@
     "pt": "Todo dia",
     "en": "Every day"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/scrum-master/skills/resumo-diario/",
+    "en": "en/agents/scrum-master/skills/resumo-diario/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Escreve todo dia um resumo de 5 linhas do time (o que ficou feito, o que está em curso, o que travou e quem destrava), tirado do quadro e dos PRs, sem inventar nada. Use quando for o horário combinado do resumo, quando alguém perguntar \"como estamos hoje?\" ou quando o time não fizer a reunião diária e precisar do resumo por escrito."
   },
   "retro": {
    "id": "retro",
@@ -2476,11 +2745,14 @@
     "pt": "Fim de ciclo",
     "en": "End of cycle"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/scrum-master/skills/retro/",
+    "en": "en/agents/scrum-master/skills/retro/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Conduz a retrospectiva curta do fim de ciclo, a conversa em que o time olha como trabalhou, e termina com no máximo três mudanças, cada uma com dono e data para conferir. Use quando um ciclo ou sprint terminar, quando um problema se repetir no quadro ou nos resumos, ou depois de uma entrega ou incidente importante."
   },
   "heuristicas": {
    "id": "heuristicas",
@@ -2496,11 +2768,14 @@
     "pt": "Toda tela nova",
     "en": "Every new screen"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/ux/skills/heuristicas/",
+    "en": "en/agents/ux/skills/heuristicas/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Revisa uma tela pelas 10 heurísticas de usabilidade de Nielsen e entrega a lista de problemas com gravidade, onde acontece e sugestão. Use quando surgir uma tela nova, quando alguém disser \"as pessoas se perdem aqui\", antes de mandar um layout para o Frontend ou para comparar duas versões de uma tela."
   },
   "acessibilidade-wcag": {
    "id": "acessibilidade-wcag",
@@ -2516,11 +2791,14 @@
     "pt": "Antes de aprovar uma tela",
     "en": "Before approving a screen"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/ux/skills/acessibilidade-wcag/",
+    "en": "en/agents/ux/skills/acessibilidade-wcag/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Revisa uma tela ou um design pela WCAG 2.2 nível AA (contraste, cor, tamanho de toque, foco visível, ordem de leitura, texto ampliado) e deixa anotado o que o Frontend precisa construir. Use quando uma tela for aprovada, antes de entregar um layout ao Frontend, quando alguém disser \"não consigo ler\" ou \"não acho onde estou com o teclado\", ou ao mudar cores e tamanhos."
   },
   "paleta-de-cores": {
    "id": "paleta-de-cores",
@@ -2536,11 +2814,14 @@
     "pt": "Marca nova ou tela com cor confusa",
     "en": "New brand or a screen with confusing color"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/ux/skills/paleta-de-cores/",
+    "en": "en/agents/ux/skills/paleta-de-cores/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Monta ou revisa a paleta de cores de um produto, dando a cada cor uma função (texto, fundo, ação, sucesso, erro) e conferindo o contraste de cada par pela fórmula da WCAG. Use quando chegar uma marca nova, quando uma tela estiver com cor confusa, quando alguém pedir \"modo escuro\" ou antes de passar as cores para o Frontend."
   },
   "hierarquia-de-texto": {
    "id": "hierarquia-de-texto",
@@ -2556,11 +2837,14 @@
     "pt": "Tela com muito texto",
     "en": "Screen with a lot of text"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/ux/skills/hierarquia-de-texto/",
+    "en": "en/agents/ux/skills/hierarquia-de-texto/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Organiza os textos de uma tela (títulos, subtítulos, corpo, legendas e botões) com tamanho, peso e espaço para que a pessoa saiba o que ler primeiro e ache o que procura passando o olho. Use quando uma tela tiver muito texto, quando \"tudo parece igual\", quando ninguém lê o aviso importante ou ao definir a escala de tipografia de um produto."
   },
   "teste-com-usuario": {
    "id": "teste-com-usuario",
@@ -2576,11 +2860,37 @@
     "pt": "Antes de lançar",
     "en": "Before launch"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/ux/skills/teste-com-usuario/",
+    "en": "en/agents/ux/skills/teste-com-usuario/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Prepara e conduz um teste de usabilidade curto com cerca de 5 pessoas do público, com roteiro de tarefas, pedido para pensar em voz alta e relatório do que travou. Use antes de lançar uma tela ou fluxo, quando o time discorda sobre um design, quando a revisão por heurísticas deixou dúvidas ou para conferir se uma correção funcionou."
+  },
+  "secao-hero": {
+   "id": "secao-hero",
+   "titulo": {
+    "pt": "Seção hero (primeira tela)",
+    "en": "Hero section (first screen)"
+   },
+   "faz": {
+    "pt": "Escolhe a estrutura da primeira tela (11 opções), escreve o texto e confere acessibilidade e velocidade",
+    "en": "Escolhe a estrutura da primeira tela (11 opções), escreve o texto e confere acessibilidade e velocidade"
+   },
+   "quando": {
+    "pt": "Site novo, topo que não converte, referência de hero recebida",
+    "en": "Site novo, topo que não converte, referência de hero recebida"
+   },
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/ux/skills/secao-hero/",
+    "en": "en/agents/ux/skills/secao-hero/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Escolhe, escreve e confere a seção hero, a primeira tela de uma página (título, subtítulo, botão, prova e visual). Usa um catálogo de 11 estruturas (centralizado, tela dividida, imagem de ponta a ponta, tipografia em destaque, grade, demonstração, vídeo, formulário, busca, colagem e carrossel) e cobre texto, celular, acessibilidade e velocidade. Use quando for criar ou refazer a abertura de um site ou de uma página de anúncio, quando o topo \"não converte\" ou quando alguém mandar uma referência de hero para copiar a ideia."
   },
   "componente": {
    "id": "componente",
@@ -2596,11 +2906,14 @@
     "pt": "Tela nova",
     "en": "New screen"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/frontend/skills/componente/",
+    "en": "en/agents/frontend/skills/componente/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Cria ou altera um componente de interface (botão, campo, cartão, modal, lista) copiando o padrão que o projeto já usa, com todos os estados, HTML nativo e teste pelo comportamento. Use quando uma tela nova precisar de uma peça que ainda não existe, quando houver dois componentes fazendo a mesma coisa ou quando o UX entregar um design para virar código."
   },
   "acessibilidade": {
    "id": "acessibilidade",
@@ -2616,11 +2929,14 @@
     "pt": "Antes do PR",
     "en": "Before the PR"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/frontend/skills/acessibilidade/",
+    "en": "en/agents/frontend/skills/acessibilidade/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Checklist de acessibilidade no código antes de abrir o PR, com HTML semântico, rótulos, nomes de botões, foco, teclado, avisos e movimento, mais um script que acha erros no HTML e a ferramenta do navegador. Use antes de todo PR que mexe em tela, quando o UX entregar anotações de acessibilidade, quando um teste automático reclamar de acessibilidade ou quando alguém disser \"não funciona no teclado\"."
   },
   "desempenho-web": {
    "id": "desempenho-web",
@@ -2636,11 +2952,14 @@
     "pt": "Página lenta",
     "en": "Slow page"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/frontend/skills/desempenho-web/",
+    "en": "en/agents/frontend/skills/desempenho-web/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Versão curta do dia a dia para medir e corrigir uma página lenta ou pesada: mede no perfil de celular, acha o maior culpado, aplica as correções rápidas e mede de novo. Use quando alguém disser \"a página está lenta\", quando o Lighthouse ou o PageSpeed Insights cair, antes de um PR que adiciona imagem, fonte, script ou biblioteca grande, ou quando a tela pular enquanto carrega."
   },
   "api": {
    "id": "api",
@@ -2656,11 +2975,14 @@
     "pt": "Endpoint novo",
     "en": "New endpoint"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/backend/skills/api/",
+    "en": "en/agents/backend/skills/api/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Cria ou muda uma rota de API (um endereço que outro sistema ou a tela chama para ler ou gravar dados) com o teste escrito junto. Use quando pedirem um endpoint novo, quando uma rota que já existe precisa mudar de entrada, saída ou regra, ou quando uma rota está sem teste."
   },
   "migracao": {
    "id": "migracao",
@@ -2676,11 +2998,14 @@
     "pt": "Mudança de tabela",
     "en": "Table change"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/backend/skills/migracao/",
+    "en": "en/agents/backend/skills/migracao/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Muda a estrutura do banco de dados (criar ou alterar tabela, coluna ou índice, ou mover dados) por meio de um arquivo de migração que sempre tem o caminho de volta testado. Use quando a tarefa pede uma tabela ou coluna nova, mudar ou apagar uma coluna, criar índice, ou corrigir dados em lote."
   },
   "integracao": {
    "id": "integracao",
@@ -2696,11 +3021,14 @@
     "pt": "Integração nova",
     "en": "New integration"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/backend/skills/integracao/",
+    "en": "en/agents/backend/skills/integracao/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Liga o sistema a um serviço de fora (pagamento, frete, e-mail, nota fiscal, mapa, IA) com a chave de acesso sempre em variável de ambiente ou cofre, nunca no código, e com o sistema aguentando quando o serviço falha. Use quando aparecer uma integração nova, quando trocar de fornecedor, quando o serviço externo mandar avisos (webhook) ou quando uma chave aparecer escrita no código."
   },
   "fatia-completa": {
    "id": "fatia-completa",
@@ -2716,11 +3044,14 @@
     "pt": "Projeto pequeno",
     "en": "Small project"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/full-stack/skills/fatia-completa/",
+    "en": "en/agents/full-stack/skills/fatia-completa/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Entrega uma funcionalidade inteira, da tela ao banco, em uma fatia fina que a pessoa já consegue usar, testada de ponta a ponta antes do PR. Use quando o projeto é pequeno e não compensa dividir entre Frontend e Backend, quando pedirem \"uma tela que salva X\", ou quando uma funcionalidade nova precisa sair funcionando de ponta a ponta."
   },
   "site-simples": {
    "id": "site-simples",
@@ -2736,11 +3067,14 @@
     "pt": "Landing page, site institucional",
     "en": "Landing page, company website"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/full-stack/skills/site-simples/",
+    "en": "en/agents/full-stack/skills/site-simples/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Faz um site pequeno de páginas fixas (landing page, site institucional, página de evento), com ou sem formulário de contato, leve, acessível e fácil de manter. Use quando pedirem uma landing page, um site institucional de poucas páginas, uma página de captação com formulário, ou trocar um site parado por algo mais simples."
   },
   "bateria": {
    "id": "bateria",
@@ -2756,11 +3090,14 @@
     "pt": "Todo PR",
     "en": "Every PR"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/qa/skills/bateria/",
+    "en": "en/agents/qa/skills/bateria/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Roda todos os testes automáticos do projeto e devolve um resumo curto com a saída real, separando falha de verdade, teste instável e problema de ambiente. Use em todo PR, antes de aprovar uma entrega, quando o CI ficar vermelho ou quando alguém perguntar \"os testes estão passando?\"."
   },
   "teste-tela": {
    "id": "teste-tela",
@@ -2776,11 +3113,14 @@
     "pt": "Tela nova",
     "en": "New screen"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/qa/skills/teste-tela/",
+    "en": "en/agents/qa/skills/teste-tela/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Testa uma tela nova à mão, no navegador, como uma pessoa usaria: o caminho feliz, pelo menos três casos de erro, celular e computador, teclado e leitura básica de acessibilidade, com print de cada achado. Use quando uma tela nova ou mudada chega para revisão, antes de aprovar um PR com mudança visual, ou quando o teste automático não cobre a tela."
   },
   "relato-bug": {
    "id": "relato-bug",
@@ -2796,11 +3136,14 @@
     "pt": "Achei erro",
     "en": "Found a bug"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/qa/skills/relato-bug/",
+    "en": "en/agents/qa/skills/relato-bug/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Escreve o relato de um erro de um jeito que qualquer pessoa consiga repetir: passos exatos, o que se esperava, o que aconteceu, onde, com que frequência e com prova, e registra como issue no GitHub. Use quando um teste, uma tela ou um cliente revelou algo que não funciona como o combinado."
   },
   "pipeline-minimo": {
    "id": "pipeline-minimo",
@@ -2816,11 +3159,14 @@
     "pt": "Projeto sem CI",
     "en": "Project without CI"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/ci-cd/skills/pipeline-minimo/",
+    "en": "en/agents/ci-cd/skills/pipeline-minimo/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Cria o primeiro arquivo de CI de um projeto, com instalar, build e testes rodando sozinhos a cada mudança. Use quando o projeto não tem CI, quando o CI existe mas ninguém confia nele, ou quando o time pede \"testar a cada PR\"."
   },
   "teste-como-usuario": {
    "id": "teste-como-usuario",
@@ -2836,11 +3182,14 @@
     "pt": "Toda tela nova",
     "en": "Every new screen"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/ci-cd/skills/teste-como-usuario/",
+    "en": "en/agents/ci-cd/skills/teste-como-usuario/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Escreve testes que abrem o app, clicam e digitam como uma pessoa, e liga esses testes no CI. Use quando surgir uma tela nova, quando um fluxo importante (login, compra, cadastro) não tem teste, ou quando um bug de tela voltou depois de corrigido."
   },
   "comentario-vira-pr": {
    "id": "comentario-vira-pr",
@@ -2856,11 +3205,14 @@
     "pt": "Quando o time quer o ciclo automático",
     "en": "When the team wants the automatic loop"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/ci-cd/skills/comentario-vira-pr/",
+    "en": "en/agents/ci-cd/skills/comentario-vira-pr/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Liga um agente de IA que lê um comentário ou uma issue no GitHub, faz a mudança numa branch e deixa um PR em rascunho para uma pessoa revisar. Use quando o time quer o ciclo automático comentário, PR e validação, quando alguém pede \"deixa o @claude resolver as issues\" ou ao revisar se esse ciclo está seguro."
   },
   "release-automatico": {
    "id": "release-automatico",
@@ -2876,11 +3228,14 @@
     "pt": "Projeto com versões",
     "en": "Project with releases"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/ci-cd/skills/release-automatico/",
+    "en": "en/agents/ci-cd/skills/release-automatico/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Faz o número da versão e as notas do que mudou saírem sozinhos das mensagens de commit, com uma pessoa aprovando cada versão. Use quando o projeto tem versões ou CHANGELOG, quando as notas de release são escritas de memória, ou quando o time quer padronizar mensagens de commit."
   },
   "rodar-ci-local": {
    "id": "rodar-ci-local",
@@ -2896,11 +3251,14 @@
     "pt": "Antes de enviar mudança no CI",
     "en": "Before pushing a change to CI"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/ci-cd/skills/rodar-ci-local/",
+    "en": "en/agents/ci-cd/skills/rodar-ci-local/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Roda a esteira de testes do projeto no próprio computador, antes de enviar, para achar o erro sem gastar minutos de CI nem esperar a nuvem. Use quando for mudar um arquivo de CI, quando o CI falha e no computador passa, ou antes do primeiro envio de um pipeline novo."
   },
   "mapear-infra": {
    "id": "mapear-infra",
@@ -2916,11 +3274,14 @@
     "pt": "Primeira tarefa em um projeto",
     "en": "First task on a project"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/devops/skills/mapear-infra/",
+    "en": "en/agents/devops/skills/mapear-infra/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Faz o inventário de onde um sistema roda, com servidores, serviços, domínios, certificados, custos e quem tem acesso a cada coisa, só lendo, sem mudar nada. Use na primeira tarefa em um projeto, quando ninguém sabe \"onde isso está hospedado\", antes de uma migração ou quando chegar uma conta que ninguém reconhece."
   },
   "infra-como-codigo": {
    "id": "infra-como-codigo",
@@ -2936,11 +3297,14 @@
     "pt": "Toda mudança de infraestrutura",
     "en": "Every infrastructure change"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/devops/skills/infra-como-codigo/",
+    "en": "en/agents/devops/skills/infra-como-codigo/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Escreve e revisa a infraestrutura como código (OpenTofu, Ansible, Docker Compose), para toda mudança de servidor, rede ou serviço passar por PR, mostrar antes o que vai mudar e poder ser refeita do zero. Use em toda mudança de infraestrutura, ao revisar um PR que mexe em infra, ou quando alguém quiser \"só ajustar direto no painel\"."
   },
   "observabilidade": {
    "id": "observabilidade",
@@ -2956,11 +3320,14 @@
     "pt": "Serviço novo ou sem monitoramento",
     "en": "New service or one without monitoring"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/devops/skills/observabilidade/",
+    "en": "en/agents/devops/skills/observabilidade/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Configura logs, métricas e alertas para um serviço, de modo que a equipe saiba que algo quebrou antes do cliente reclamar e tenha pistas para achar o porquê. Use quando um serviço novo vai ao ar, quando um serviço roda sem monitoramento, quando os alertas tocam demais ou quando uma queda foi descoberta por um cliente."
   },
   "metricas-dora": {
    "id": "metricas-dora",
@@ -2976,11 +3343,14 @@
     "pt": "Revisão mensal do time",
     "en": "Monthly team review"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/devops/skills/metricas-dora/",
+    "en": "en/agents/devops/skills/metricas-dora/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Mede como o time entrega software (com que frequência publica, quanto demora do código ao ar, quantas publicações dão problema e quanto tempo leva para recuperar), com dados reais e a conta à mostra, e compara com o próprio time no mês anterior. Use na revisão mensal do time, antes de mudar o processo de entrega, ou quando alguém perguntar \"estamos entregando melhor ou pior?\"."
   },
   "incidente-e-postmortem": {
    "id": "incidente-e-postmortem",
@@ -2996,11 +3366,14 @@
     "pt": "Quando algo cai",
     "en": "When something goes down"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/devops/skills/incidente-e-postmortem/",
+    "en": "en/agents/devops/skills/incidente-e-postmortem/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Organiza a resposta quando um sistema cai ou falha para os clientes (quem comanda, quem mexe, quem avisa, o que já foi feito) e depois escreve o postmortem sem culpados, com ações que têm dono e prazo definidos por uma pessoa. Use quando algo cai, quando clientes percebem uma falha, quando houve perda de dados ou quando um rollback de emergência foi necessário."
   },
   "detectar-stack": {
    "id": "detectar-stack",
@@ -3016,11 +3389,14 @@
     "pt": "Antes de todo deploy",
     "en": "Before every deploy"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/deploy/skills/detectar-stack/",
+    "en": "en/agents/deploy/skills/detectar-stack/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Lê os arquivos de um projeto (package.json, requirements.txt, Dockerfile, composer.json e outros) e diz em que tecnologia ele é feito e qual o caminho mais curto para publicar. Use antes de todo deploy, ao receber um projeto novo, quando ninguém sabe dizer \"em que isso foi feito\" ou quando o deploy falhou por comando errado."
   },
   "deploy-minimo": {
    "id": "deploy-minimo",
@@ -3036,11 +3412,14 @@
     "pt": "Deploy aprovado",
     "en": "Deploy approved"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/deploy/skills/deploy-minimo/",
+    "en": "en/agents/deploy/skills/deploy-minimo/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Coloca no ar uma versão aprovada rodando só os poucos comandos que aquela stack precisa, com o plano de volta escrito antes e a prova de que o site responde depois. Use quando um deploy foi aprovado por uma pessoa, quando pedirem \"sobe essa versão\", \"publica o site\" ou \"manda para produção\"."
   },
   "rollback": {
    "id": "rollback",
@@ -3056,11 +3435,37 @@
     "pt": "Algo quebrou",
     "en": "Something broke"
    },
-   "pronta": false,
-   "pagina": null,
-   "versao": null,
-   "licenca": null,
-   "descricao": null
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/deploy/skills/rollback/",
+    "en": "en/agents/deploy/skills/rollback/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Volta um site ou sistema para a última versão que funcionava, pelo caminho mais curto da plataforma, sem apagar histórico, e depois confere que voltou mesmo. Use quando um deploy quebrou algo, quando alguém disser \"caiu depois da atualização\", \"volta como estava\" ou quando a conferência do deploy-minimo falhar."
+  },
+  "conteudo-de-saude-para-redes": {
+   "id": "conteudo-de-saude-para-redes",
+   "titulo": {
+    "pt": "Conteúdo de saúde para redes",
+    "en": "Health content for social media"
+   },
+   "faz": {
+    "pt": "Roteiro de vídeo curto de saúde com fonte por afirmação, aviso, regra do conselho e da plataforma; acervo de referências de saúde",
+    "en": "Roteiro de vídeo curto de saúde com fonte por afirmação, aviso, regra do conselho e da plataforma; acervo de referências de saúde"
+   },
+   "quando": {
+    "pt": "Profissional quer postar, roteiro para revisar, alguém manda vídeo de saúde como referência",
+    "en": "Profissional quer postar, roteiro para revisar, alguém manda vídeo de saúde como referência"
+   },
+   "pronta": true,
+   "pagina": {
+    "pt": "agentes/ciencia/skills/conteudo-de-saude-para-redes/",
+    "en": "en/agents/ciencia/skills/conteudo-de-saude-para-redes/"
+   },
+   "versao": "0.1.0",
+   "licenca": "MIT",
+   "descricao": "Planeja e revisa vídeo curto de saúde (Reels, TikTok, Shorts) feito por profissional de saúde. Cada afirmação ganha fonte, ano e força da evidência. O roteiro leva aviso de que não substitui avaliação, a regra do conselho é conferida no site e tema sensível passa pelas regras da plataforma. Mantém o acervo de referências de criadores de saúde estudadas pela NAVE. Use quando um profissional de saúde quiser postar conteúdo educativo, quando chegar um roteiro de saúde para revisar ou quando alguém mandar um vídeo de saúde como referência."
   }
  },
  "livros": [

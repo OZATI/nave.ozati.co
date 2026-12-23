@@ -1,0 +1,24 @@
+# Pipeline mínimo no GitLab, exemplo para Node.
+# Troque a imagem e os comandos pela stack do projeto (veja os scripts do package.json).
+# Roda em merge request e na branch padrão.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+stages:
+  - testes
+
+testes:
+  stage: testes
+  image: node:22
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+  script:
+    - npm ci --cache .npm --prefer-offline
+    - npm run lint --if-present
+    - npm test
